@@ -47,10 +47,14 @@
  },
  {
   "domain": "ankerjapan.com",
-  "status": "duplicate_of_https://www.ankerjapan.com",
+  "status": "terms_ban",
   "products_seen": 0,
   "kept": 0,
-  "base": "https://www.ankerjapan.com"
+  "base": "https://www.ankerjapan.com",
+  "currency": "JPY",
+  "shop": "Anker Japan 公式オンラインストア",
+  "terms": "/policies/terms-of-service",
+  "ban": "ホスト、送信、使用、公開、又は配布すること アンカー・ジャパンの書面による同意なく、本ウェブサイトに関して体系的もしくは自動化されたデータ収集活動を行うこと (制限なしのスクレイピング、データマイニング、データの抽出、データ収集を含む) 未"
  },
  {
   "domain": "aoyamaflowermarket.com",
@@ -378,7 +382,7 @@
  },
  {
   "domain": "ensky.co.jp",
-  "status": "duplicate_of_https://www.ensky.co.jp",
+  "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.ensky.co.jp"
@@ -447,14 +451,10 @@
  },
  {
   "domain": "francfranc.com",
-  "status": "ok",
-  "products_seen": 3000,
-  "kept": 1340,
-  "base": "https://francfranc.com",
-  "currency": "JPY",
-  "shop": "Francfranc（フランフラン）公式通販 家具・インテリア・生活雑貨",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://francfranc.com",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://francfranc.com"
  },
  {
   "domain": "fuglen.no",
@@ -495,17 +495,6 @@
   "products_seen": 0,
   "kept": 0,
   "base": "https://glitchcoffee.com"
- },
- {
-  "domain": "global.ippodo-tea.co.jp",
-  "status": "ok",
-  "products_seen": 111,
-  "kept": 70,
-  "base": "https://global.ippodo-tea.co.jp",
-  "currency": "JPY",
-  "shop": "Ippodo Tea Global",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
  },
  {
   "domain": "gloken-store.net",
@@ -718,7 +707,7 @@
  },
  {
   "domain": "ikeuchi.org",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.ikeuchi.org",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.ikeuchi.org"
@@ -749,14 +738,10 @@
  },
  {
   "domain": "jackery.jp",
-  "status": "ok",
-  "products_seen": 104,
-  "kept": 15,
-  "base": "https://www.jackery.jp",
-  "currency": "JPY",
-  "shop": "Jackery Japan",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://www.jackery.jp",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.jackery.jp"
  },
  {
   "domain": "jellyjellycafe.com",
@@ -1192,7 +1177,7 @@
  },
  {
   "domain": "lindt.jp",
-  "status": "duplicate_of_https://www.lindt.jp",
+  "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.lindt.jp"
@@ -1604,7 +1589,7 @@
  },
  {
   "domain": "pen-house.net",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.pen-house.net",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.pen-house.net"
@@ -2139,7 +2124,7 @@
   "domain": "store.nissin.com",
   "status": "ok",
   "products_seen": 2045,
-  "kept": 284,
+  "kept": 283,
   "base": "https://store.nissin.com",
   "currency": "JPY",
   "shop": "日清食品グループ オンラインストア",
@@ -2166,14 +2151,10 @@
  },
  {
   "domain": "switchbot.jp",
-  "status": "ok",
-  "products_seen": 255,
-  "kept": 66,
-  "base": "https://www.switchbot.jp",
-  "currency": "JPY",
-  "shop": "SwitchBot (スイッチボット)",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://www.switchbot.jp",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.switchbot.jp"
  },
  {
   "domain": "switchcoffeetokyo.com",
@@ -2339,7 +2320,7 @@
  },
  {
   "domain": "travelers-factory.com",
-  "status": "duplicate_of_https://www.travelers-factory.com",
+  "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.travelers-factory.com"
@@ -2476,14 +2457,10 @@
  },
  {
   "domain": "www.ankerjapan.com",
-  "status": "terms_ban",
+  "status": "duplicate_of_https://www.ankerjapan.com",
   "products_seen": 0,
   "kept": 0,
-  "base": "https://www.ankerjapan.com",
-  "currency": "JPY",
-  "shop": "Anker Japan 公式オンラインストア",
-  "terms": "/policies/terms-of-service",
-  "ban": "ホスト、送信、使用、公開、又は配布すること アンカー・ジャパンの書面による同意なく、本ウェブサイトに関して体系的もしくは自動化されたデータ収集活動を行うこと (制限なしのスクレイピング、データマイニング、データの抽出、データ収集を含む) 未"
+  "base": "https://www.ankerjapan.com"
  },
  {
   "domain": "www.asahishuzo.ne.jp",
@@ -2563,7 +2540,7 @@
  },
  {
   "domain": "www.ensky.co.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.ensky.co.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.ensky.co.jp"
@@ -2577,10 +2554,14 @@
  },
  {
   "domain": "www.francfranc.com",
-  "status": "duplicate_of_https://francfranc.com",
-  "products_seen": 0,
-  "kept": 0,
-  "base": "https://francfranc.com"
+  "status": "ok",
+  "products_seen": 3000,
+  "kept": 1340,
+  "base": "https://francfranc.com",
+  "currency": "JPY",
+  "shop": "Francfranc（フランフラン）公式通販 家具・インテリア・生活雑貨",
+  "terms": "/policies/terms-of-service",
+  "reproduction_note": false
  },
  {
   "domain": "www.hario.com",
@@ -2597,7 +2578,7 @@
  },
  {
   "domain": "www.helinox.jp",
-  "status": "home_TypeError",
+  "status": "home_503",
   "products_seen": 0,
   "kept": 0
  },
@@ -2635,7 +2616,7 @@
  },
  {
   "domain": "www.ikeuchi.org",
-  "status": "duplicate_of_https://www.ikeuchi.org",
+  "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.ikeuchi.org"
@@ -2656,10 +2637,14 @@
  },
  {
   "domain": "www.jackery.jp",
-  "status": "duplicate_of_https://www.jackery.jp",
-  "products_seen": 0,
-  "kept": 0,
-  "base": "https://www.jackery.jp"
+  "status": "ok",
+  "products_seen": 104,
+  "kept": 15,
+  "base": "https://www.jackery.jp",
+  "currency": "JPY",
+  "shop": "Jackery Japan",
+  "terms": "/policies/terms-of-service",
+  "reproduction_note": false
  },
  {
   "domain": "www.johnmasters-select.jp",
@@ -2682,7 +2667,7 @@
   "domain": "www.kameda-netshop.jp",
   "status": "ok",
   "products_seen": 304,
-  "kept": 92,
+  "kept": 91,
   "base": "https://www.kameda-netshop.jp",
   "currency": "JPY",
   "shop": "亀田製菓通販いちば",
@@ -2711,7 +2696,7 @@
  },
  {
   "domain": "www.lindt.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.lindt.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.lindt.jp"
@@ -2796,7 +2781,7 @@
  },
  {
   "domain": "www.pen-house.net",
-  "status": "duplicate_of_https://www.pen-house.net",
+  "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.pen-house.net"
@@ -2847,10 +2832,14 @@
  },
  {
   "domain": "www.switchbot.jp",
-  "status": "duplicate_of_https://www.switchbot.jp",
-  "products_seen": 0,
-  "kept": 0,
-  "base": "https://www.switchbot.jp"
+  "status": "ok",
+  "products_seen": 255,
+  "kept": 66,
+  "base": "https://www.switchbot.jp",
+  "currency": "JPY",
+  "shop": "SwitchBot (スイッチボット)",
+  "terms": "/policies/terms-of-service",
+  "reproduction_note": false
  },
  {
   "domain": "www.tea-pond.jp",
@@ -2867,7 +2856,7 @@
  },
  {
   "domain": "www.travelers-factory.com",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.travelers-factory.com",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.travelers-factory.com"
