@@ -26,12 +26,36 @@ function bestIn(text) {
   }
   return best && best.f;
 }
-function classify(title, type, extra) {
-  const t = String(title).replace(/[（(][^）)]{0,25}[）)]\s*$/, "").replace(COLOR_TAIL, "");
+// 服や器などの「もの」の名前があるときは、食べもの・飲みものには入れない（「GREAT BEER Tシャツ」など）
+const GOODS = /(Tシャツ|シャツ|パーカ|キャップ|ハット|タオル|手ぬぐい|てぬぐい|バッグ|ステッカー|グラス|マグ|カバー|ホルダー|ポーチ|ソックス|靴下|トート|ボトル|タンブラー|皿|プレート|クッション|ぬいぐるみ|キャンドル|スプーン|箸|どんぶり|丼|コースター|エプロン|ケース|風呂敷|キーホルダー|アクリル|缶バッジ|フィギュア|ポスター|傘|ブランケット|ハンカチ|ジャー|ポット|カップ(?!ヌードル|麺|焼))/;
+function bestIn2(text, noFood) {
+  let best = null;
+  for (const f of leaves) {
+    if (noFood && f.top === "おいしいもの") continue;
+    const g = new RegExp(f.re.source, "gi"); let m;
+    while ((m = g.exec(text))) {
+      if (!m[0].length) { g.lastIndex++; continue; }
+      // 英単語は単語の途中に当てない（Pink の ink、Wondering の ring など）
+      if (/^[a-z][a-z ]*$/i.test(m[0]) && (/[a-z]/i.test(text[m.index - 1] || "") || /[a-z]/i.test(text[m.index + m[0].length] || ""))) continue;
+      const end = m.index + m[0].length; if (!best || end > best.end || (end === best.end && m[0].length > best.len)) best = { f, end, len: m[0].length };
+    }
+  }
+  return best && best.f;
+}
+function classify(title, type, extra, names) {
+  let t0 = String(title);
+  for (const n of names || []) if (n && n.length >= 3) t0 = t0.split(n).join(" ");
+  const t = t0.replace(/[「『"“][^」』"”]{0,30}[」』"”]/g, " ").replace(/[（(][^）)]{0,25}[）)]\s*$/, "").replace(COLOR_TAIL, "");
   for (const [re, lab] of STRONG) if (re.test(title)) return leaves.find((f) => f.label === lab);
-  // 店がつけた商品の種類（product_type）がそのまま品目に当たるならそれを使う
-  if (type && type.length <= 20) { const f = bestIn(type); if (f) return f; }
-  return bestIn(t) || (extra ? bestIn(extra) : null);
+  const noFood = GOODS.test(t);
+  let f;
+  // 1) 店がつけた種類（「食品 > ドリンク > ビール」のような分類はいちばん細かい段）が品目に当たればそれ
+  if (type) { const ty = type.includes(">") ? type.split(">").pop() : type; if (ty.length <= 24) { f = bestIn2(ty, false); if (f) return f; } }
+  // 2) 商品名（かっこの中の色名などを外して）、だめならかっこ込みで
+  f = bestIn2(t.replace(/[（(][^）)]*[）)]/g, " "), noFood) || bestIn2(t, noFood);
+  if (f) return f;
+  if (extra) return bestIn2(extra, noFood);
+  return null;
 }
 function whoOf(f, text) {
   if (f.midWho === "f" || f.who === "f") return "f";
@@ -47,6 +71,17 @@ function cleanName(t) {
 }
 const norm = (t) => String(t).toLowerCase().replace(/[（(][^）)]*[）)]/g, "").replace(/[\s・\-_/|]+/g, "").replace(/(ブラック|ホワイト|グレー|ネイビー|ベージュ|ブラウン|ピンク|ブルー|グリーン|レッド|イエロー|black|white|gray|grey|navy|beige|brown|pink|blue|green|red|[smlx]+サイズ|\b[smlx]{1,3}\b)/g, "");
 
+// 共有リンクが作り直し後も効くよう、IDは商品ページのURLから決める
+const usedId = new Set();
+function shopShort(n, domain) {
+  let x = String(n || "").replace(/\s+/g, " ").trim();
+  x = x.split(/[|｜（(]/)[0];
+  x = x.replace(/株式会社|公式通販|公式オンラインストア|公式オンラインショップ|オンラインストア|オンラインショップ|オフィシャルサイト|公式サイト|online ?store|official online boutique|公式/gi, " ").replace(/\s+/g, " ").trim();
+  if (!x || /\.(jp|com|shop|net|design)$/i.test(x)) x = domain.replace(/^(www|shop|store|jp|onlineshop|ec)\./, "").split(".")[0];
+  return x;
+}
+function sid(u) { let h = 5381; for (let i = 0; i < u.length; i++) h = ((h * 33) ^ u.charCodeAt(i)) >>> 0; let id = "s" + h.toString(36); while (usedId.has(id)) id += "x"; usedId.add(id); return id; }
+if (process.env.TEST) { for (const t of process.env.TEST.split(";")) { const f = classify(t, process.env.TYPE || "", "", []); console.log(t, "=>", f && f.label); } process.exit(0); }
 const shopsDir = new URL("data/shops/", root);
 let files = []; try { files = (await fs.readdir(shopsDir)).filter((f) => f.endsWith(".json")); } catch {}
 const out = [], seen = new Set(), stat = { shops: 0, raw: 0, unmatched: 0, dup: 0, capped: 0 };
@@ -59,7 +94,10 @@ for (const f of files.sort()) {
   const items = s.items.slice().sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
   for (const it of items) {
     stat.raw++;
-    const leaf = classify(it.title, it.type, it.tags.join(" "));
+    if (/\bkids?\b|キッズ|ボクサー|ショーツ|ブラジャー|ナプキン(?!ホルダー)|講習|講座|セミナー|ワークショップ|体験|見学|試験|認定|社内|優待|専用】|会員限定|オンライン限定販売会|ご朱印|祝儀袋|のし袋|門松|お守り/i.test(it.title + " " + it.type)) continue;
+    // 店によっては vendor 欄に「クッションカバー」のような種類が入っている。種類なら手がかりに、ブランド名なら商品名から外す
+    const vLeaf = it.vendor && it.vendor.length <= 20 ? bestIn2(it.vendor, false) : null;
+    const leaf = classify(it.title, vLeaf ? it.vendor : it.type, "", vLeaf ? [s.shop.split(/[（(|｜\s]/)[0]] : [it.vendor, s.shop.split(/[（(|｜\s]/)[0]]) || (vLeaf ? null : null);
     if (!leaf) { stat.unmatched++; if (unmatchedSamples.length < 400 && Math.random() < 0.3) unmatchedSamples.push(it.title + " | " + it.type); continue; }
     const key = norm(it.title) + "@" + s.domain;
     if (seen.has(key)) { stat.dup++; continue; }
@@ -67,7 +105,9 @@ for (const f of files.sort()) {
     seen.add(key); n++; perKind[leaf.label] = (perKind[leaf.label] || 0) + 1;
     const name = cleanName(it.title);
     const img = it.img.includes("?") ? it.img : it.img + "?width=400";
-    out.push({ id: "s" + (out.length + 1).toString(36), name, brand: s.shop, cat: leaf.top, sub: leaf.mid, kind: leaf.label, tags: [leaf.label], desc: (it.desc || "").slice(0, 80), url: it.url, img, shop: s.shop, who: whoOf(leaf, [it.title, it.type, it.tags.join(" ")].join(" ")) });
+    const shopName = shopShort(s.shop, s.domain);
+    const brand = shopName;
+    out.push({ id: sid(it.url), name, brand, cat: leaf.top, sub: leaf.mid, kind: leaf.label, tags: [leaf.label], desc: (it.desc || "").replace(/^[\s\-–—・■□◆◇●○★☆※]+/, "").slice(0, 50), url: it.url, img, shop: shopName, who: whoOf(leaf, [it.title, it.type, it.tags.join(" ")].join(" ")) });
   }
 }
 // 既存の手選び商品（ヨドバシ等）も同じ木に振り分ける
@@ -76,7 +116,7 @@ let curated = 0;
 if (curSrc) {
   const W = {}; new Function("window", curSrc)(W);
   for (const p of W.PRODUCTS || []) {
-    const leaf = classify(p.name, "", [p.sub, p.desc, (p.tags || []).join(" ")].join(" "));
+    const leaf = classify(p.name, "", [p.sub, (p.tags || []).join(" "), p.desc].join(" "), [p.brand]);
     if (!leaf) { stat.unmatched++; unmatchedSamples.push("[curated] " + p.name + " | " + p.sub); continue; }
     curated++;
     out.push({ id: p.id, name: p.name, brand: p.brand, cat: leaf.top, sub: leaf.mid, kind: leaf.label, tags: [leaf.label].concat((p.tags || []).slice(0, 2)), desc: (p.desc || "").slice(0, 80), url: p.url, img: p.img, shop: p.shop, who: p.who || whoOf(leaf, p.name) });
