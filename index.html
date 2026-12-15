@@ -223,6 +223,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 @keyframes stampin1{0%{opacity:0;transform:scale(1.6) rotate(-8deg)}60%{opacity:1;transform:scale(.97) rotate(1deg)}100%{transform:none}}
 .rcard.rank1 .rank{position:absolute;top:-14px;left:-10px;z-index:2;width:auto;height:auto;padding:6px 14px;border-radius:99px;background:var(--star);font-size:17px;transform:rotate(-8deg);box-shadow:2px 2px 0 var(--ink)}
 .rcard.rank1 .rimg{flex:none;width:100%;height:auto;aspect-ratio:4/3;border-radius:13px 13px 0 0;border:0;border-bottom:2px solid var(--ink)}
+.rcard.rank1 .rimg{background:#fff}.rcard.rank1 .rimg img{object-fit:contain}
 .rcard.rank1 .rx{padding:0 14px 10px}
 .rcard.rank1 .name{font-size:18px;-webkit-line-clamp:3}
 .slot.first{min-height:310px}
@@ -1146,7 +1147,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       var p = E.byId[id], d = el("span", "tt" + (E.state.hearts[id] === 2 ? " star" : ""));
       d.appendChild(imgOrFallback(p, "", false)); tt.appendChild(d);
     });
-    $("btnDecide").classList.toggle("show", ids.length >= 6 && phase === "play");
+    $("btnDecide").classList.toggle("show", ids.length >= 6 && phase === "play" && E.state.round < E.state.totalRounds);
   }
 
   // ---------- tray sheet ----------
