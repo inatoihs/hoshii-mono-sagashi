@@ -27,7 +27,7 @@ function bestIn(text) {
   return best && best.f;
 }
 // 服や器などの「もの」の名前があるときは、食べもの・飲みものには入れない（「GREAT BEER Tシャツ」など）
-const GOODS = /(Tシャツ|シャツ|パーカ|キャップ|ハット|タオル|手ぬぐい|てぬぐい|バッグ|ステッカー|グラス|マグ|カバー|ホルダー|ポーチ|ソックス|靴下|トート|ボトル|タンブラー|皿|プレート|クッション|ぬいぐるみ|キャンドル|スプーン|箸|どんぶり|丼|コースター|エプロン|ケース|風呂敷|キーホルダー|アクリル|缶バッジ|フィギュア|ポスター|傘|ブランケット|ハンカチ|(?<!ン)ジャー|ポット|カップ(?!ヌードル|麺|焼)|精油|エッセンシャルオイル|アロマ|フレグランス|香水|コロン|ディフューザー|消臭|ロールオン|ミスト|ボディ|ハンド(?!ドリップ)|(?<!ド)リップ|入浴|バス(?!ク)|石けん|石鹸|ソープ|シャンプー|クリーム(?!チーズ)|ローション|美容)/;
+const GOODS = /(Tシャツ|シャツ|パーカ|キャップ|ハット|タオル|手ぬぐい|てぬぐい|(?<!コーヒー|ティー|ドリップ)バッグ|ステッカー|グラス|マグ|カバー|ホルダー|ポーチ|ソックス|靴下|トート|ボトル|タンブラー|皿|プレート|クッション|ぬいぐるみ|キャンドル|スプーン|箸|どんぶり|丼|コースター|エプロン|ケース|風呂敷|キーホルダー|アクリル|缶バッジ|フィギュア|ポスター|傘|ブランケット|ハンカチ|(?<!ン)ジャー|ポット|カップ(?!ヌードル|麺|焼)|ネイル|ルージュ|グロス|シャドウ|アイブロウ|ブラッシュ|精油|エッセンシャルオイル|アロマ|フレグランス|香水|コロン|ディフューザー|消臭|ロールオン|ミスト|ボディ|ハンド(?!ドリップ)|(?<!ド)リップ|入浴|バス(?!ク)|石けん|石鹸|ソープ|シャンプー|クリーム(?!チーズ)|ローション|美容)/;
 function bestIn2(text, noFood) {
   let best = null;
   for (const f of leaves) {
@@ -36,7 +36,7 @@ function bestIn2(text, noFood) {
     while ((m = g.exec(text))) {
       if (!m[0].length) { g.lastIndex++; continue; }
       // 英単語は単語の途中に当てない（Pink の ink、Wondering の ring など）
-      if (/^[a-z][a-z ]*$/i.test(m[0]) && (/[a-z]/i.test(text[m.index - 1] || "") || /[a-z]/i.test(text[m.index + m[0].length] || ""))) continue;
+      if (/^[a-z][a-z ]*$/i.test(m[0]) && (/[a-z]/i.test(text[m.index - 1] || "") || (/[a-z]/i.test(text[m.index + m[0].length] || "") && !/^s?[^a-z]?$/i.test((text[m.index + m[0].length] || "") + (text[m.index + m[0].length + 1] || "")) ))) continue;
       const end = m.index + m[0].length; if (!best || end > best.end || (end === best.end && m[0].length > best.len)) best = { f, end, len: m[0].length };
     }
   }
@@ -45,12 +45,12 @@ function bestIn2(text, noFood) {
 function classify(title, type, extra, names) {
   let t0 = String(title);
   for (const n of names || []) if (n && n.length >= 3) t0 = t0.split(n).join(" ");
-  const t = t0.replace(/[「『"“][^」』"”]{0,30}[」』"”]/g, " ").replace(/[（(][^）)]{0,25}[）)]\s*$/, "").replace(COLOR_TAIL, "");
+  const t = t0.replace(/[「『"“][^」』"”]{0,30}[」』"”]/g, " ").replace(/[＜<][^＞>]{0,24}[＞>]/g, " ").replace(/[（(][^）)]{0,25}[）)]\s*$/, "").replace(COLOR_TAIL, "");
   for (const [re, lab] of STRONG) if (re.test(title)) return leaves.find((f) => f.label === lab);
   const noFood = GOODS.test(t);
   let f;
   // 1) 店がつけた種類（「食品 > ドリンク > ビール」のような分類はいちばん細かい段）が品目に当たればそれ
-  if (type) { const ty = type.includes(">") ? type.split(">").pop() : type; if (ty.length <= 24) { f = bestIn2(ty, false); if (f) return f; } }
+  if (type) { const ty = type.includes(">") ? type.split(">").pop() : type; if (ty.length <= 24) { f = bestIn2(ty, /用品|グッズ|雑貨|ツール|道具|ウェア|器|小物/.test(ty)); if (f) return f; } }
   // 2) 商品名（かっこの中の色名などを外して）、だめならかっこ込みで
   f = bestIn2(t.replace(/[（(][^）)]*[）)]/g, " "), noFood) || bestIn2(t, noFood);
   if (f) return f;
@@ -90,13 +90,16 @@ for (const f of files.sort()) {
   const s = JSON.parse(await fs.readFile(new URL(f, shopsDir), "utf8"));
   stat.shops++;
   let n = 0; const perKind = {};
+  // vendor 欄を「種類」として使うのは、店の中で vendor がたくさんあり、その多くが種類の名前になっている店だけ（Francfranc など）
+  const vendors = [...new Set(s.items.map((x) => x.vendor).filter(Boolean))];
+  const vendorIsKind = vendors.length >= 15 && vendors.filter((v) => v.length <= 20 && bestIn2(v, false)).length >= vendors.length * 0.5;
   // 新しく更新された順に（在庫の入れ替えに近い）
   const items = s.items.slice().sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
   for (const it of items) {
     stat.raw++;
-    if (/\bkids?\b|キッズ|ボクサー|ショーツ|ブラジャー|ナプキン(?!ホルダー)|講習|講座|セミナー|ワークショップ|体験|見学|試験|認定|社内|優待|専用】|会員限定|オンライン限定販売会|ご朱印|祝儀袋|のし袋|門松|お守り/i.test(it.title + " " + it.type)) continue;
+    if (/\bkids?\b|キッズ|ボクサー|ショーツ|ブラジャー|ナプキン(?!ホルダー)|講習|講座|セミナー|ワークショップ|体験|見学|試験|認定|社内|優待|専用】|会員限定|オンライン限定販売会|ご朱印|@.{0,8}校|教室|レッスン|コロニル|レザー(ソープ|クリーム|ローション|ケア)|シューケア|靴クリーム|防水スプレー|祝儀袋|のし袋|門松|お守り/i.test(it.title + " " + it.type)) continue;
     // 店によっては vendor 欄に「クッションカバー」のような種類が入っている。種類なら手がかりに、ブランド名なら商品名から外す
-    const vLeaf = it.vendor && it.vendor.length <= 20 ? bestIn2(it.vendor, false) : null;
+    const vLeaf = vendorIsKind && it.vendor && it.vendor.length <= 20 ? bestIn2(it.vendor, false) : null;
     const leaf = classify(it.title, vLeaf ? it.vendor : it.type, "", vLeaf ? [s.shop.split(/[（(|｜\s]/)[0]] : [it.vendor, s.shop.split(/[（(|｜\s]/)[0]]) || (vLeaf ? null : null);
     if (!leaf) { stat.unmatched++; if (unmatchedSamples.length < 400 && Math.random() < 0.3) unmatchedSamples.push(it.title + " | " + it.type); continue; }
     const key = norm(it.title) + "@" + s.domain;
