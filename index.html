@@ -667,20 +667,20 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       // ---- narrowing for heavy tappers: "keep the best few of this genre" screens ----
       // When far more items were hearted than the finale can compare, show them genre by genre
       // (up to 9 per screen) and keep a few per screen, until about NARROW_TARGET remain.
-      startNarrow: function (target) {
+      startNarrow: function (target, trigger) {
         target = target || 12;
         var ids = heartedIds();
         var stars = ids.filter(function (id) { return S.hearts[id] === 2; });
         // "めっちゃ欲しい" comes first: if there are enough of them, only they go on
         var pool = stars.length >= 6 ? stars : ids;
-        S.narrow = { target: target, pool: pool, queue: [], kept: [], done: 0, total: 0 };
+        S.narrow = { target: target, trigger: trigger || Math.max(target, 12), pool: pool, queue: [], kept: [], done: 0, total: 0 };
         E._narrowPass();
         return S.narrow;
       },
       _narrowPass: function () {
         var N = S.narrow; if (!N) return;
         // up to 12 the knockout handles it well; narrow only when clearly more
-        if (N.pool.length <= Math.max(N.target, 12) && !N.total) { N.queue = []; return; }
+        if (N.pool.length <= (N.trigger || Math.max(N.target, 12)) && !N.total) { N.queue = []; return; }
         if (N.pool.length <= N.target) { N.queue = []; return; }
         var sorted = N.pool.slice().sort(function (a, b) {
           var pa = byId[a], pb = byId[b];
@@ -690,7 +690,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         var nScreens = Math.ceil(sorted.length / 9), size = Math.ceil(sorted.length / nScreens), q = [];
         for (var i = 0; i < sorted.length; i += size) q.push(sorted.slice(i, i + size));
         var ratio = N.target / sorted.length;
-        N.queue = q.map(function (g) { return { ids: g, keep: Math.max(1, Math.min(g.length - 1, Math.round(g.length * ratio))) }; });
+        N.queue = q.map(function (g) { return { ids: g, keep: Math.max(1, Math.min(g.length - 1, Math.round(g.length * ratio) + 1)) }; });
         N.kept = []; N.total += q.length;
       },
       narrowNeeded: function () { return !!(S.narrow && S.narrow.queue.length); },
@@ -716,34 +716,34 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       // ---- pairwise "which do you want more?" ----
       // 1) knockout among the lowest seeds until K remain, 2) binary-insertion sort of those K.
       startTournament: function (K, budget) {
-        K = K || 6; budget = budget || 16;
+        K = K || 6; budget = budget || 20;
         var ids = heartedIds();
         if (S.narrow && S.narrow.pool && !S.narrow.queue.length) ids = S.narrow.pool.filter(function (id) { return byId[id]; });
-        var seeded = ids.slice().sort(function (a, b) {
-          return ((S.hearts[b] || 0) - (S.hearts[a] || 0)) || (score(byId[b]) - score(byId[a]));
-        });
-        // keep enough questions for sorting K (about 10); the rest go to the knockout
-        var maxPool = K + Math.max(0, budget - 10);
-        S.tour = { K: K, budget: budget, pool: seeded.slice(0, maxPool), cands: [], i: 0, list: [], lo: 0, hi: 0, phase: "ko", cmp: 0, pair: null, total: Math.max(1, Math.min(seeded.length, maxPool)) };
+        // "めっちゃ欲しい" first, then the rest, each in the order they were picked.
+        // No early knockout: an item only drops out after losing to the one in 6th place,
+        // so nothing picked early is thrown away just because it met another favorite first.
+        var order = {}; S.heartOrder.forEach(function (id, i) { order[id] = i; });
+        var cands = ids.slice().sort(function (a, b) { return ((S.hearts[b] || 0) - (S.hearts[a] || 0)) || ((order[a] || 0) - (order[b] || 0)); });
+        S.tour = { v: 2, K: K, budget: budget, cands: cands, i: 0, list: [], lo: 0, hi: 0, phase: "new", cmp: 0, pair: null, total: cands.length };
         S.ranking = null;
         E._advance();
         return S.tour;
       },
       _advance: function () {
         var T = S.tour; if (!T) return;
-        if (T.phase === "ko") {
-          if (T.pool.length > T.K && T.cmp < T.budget) { var n = T.pool.length; T.pair = [T.pool[n - 1], T.pool[n - 2]]; return; }
-          T.pool = T.pool.slice(0, T.K); T.cands = T.pool.slice(); T.phase = "new";
-        }
         while (true) {
           if (T.i >= T.cands.length) { T.pair = null; T.phase = "done"; S.ranking = T.list.slice(0, T.K); return; }
           var c = T.cands[T.i];
           if (T.phase === "new") {
-            if (T.list.length === 0 || T.cmp >= T.budget) { T.list.push(c); T.i++; continue; }
+            if (T.list.length === 0) { T.list.push(c); T.i++; continue; }
+            if (T.cmp >= T.budget) { if (T.list.length < T.K) T.list.push(c); T.i++; continue; }
+            if (T.list.length >= T.K) { T.phase = "gate"; T.pair = [c, T.list[T.K - 1]]; return; }
             T.lo = 0; T.hi = T.list.length; T.phase = "search";
           }
+          if (T.phase === "gate") { T.pair = [c, T.list[T.K - 1]]; return; }
           if (T.lo >= T.hi || T.cmp >= T.budget) {
-            T.list.splice(T.lo, 0, c); T.i++; T.phase = "new"; continue;
+            T.list.splice(T.lo, 0, c); if (T.list.length > T.K) T.list.length = T.K;
+            T.i++; T.phase = "new"; continue;
           }
           T.mid = (T.lo + T.hi) >> 1;
           T.pair = [c, T.list[T.mid]]; return;
@@ -754,9 +754,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         var T = S.tour; if (!T || !T.pair) return;
         var c = T.pair[0], candWins = winnerId === c;
         T.cmp++;
-        if (T.phase === "ko") {
-          var loser = candWins ? T.pair[1] : T.pair[0];
-          T.pool = T.pool.filter(function (x) { return x !== loser; });
+        if (T.phase === "gate") {
+          if (candWins) { T.lo = 0; T.hi = T.K - 1; T.phase = "search"; }
+          else { T.i++; T.phase = "new"; }
         } else if (T.phase === "search") {
           if (candWins) T.hi = T.mid; else T.lo = T.mid + 1;
         }
@@ -764,13 +764,13 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         E._advance();
       },
       pass: function () {
-        // "can't choose": decide by the seed order / score
+        // "can't choose": keep the one already placed (the earlier / starred pick)
         var T = S.tour; if (!T || !T.pair) return;
-        var a = byId[T.pair[0]], b = byId[T.pair[1]];
-        var sa = (S.hearts[a.id] || 0) * 10 + score(a), sb = (S.hearts[b.id] || 0) * 10 + score(b);
-        E.answer(sa > sb ? a.id : b.id);
+        var a = T.pair[0], b = T.pair[1];
+        var sa = (S.hearts[a] || 0), sb = (S.hearts[b] || 0);
+        E.answer(sa > sb ? a : b);
       },
-      tourProgress: function () { var T = S.tour; if (!T) return 1; if (T.phase === "ko") return 0.5 * (T.total - T.pool.length) / Math.max(1, T.total - T.K); return T.cands.length ? 0.5 + 0.5 * Math.min(1, T.i / T.cands.length) : 1; },
+      tourProgress: function () { var T = S.tour; if (!T) return 1; return T.cands.length ? Math.min(1, T.i / T.cands.length) : 1; },
       ranking: function () { return (S.ranking || []).filter(function (id) { return byId[id]; }); },
 
       serialize: function () { return JSON.parse(JSON.stringify(S)); },
@@ -789,6 +789,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
           Object.keys(S.w.kind).forEach(function (k) { if (S.w.kind[k] > 0) S.f.kind[k] = 1; });
         }
         if (S.narrow && [].concat(S.narrow.pool || [], S.narrow.kept || []).some(function (id) { return !byId[id]; })) S.narrow = null;
+        if (S.tour && S.tour.v !== 2) S.tour = null;
         if (S.tour && [].concat(S.tour.pool || [], S.tour.cands || [], S.tour.list || []).some(function (id) { return !byId[id]; })) S.tour = null;
         return true;
       }
@@ -1196,13 +1197,13 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     if (E.state.cur) E.commitRound();
     var ids = E.hearted();
     if (!ids.length) { phase = "empty"; show("sEmpty"); save(); return; }
-    E.startNarrow(9);
+    E.startNarrow(8, 8);
     if (E.narrowNeeded()) { phase = "narrow"; show("sNarrow"); renderNarrow(); save(); return; }
     startDuels();
   }
   function startDuels() {
     phase = "tour";
-    E.startTournament(6, 16);
+    E.startTournament(6, 20);
     show("sDuel"); renderDuel(); save();
   }
   // ---------- narrowing (only when many were picked) ----------
