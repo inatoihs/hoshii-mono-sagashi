@@ -3,7 +3,6 @@ window.PRODUCTS=[
   "id": "w1-01",
   "name": "アールグレイ オードパルファン 10mL",
   "brand": "SHIRO",
-  "price": 1760,
   "cat": "香り",
   "sub": "香水",
   "tags": [
@@ -20,7 +19,6 @@ window.PRODUCTS=[
   "id": "w1-02",
   "name": "ワンダーハニー ファンファントワレ すっきり果実のブラックティー 13mL",
   "brand": "ベキュアハニー",
-  "price": 1540,
   "cat": "香り",
   "sub": "香水",
   "tags": [
@@ -37,7 +35,6 @@ window.PRODUCTS=[
   "id": "w1-03",
   "name": "ソヴァージュ オードゥ トワレ 10ml",
   "brand": "Dior",
-  "price": 2650,
   "cat": "香り",
   "sub": "香水",
   "tags": [
@@ -54,7 +51,6 @@ window.PRODUCTS=[
   "id": "w1-04",
   "name": "フレグランス ボディスプラッシュ ブラックティー 95ml",
   "brand": "フェルナンダ",
-  "price": 1760,
   "cat": "香り",
   "sub": "ボディ・ヘアミスト",
   "tags": [
@@ -71,7 +67,6 @@ window.PRODUCTS=[
   "id": "w1-05",
   "name": "ホワイトティー ボディミスト 100mL",
   "brand": "SHIRO",
-  "price": 1980,
   "cat": "香り",
   "sub": "ボディ・ヘアミスト",
   "tags": [
@@ -88,7 +83,6 @@ window.PRODUCTS=[
   "id": "w1-06",
   "name": "ボディミスト スパークリング・ユズ 100mL",
   "brand": "SABON",
-  "price": 4400,
   "cat": "香り",
   "sub": "ボディ・ヘアミスト",
   "tags": [
@@ -105,7 +99,6 @@ window.PRODUCTS=[
   "id": "w1-07",
   "name": "ボディミスト チェリーブロッサム 100ml",
   "brand": "Laline",
-  "price": 3190,
   "cat": "香り",
   "sub": "ボディ・ヘアミスト",
   "tags": [
@@ -122,7 +115,6 @@ window.PRODUCTS=[
   "id": "w1-08",
   "name": "チェリーブロッサム ソフトハンドクリーム 30ml",
   "brand": "L'OCCITANE",
-  "price": 1540,
   "cat": "香り",
   "sub": "ハンドケア",
   "tags": [
@@ -139,7 +131,6 @@ window.PRODUCTS=[
   "id": "w1-09",
   "name": "エレオス アロマティック ハンドバーム 75mL",
   "brand": "Aesop",
-  "price": 4290,
   "cat": "香り",
   "sub": "ハンドケア",
   "tags": [
@@ -156,7 +147,6 @@ window.PRODUCTS=[
   "id": "w1-10",
   "name": "ハンドクリアジェル オーシャン 50ml",
   "brand": "Laline",
-  "price": 539,
   "cat": "香り",
   "sub": "ハンドケア",
   "tags": [
@@ -173,7 +163,6 @@ window.PRODUCTS=[
   "id": "w1-11",
   "name": "アールグレイ ハンド美容液 55g",
   "brand": "SHIRO",
-  "price": 3300,
   "cat": "香り",
   "sub": "ハンドケア",
   "tags": [
@@ -190,7 +179,6 @@ window.PRODUCTS=[
   "id": "w1-12",
   "name": "リードディフューザー ホワイトムスク 140ml",
   "brand": "John's Blend",
-  "price": 3278,
   "cat": "香り",
   "sub": "ルームフレグランス",
   "tags": [
@@ -207,7 +195,6 @@ window.PRODUCTS=[
   "id": "w1-13",
   "name": "ボディスクラブ パチュリ・ラベンダー・バニラ 60g",
   "brand": "SABON",
-  "price": 1320,
   "cat": "バスタイム",
   "sub": "ボディケア",
   "tags": [
@@ -224,7 +211,6 @@ window.PRODUCTS=[
   "id": "w1-14",
   "name": "ディオール アディクト リップ マキシマイザー 053 ピンクマニア",
   "brand": "Dior",
-  "price": 4840,
   "cat": "コスメ",
   "sub": "リップ・メイク",
   "tags": [
@@ -241,7 +227,6 @@ window.PRODUCTS=[
   "id": "w1-15",
   "name": "ファブリック&ルームミスト Seasons of Japan 柚子 200ml",
   "brand": "Heavenly Aroom",
-  "price": 1320,
   "cat": "香り",
   "sub": "ルームフレグランス",
   "tags": [
@@ -258,7 +243,6 @@ window.PRODUCTS=[
   "id": "w1-16",
   "name": "ライム バジル アンド マンダリン ルーム スプレー 50ml",
   "brand": "Jo Malone London",
-  "price": 4730,
   "cat": "香り",
   "sub": "ルームフレグランス",
   "tags": [
@@ -275,7 +259,6 @@ window.PRODUCTS=[
   "id": "w1-17",
   "name": "リードディフューザー ホワイトアクア 280mL",
   "brand": "ARTLAB.COLLECTION",
-  "price": 4180,
   "cat": "香り",
   "sub": "ルームフレグランス",
   "tags": [
@@ -292,7 +275,6 @@ window.PRODUCTS=[
   "id": "w1-18",
   "name": "ブルースカイ 200g",
   "brand": "LUSH",
-  "price": 1350,
   "cat": "バスタイム",
   "sub": "入浴剤",
   "tags": [
@@ -309,7 +291,6 @@ window.PRODUCTS=[
   "id": "w1-19",
   "name": "スリーピー バブルバー 100g",
   "brand": "LUSH",
-  "price": 900,
   "cat": "バスタイム",
   "sub": "入浴剤",
   "tags": [
@@ -326,7 +307,6 @@ window.PRODUCTS=[
   "id": "w1-20",
   "name": "バスソルト ラベンダーの香り 850g",
   "brand": "クナイプ",
-  "price": 2640,
   "cat": "バスタイム",
   "sub": "入浴剤",
   "tags": [
@@ -343,7 +323,6 @@ window.PRODUCTS=[
   "id": "w1-21",
   "name": "薬用BARTH中性重炭酸入浴剤 9錠",
   "brand": "BARTH",
-  "price": 990,
   "cat": "バスタイム",
   "sub": "入浴剤",
   "tags": [
@@ -360,7 +339,6 @@ window.PRODUCTS=[
   "id": "w1-22",
   "name": "バスミルク イチジクミルクの香り 480ml",
   "brand": "クナイプ",
-  "price": 1320,
   "cat": "バスタイム",
   "sub": "入浴剤",
   "tags": [
@@ -377,7 +355,6 @@ window.PRODUCTS=[
   "id": "w1-23",
   "name": "サンリットクレメンタイン&ベチバー バス&シャワージェル 300ml",
   "brand": "Molton Brown",
-  "price": 4840,
   "cat": "バスタイム",
   "sub": "ボディケア",
   "tags": [
@@ -394,7 +371,6 @@ window.PRODUCTS=[
   "id": "w1-24",
   "name": "ポメグラネート ノアール ボディ クレーム 50ml",
   "brand": "Jo Malone London",
-  "price": 4620,
   "cat": "バスタイム",
   "sub": "ボディケア",
   "tags": [
@@ -411,7 +387,6 @@ window.PRODUCTS=[
   "id": "w1-25",
   "name": "フィグピーチウーロンティー パフュームボディローション 480g",
   "brand": "TEABLESS",
-  "price": 2590,
   "cat": "バスタイム",
   "sub": "ボディケア",
   "tags": [
@@ -428,7 +403,6 @@ window.PRODUCTS=[
   "id": "w1-26",
   "name": "リップティント N 06 ピンクレッド",
   "brand": "OPERA",
-  "price": 1760,
   "cat": "コスメ",
   "sub": "リップ・メイク",
   "tags": [
@@ -445,7 +419,6 @@ window.PRODUCTS=[
   "id": "w1-27",
   "name": "クール ボディ ミスト N Ryo〈リョウ〉 50mL",
   "brand": "OSAJI",
-  "price": 2090,
   "cat": "コスメ",
   "sub": "スキンケア",
   "tags": [
@@ -462,7 +435,6 @@ window.PRODUCTS=[
   "id": "w1-28",
   "name": "ヘアモイスト ミスト 150mL",
   "brand": "OSAJI",
-  "price": 3630,
   "cat": "コスメ",
   "sub": "ヘアケア",
   "tags": [
@@ -479,7 +451,6 @@ window.PRODUCTS=[
   "id": "w1-29",
   "name": "スムージング ヘアミスト 100ml",
   "brand": "PAUL & JOE",
-  "price": 2200,
   "cat": "コスメ",
   "sub": "ヘアケア",
   "tags": [
@@ -496,7 +467,6 @@ window.PRODUCTS=[
   "id": "w1-30",
   "name": "フレグランス ヘアミスト ピーチ 30g",
   "brand": "マリ・クレール",
-  "price": 880,
   "cat": "コスメ",
   "sub": "ヘアケア",
   "tags": [
@@ -513,7 +483,6 @@ window.PRODUCTS=[
   "id": "w1-31",
   "name": "ミント&レモン ボディー&ヘアミスト 50ml",
   "brand": "生活の木",
-  "price": 1980,
   "cat": "コスメ",
   "sub": "ヘアケア",
   "tags": [
@@ -530,7 +499,6 @@ window.PRODUCTS=[
   "id": "w2-01",
   "name": "蒸気めぐるアイマスク 金木犀の香り 12枚",
   "brand": "めぐりズム",
-  "price": 1533,
   "cat": "ぬくぬく・癒し",
   "sub": "温めグッズ",
   "tags": [
@@ -548,7 +516,6 @@ window.PRODUCTS=[
   "id": "w2-02",
   "name": "リラックスゆたぽん 目もとホット 大きめ",
   "brand": "白元アース",
-  "price": 958,
   "cat": "ぬくぬく・癒し",
   "sub": "温めグッズ",
   "tags": [
@@ -566,7 +533,6 @@ window.PRODUCTS=[
   "id": "w2-03",
   "name": "あずきのチカラ フェイス蒸し",
   "brand": "あずきのチカラ",
-  "price": 1780,
   "cat": "ぬくぬく・癒し",
   "sub": "温めグッズ",
   "tags": [
@@ -584,7 +550,6 @@ window.PRODUCTS=[
   "id": "w2-04",
   "name": "あずきのチカラ おなか用",
   "brand": "あずきのチカラ",
-  "price": 1447,
   "cat": "ぬくぬく・癒し",
   "sub": "温めグッズ",
   "tags": [
@@ -602,7 +567,6 @@ window.PRODUCTS=[
   "id": "w2-05",
   "name": "nerugoo 充電式ホットアイマスク コットンキャンディー",
   "brand": "ルル",
-  "price": 4280,
   "cat": "ぬくぬく・癒し",
   "sub": "リラックス",
   "tags": [
@@ -620,7 +584,6 @@ window.PRODUCTS=[
   "id": "w2-06",
   "name": "ECLEAR iMask ジェル&ツボアイマスク リラックスモーヴ",
   "brand": "ELECOM",
-  "price": 3828,
   "cat": "ぬくぬく・癒し",
   "sub": "リラックス",
   "tags": [
@@ -638,7 +601,6 @@ window.PRODUCTS=[
   "id": "w2-07",
   "name": "ロゼ ロワイヤル ティーバッグ10個 ラベル缶",
   "brand": "LUPICIA",
-  "price": 1280,
   "cat": "おいしいもの",
   "sub": "紅茶・お茶",
   "tags": [
@@ -656,7 +618,6 @@ window.PRODUCTS=[
   "id": "w2-08",
   "name": "アフタヌーンティー ティーバッグ10個 ラベル缶",
   "brand": "LUPICIA",
-  "price": 1180,
   "cat": "おいしいもの",
   "sub": "紅茶・お茶",
   "tags": [
@@ -674,7 +635,6 @@ window.PRODUCTS=[
   "id": "w2-09",
   "name": "マーユーシャン 台湾紅茶ラテ 16p",
   "brand": "マーユーシャン",
-  "price": 1382,
   "cat": "おいしいもの",
   "sub": "紅茶・お茶",
   "tags": [
@@ -692,7 +652,6 @@ window.PRODUCTS=[
   "id": "w2-10",
   "name": "カフェカルディドリップ ドリップミニギフト 5種",
   "brand": "KALDI",
-  "price": 910,
   "cat": "おいしいもの",
   "sub": "コーヒー・ほか",
   "tags": [
@@ -709,7 +668,6 @@ window.PRODUCTS=[
   "id": "w2-11",
   "name": "カフェカルディドリップ コーヒーギフト 16p",
   "brand": "KALDI",
-  "price": 3240,
   "cat": "おいしいもの",
   "sub": "コーヒー・ほか",
   "tags": [
@@ -726,7 +684,6 @@ window.PRODUCTS=[
   "id": "w2-12",
   "name": "UNITEA ユニマグ 450ml",
   "brand": "KINTO",
-  "price": 1760,
   "cat": "キッチン・器",
   "sub": "マグ・グラス",
   "tags": [
@@ -744,7 +701,6 @@ window.PRODUCTS=[
   "id": "w2-13",
   "name": "マグカップ/星空 ネイビー",
   "brand": "Afternoon Tea LIVING",
-  "price": 2640,
   "cat": "キッチン・器",
   "sub": "マグ・グラス",
   "tags": [
@@ -762,7 +718,6 @@ window.PRODUCTS=[
   "id": "w2-14",
   "name": "富士山グラス",
   "brand": "Sghr スガハラ",
-  "price": 4950,
   "cat": "キッチン・器",
   "sub": "マグ・グラス",
   "tags": [
@@ -780,7 +735,6 @@ window.PRODUCTS=[
   "id": "w2-15",
   "name": "LUX マグ 280ml クリア",
   "brand": "KINTO",
-  "price": 2640,
   "cat": "キッチン・器",
   "sub": "マグ・グラス",
   "tags": [
@@ -798,7 +752,6 @@ window.PRODUCTS=[
   "id": "w2-16",
   "name": "Sghr Recycle 8オンス タンブラー",
   "brand": "Sghr スガハラ",
-  "price": 1980,
   "cat": "キッチン・器",
   "sub": "マグ・グラス",
   "tags": [
@@ -816,7 +769,6 @@ window.PRODUCTS=[
   "id": "w2-17",
   "name": "スタッキング収納可 マグカップ ネイビー",
   "brand": "Afternoon Tea LIVING",
-  "price": 1320,
   "cat": "キッチン・器",
   "sub": "マグ・グラス",
   "tags": [
@@ -834,7 +786,6 @@ window.PRODUCTS=[
   "id": "w2-18",
   "name": "茶茶急須 丸",
   "brand": "HARIO",
-  "price": 1380,
   "cat": "キッチン・器",
   "sub": "ティー道具",
   "tags": [
@@ -852,7 +803,6 @@ window.PRODUCTS=[
   "id": "w2-19",
   "name": "ジャンピングリーフポット",
   "brand": "HARIO",
-  "price": 1428,
   "cat": "キッチン・器",
   "sub": "ティー道具",
   "tags": [
@@ -870,7 +820,6 @@ window.PRODUCTS=[
   "id": "w2-20",
   "name": "Tea Infuser ストレーナー Goji",
   "brand": "Hydro Flask",
-  "price": 3520,
   "cat": "キッチン・器",
   "sub": "ティー道具",
   "tags": [
@@ -888,7 +837,6 @@ window.PRODUCTS=[
   "id": "w2-21",
   "name": "お手軽ティーポット マルティ",
   "brand": "HARIO",
-  "price": 1140,
   "cat": "キッチン・器",
   "sub": "ティー道具",
   "tags": [
@@ -906,7 +854,6 @@ window.PRODUCTS=[
   "id": "w3-01",
   "name": "ビジューリボンヘアアクセサリー",
   "brand": "Afternoon Tea",
-  "price": 2750,
   "cat": "身につける",
   "sub": "ヘアアクセ",
   "tags": [
@@ -924,7 +871,6 @@ window.PRODUCTS=[
   "id": "w3-02",
   "name": "バンスクリップ シルバー 大きめ クリア 透明 綺麗め レジン 上品 ヘアクリップ ヘアアクセサリー 09",
   "brand": "socco",
-  "price": 3300,
   "cat": "身につける",
   "sub": "ヘアアクセ",
   "tags": [
@@ -942,7 +888,6 @@ window.PRODUCTS=[
   "id": "w3-03",
   "name": "バンスクリップ 貝 シャボン玉 シルバー 大きめ クリア 透明 綺麗め レジン 上品 ヘアクリップ ヘアアクセサリー",
   "brand": "socco",
-  "price": 3000,
   "cat": "身につける",
   "sub": "ヘアアクセ",
   "tags": [
@@ -960,7 +905,6 @@ window.PRODUCTS=[
   "id": "w3-04",
   "name": "リボンヘアクリップ",
   "brand": "Afternoon Tea",
-  "price": 1980,
   "cat": "身につける",
   "sub": "ヘアアクセ",
   "tags": [
@@ -978,7 +922,6 @@ window.PRODUCTS=[
   "id": "w3-05",
   "name": "ラメ入りマフラー",
   "brand": "Afternoon Tea",
-  "price": 3168,
   "cat": "身につける",
   "sub": "冬小物",
   "tags": [
@@ -996,7 +939,6 @@ window.PRODUCTS=[
   "id": "w3-06",
   "name": "【洗える】ウールマフラー/Afternoon Tea Original Tartans",
   "brand": "Afternoon Tea",
-  "price": 3696,
   "cat": "身につける",
   "sub": "冬小物",
   "tags": [
@@ -1014,7 +956,6 @@ window.PRODUCTS=[
   "id": "w3-07",
   "name": "ヒーター付きハンドウォーマー",
   "brand": "Francfranc",
-  "price": 1750,
   "cat": "身につける",
   "sub": "冬小物",
   "tags": [
@@ -1032,7 +973,6 @@ window.PRODUCTS=[
   "id": "w3-08",
   "name": "ヒーター付きマフラー",
   "brand": "Francfranc",
-  "price": 1900,
   "cat": "身につける",
   "sub": "冬小物",
   "tags": [
@@ -1050,7 +990,6 @@ window.PRODUCTS=[
   "id": "w3-09",
   "name": "モヘアライク マフラー",
   "brand": "Francfranc",
-  "price": 3400,
   "cat": "身につける",
   "sub": "冬小物",
   "tags": [
@@ -1068,7 +1007,6 @@ window.PRODUCTS=[
   "id": "w3-10",
   "name": "シアーリブショートソックス",
   "brand": "Tabio",
-  "price": 1210,
   "cat": "身につける",
   "sub": "ソックス",
   "tags": [
@@ -1086,7 +1024,6 @@ window.PRODUCTS=[
   "id": "w3-11",
   "name": "足ベールシリーズ カバー風に履けて脱げない靴下 きれいタイプ",
   "brand": "Tabio（靴下屋）",
-  "price": 1210,
   "cat": "身につける",
   "sub": "ソックス",
   "tags": [
@@ -1104,7 +1041,6 @@ window.PRODUCTS=[
   "id": "w3-12",
   "name": "４枚ガラスのステンドグラスピアス（クリア）",
   "brand": "あとりえことね",
-  "price": 2500,
   "cat": "身につける",
   "sub": "アクセサリー",
   "tags": [
@@ -1122,7 +1058,6 @@ window.PRODUCTS=[
   "id": "w3-13",
   "name": "2個セット｜上品な輝きのヴィンテージガラスのイヤーカフ［クリア］",
   "brand": "PATON",
-  "price": 3600,
   "cat": "身につける",
   "sub": "アクセサリー",
   "tags": [
@@ -1140,7 +1075,6 @@ window.PRODUCTS=[
   "id": "w3-14",
   "name": "バブル イヤーカフ シルバー",
   "brand": "はなゆり",
-  "price": 1400,
   "cat": "身につける",
   "sub": "アクセサリー",
   "tags": [
@@ -1158,7 +1092,6 @@ window.PRODUCTS=[
   "id": "w3-15",
   "name": "フラットポーチ ベア/Afternoon Tea Original Tartans",
   "brand": "Afternoon Tea",
-  "price": 1936,
   "cat": "バッグ・ポーチ",
   "sub": "ポーチ",
   "tags": [
@@ -1176,7 +1109,6 @@ window.PRODUCTS=[
   "id": "w3-16",
   "name": "ツイード ポーチ S ピンク",
   "brand": "Francfranc",
-  "price": 2500,
   "cat": "バッグ・ポーチ",
   "sub": "ポーチ",
   "tags": [
@@ -1194,7 +1126,6 @@ window.PRODUCTS=[
   "id": "w3-17",
   "name": "ベル スタンドポーチ グレー",
   "brand": "Francfranc",
-  "price": 2900,
   "cat": "バッグ・ポーチ",
   "sub": "ポーチ",
   "tags": [
@@ -1212,7 +1143,6 @@ window.PRODUCTS=[
   "id": "w3-18",
   "name": "エコバッグ ポーチ付き/リバティプリント/PEANUTS",
   "brand": "Afternoon Tea",
-  "price": 2860,
   "cat": "バッグ・ポーチ",
   "sub": "ミニバッグ・エコバッグ",
   "tags": [
@@ -1230,7 +1160,6 @@ window.PRODUCTS=[
   "id": "w3-19",
   "name": "エコバッグ S コンパクト二層 スクエアロゴ",
   "brand": "Afternoon Tea",
-  "price": 1760,
   "cat": "バッグ・ポーチ",
   "sub": "ミニバッグ・エコバッグ",
   "tags": [
@@ -1248,7 +1177,6 @@ window.PRODUCTS=[
   "id": "w3-20",
   "name": "ポヨポヨ USBランプ ディア ホワイト",
   "brand": "Francfranc",
-  "price": 2280,
   "cat": "インテリア",
   "sub": "照明",
   "tags": [
@@ -1266,7 +1194,6 @@ window.PRODUCTS=[
   "id": "w3-21",
   "name": "シェル ランプ ピンク",
   "brand": "Francfranc",
-  "price": 3980,
   "cat": "インテリア",
   "sub": "照明",
   "tags": [
@@ -1284,7 +1211,6 @@ window.PRODUCTS=[
   "id": "w3-22",
   "name": "クラックル フラワーベース S クリア",
   "brand": "Francfranc",
-  "price": 1200,
   "cat": "インテリア",
   "sub": "花・グリーン",
   "tags": [
@@ -1302,7 +1228,6 @@ window.PRODUCTS=[
   "id": "w3-23",
   "name": "ラスター フラワーベース M",
   "brand": "Francfranc",
-  "price": 2500,
   "cat": "インテリア",
   "sub": "花・グリーン",
   "tags": [
@@ -1320,7 +1245,6 @@ window.PRODUCTS=[
   "id": "w3-24",
   "name": "フラワーベース ハシビロコウ",
   "brand": "Afternoon Tea",
-  "price": 990,
   "cat": "インテリア",
   "sub": "飾り・小物",
   "tags": [
@@ -1338,7 +1262,6 @@ window.PRODUCTS=[
   "id": "w3-25",
   "name": "シェル アクセサリートレイ クリア",
   "brand": "Francfranc",
-  "price": 1500,
   "cat": "インテリア",
   "sub": "飾り・小物",
   "tags": [
@@ -1356,7 +1279,6 @@ window.PRODUCTS=[
   "id": "w4-01",
   "name": "LAMY safari ジェットストリーム インサイド ボールペン",
   "brand": "LAMY",
-  "price": 3850,
   "cat": "デスク・勉強",
   "sub": "文房具",
   "tags": [
@@ -1374,7 +1296,6 @@ window.PRODUCTS=[
   "id": "w4-02",
   "name": "ジャーナルノート Mnemosyne A5 ドット方眼",
   "brand": "マルマン",
-  "price": 2970,
   "cat": "デスク・勉強",
   "sub": "ノート・手帳",
   "tags": [
@@ -1392,7 +1313,6 @@ window.PRODUCTS=[
   "id": "w4-03",
   "name": "広口1.0L Tritan Renew コーンフラワーブルー",
   "brand": "nalgene",
-  "price": 2860,
   "cat": "アウトドア・運動",
   "sub": "ボトル",
   "tags": [
@@ -1410,7 +1330,6 @@ window.PRODUCTS=[
   "id": "w4-04",
   "name": "SIXPAD Foot Roller",
   "brand": "SIXPAD",
-  "price": 3660,
   "cat": "アウトドア・運動",
   "sub": "トレーニング",
   "tags": [
@@ -1428,7 +1347,6 @@ window.PRODUCTS=[
   "id": "w4-05",
   "name": "ほぼ日手帳 2027 オリジナル 本体（A6・1月始まり）",
   "brand": "ほぼ日",
-  "price": 2860,
   "cat": "デスク・勉強",
   "sub": "ノート・手帳",
   "tags": [
@@ -1446,7 +1364,6 @@ window.PRODUCTS=[
   "id": "w4-06",
   "name": "kakuno 万年筆 まどろみカラー",
   "brand": "PILOT×ほぼ日",
-  "price": 1650,
   "cat": "デスク・勉強",
   "sub": "文房具",
   "tags": [
@@ -1464,7 +1381,6 @@ window.PRODUCTS=[
   "id": "w4-07",
   "name": "MDノート A5",
   "brand": "MD PRODUCT（ミドリ）",
-  "price": 1210,
   "cat": "デスク・勉強",
   "sub": "ノート・手帳",
   "tags": [
@@ -1482,7 +1398,6 @@ window.PRODUCTS=[
   "id": "w4-08",
   "name": "ハローキティ フラットペンケース comodo",
   "brand": "ほぼ日",
-  "price": 2860,
   "cat": "デスク・勉強",
   "sub": "文房具",
   "tags": [
@@ -1500,7 +1415,6 @@ window.PRODUCTS=[
   "id": "w4-09",
   "name": "広口0.5L Tritan Renew パステルグリーン",
   "brand": "nalgene",
-  "price": 2420,
   "cat": "アウトドア・運動",
   "sub": "ボトル",
   "tags": [
@@ -1518,7 +1432,6 @@ window.PRODUCTS=[
   "id": "w4-10",
   "name": "LAMY safari 万年筆 ホワイト 細字(F)",
   "brand": "LAMY",
-  "price": 4580,
   "cat": "デスク・勉強",
   "sub": "文房具",
   "tags": [
@@ -1536,7 +1449,6 @@ window.PRODUCTS=[
   "id": "w4-11",
   "name": "LAMY safari シャープペン レッド 0.5mm",
   "brand": "LAMY",
-  "price": 2820,
   "cat": "デスク・勉強",
   "sub": "文房具",
   "tags": [
@@ -1554,7 +1466,6 @@ window.PRODUCTS=[
   "id": "w4-12",
   "name": "ほぼ日5年手帳 2027-2031（A6）",
   "brand": "ほぼ日",
-  "price": 4620,
   "cat": "デスク・勉強",
   "sub": "ノート・手帳",
   "tags": [
@@ -1572,7 +1483,6 @@ window.PRODUCTS=[
   "id": "w4-13",
   "name": "Rhodiarama ゴールブック A5 ドット アイリス",
   "brand": "RHODIA",
-  "price": 3850,
   "cat": "デスク・勉強",
   "sub": "ノート・手帳",
   "tags": [
@@ -1590,7 +1500,6 @@ window.PRODUCTS=[
   "id": "w4-14",
   "name": "ほぼ日のホワイトボードカレンダー 2027 ポケット付き",
   "brand": "ほぼ日",
-  "price": 1980,
   "cat": "デスク・勉強",
   "sub": "デスクまわり",
   "tags": [
@@ -1608,7 +1517,6 @@ window.PRODUCTS=[
   "id": "w4-15",
   "name": "ブックスタンド 水色 G1620-14",
   "brand": "LIHIT LAB.",
-  "price": 1515,
   "cat": "デスク・勉強",
   "sub": "デスクまわり",
   "tags": [
@@ -1626,7 +1534,6 @@ window.PRODUCTS=[
   "id": "w4-16",
   "name": "こりほぐしローラー やわらかめ",
   "brand": "ビックカメラ取扱い",
-  "price": 1480,
   "cat": "デスク・勉強",
   "sub": "デスクまわり",
   "tags": [
@@ -1644,7 +1551,6 @@ window.PRODUCTS=[
   "id": "w4-17",
   "name": "宮越暁子 ほぼ日の下じき（ペンシルボード）",
   "brand": "ほぼ日",
-  "price": 770,
   "cat": "デスク・勉強",
   "sub": "デスクまわり",
   "tags": [
@@ -1662,7 +1568,6 @@ window.PRODUCTS=[
   "id": "w4-18",
   "name": "野電 2WAY ヘッドライト USB充電",
   "brand": "野電",
-  "price": 1330,
   "cat": "アウトドア・運動",
   "sub": "山・アウトドア",
   "tags": [
@@ -1680,7 +1585,6 @@ window.PRODUCTS=[
   "id": "w4-19",
   "name": "セラチューブ ブリスターパック 3m ヘビー",
   "brand": "THERABAND",
-  "price": 1590,
   "cat": "アウトドア・運動",
   "sub": "トレーニング",
   "tags": [
@@ -1698,7 +1602,6 @@ window.PRODUCTS=[
   "id": "w4-20",
   "name": "フォームローラー アザレアピンク",
   "brand": "ビックカメラ取扱い",
-  "price": 1680,
   "cat": "アウトドア・運動",
   "sub": "トレーニング",
   "tags": [
@@ -1716,7 +1619,6 @@ window.PRODUCTS=[
   "id": "w4-21",
   "name": "セラバンド フォーエントリー 1m ヘビー",
   "brand": "THERABAND",
-  "price": 1068,
   "cat": "アウトドア・運動",
   "sub": "トレーニング",
   "tags": [
@@ -1734,7 +1636,6 @@ window.PRODUCTS=[
   "id": "w4-22",
   "name": "ステンレスボトル 500ml ワンタッチ ストーンブラック FFM-502",
   "brand": "THERMOS",
-  "price": 2840,
   "cat": "アウトドア・運動",
   "sub": "ボトル",
   "tags": [
@@ -1752,7 +1653,6 @@ window.PRODUCTS=[
   "id": "w4-23",
   "name": "真空断熱ボトル 880ml フォグブルー MTS-W088",
   "brand": "TIGER",
-  "price": 4850,
   "cat": "アウトドア・運動",
   "sub": "ボトル",
   "tags": [
@@ -1770,7 +1670,6 @@ window.PRODUCTS=[
   "id": "w4-24",
   "name": "nalgene Tritan 広口1.0L（Pilgrim Surf+Supply 別注）",
   "brand": "nalgene×Pilgrim Surf+Supply",
-  "price": 3740,
   "cat": "アウトドア・運動",
   "sub": "ボトル",
   "tags": [
@@ -1788,7 +1687,6 @@ window.PRODUCTS=[
   "id": "w5-01",
   "name": "アズール ミニ 日本語版",
   "brand": "ホビージャパン",
-  "price": 2750,
   "cat": "遊び・体験",
   "sub": "ゲーム・パズル",
   "tags": [
@@ -1806,7 +1704,6 @@ window.PRODUCTS=[
   "id": "w5-02",
   "name": "花火/HANABI 第二版 日本語版",
   "brand": "ホビージャパン",
-  "price": 1780,
   "cat": "遊び・体験",
   "sub": "ゲーム・パズル",
   "tags": [
@@ -1824,7 +1721,6 @@ window.PRODUCTS=[
   "id": "w5-03",
   "name": "ボタニク 日本語版",
   "brand": "ホビージャパン",
-  "price": 3280,
   "cat": "遊び・体験",
   "sub": "ゲーム・パズル",
   "tags": [
@@ -1842,7 +1738,6 @@ window.PRODUCTS=[
   "id": "w5-04",
   "name": "EXIT 脱出：ザ・ゲーム 沈んだ財宝",
   "brand": "グループSNE",
-  "price": 2750,
   "cat": "遊び・体験",
   "sub": "ゲーム・パズル",
   "tags": [
@@ -1860,7 +1755,6 @@ window.PRODUCTS=[
   "id": "w5-05",
   "name": "はずる キャストラブ",
   "brand": "ハナヤマ",
-  "price": 1150,
   "cat": "遊び・体験",
   "sub": "ゲーム・パズル",
   "tags": [
@@ -1878,7 +1772,6 @@ window.PRODUCTS=[
   "id": "w5-06",
   "name": "アートキャンバス ゴッホ 星月夜 1000ピース",
   "brand": "ビバリー",
-  "price": 2650,
   "cat": "遊び・体験",
   "sub": "ゲーム・パズル",
   "tags": [
@@ -1896,7 +1789,6 @@ window.PRODUCTS=[
   "id": "w5-07",
   "name": "Eufy Security SmartTrack Link",
   "brand": "Anker",
-  "price": 2990,
   "cat": "ガジェット",
   "sub": "便利ガジェット",
   "tags": [
@@ -1914,7 +1806,6 @@ window.PRODUCTS=[
   "id": "w5-08",
   "name": "ESCALOGUE アリスと謎とくらやみの物語",
   "brand": "グループSNE",
-  "price": 2870,
   "cat": "遊び・体験",
   "sub": "ゲーム・パズル",
   "tags": [
@@ -1932,7 +1823,6 @@ window.PRODUCTS=[
   "id": "w5-09",
   "name": "ある謎解き作家の遺書",
   "brand": "SCRAP出版（藤崎翔）",
-  "price": 1430,
   "cat": "遊び・体験",
   "sub": "本",
   "tags": [
@@ -1950,7 +1840,6 @@ window.PRODUCTS=[
   "id": "w5-10",
   "name": "あなたも脱出できる―脱出ゲームのすべて",
   "brand": "L.E.ホール（安田均 監修）",
-  "price": 3300,
   "cat": "遊び・体験",
   "sub": "本",
   "tags": [
@@ -1968,7 +1857,6 @@ window.PRODUCTS=[
   "id": "w5-11",
   "name": "つちうら謎解きさんぽ vol.2『思い出の街に眠る謎』",
   "brand": "つちうら謎解きさんぽ",
-  "price": 1200,
   "cat": "遊び・体験",
   "sub": "体験ギフト",
   "tags": [
@@ -1986,7 +1874,6 @@ window.PRODUCTS=[
   "id": "w5-12",
   "name": "Anker Nano Charger (20W)",
   "brand": "Anker",
-  "price": 1790,
   "cat": "ガジェット",
   "sub": "充電・スマホ",
   "tags": [
@@ -2004,7 +1891,6 @@ window.PRODUCTS=[
   "id": "w5-13",
   "name": "Anker PowerLine III Flow USB-C & USB-C ケーブル",
   "brand": "Anker",
-  "price": 1790,
   "cat": "ガジェット",
   "sub": "充電・スマホ",
   "tags": [
@@ -2022,7 +1908,6 @@ window.PRODUCTS=[
   "id": "w5-14",
   "name": "Anker PowerLine III Flow USB-C & ライトニング ケーブル",
   "brand": "Anker",
-  "price": 2190,
   "cat": "ガジェット",
   "sub": "充電・スマホ",
   "tags": [
@@ -2040,7 +1925,6 @@ window.PRODUCTS=[
   "id": "w5-15",
   "name": "MOTTERU スマホリングスタンド MagSafe対応 オーロラ",
   "brand": "MOTTERU",
-  "price": 2320,
   "cat": "ガジェット",
   "sub": "充電・スマホ",
   "tags": [
@@ -2058,7 +1942,6 @@ window.PRODUCTS=[
   "id": "w5-16",
   "name": "マグネットスマホリング クリア MAGKEEP ホワイト",
   "brand": "エレコム",
-  "price": 1630,
   "cat": "ガジェット",
   "sub": "充電・スマホ",
   "tags": [
@@ -2076,7 +1959,6 @@ window.PRODUCTS=[
   "id": "w5-17",
   "name": "final E1000 RED",
   "brand": "final",
-  "price": 2480,
   "cat": "ガジェット",
   "sub": "オーディオ",
   "tags": [
@@ -2094,7 +1976,6 @@ window.PRODUCTS=[
   "id": "w5-18",
   "name": "final E2000",
   "brand": "final",
-  "price": 3530,
   "cat": "ガジェット",
   "sub": "オーディオ",
   "tags": [
@@ -2112,7 +1993,6 @@ window.PRODUCTS=[
   "id": "w5-19",
   "name": "LEXON MINO X Bluetoothスピーカー オレンジ",
   "brand": "LEXON",
-  "price": 4730,
   "cat": "ガジェット",
   "sub": "オーディオ",
   "tags": [
@@ -2130,7 +2010,6 @@ window.PRODUCTS=[
   "id": "w5-20",
   "name": "Eufy Security SmartTrack Card",
   "brand": "Anker",
-  "price": 3990,
   "cat": "ガジェット",
   "sub": "便利ガジェット",
   "tags": [
@@ -2148,7 +2027,6 @@ window.PRODUCTS=[
   "id": "w5-21",
   "name": "MCO USB加湿器 single mist UA-067W",
   "brand": "ミヨシ（MCO）",
-  "price": 2730,
   "cat": "ガジェット",
   "sub": "便利ガジェット",
   "tags": [
@@ -2166,7 +2044,6 @@ window.PRODUCTS=[
   "id": "w6-01",
   "name": "ヘアードライヤー ionity（イオニティ） 大風量/速乾モデル ダークグレー EH-NE4K-H",
   "brand": "Panasonic",
-  "price": 3590,
   "cat": "ガジェット",
   "sub": "便利ガジェット",
   "tags": [
@@ -2184,7 +2061,6 @@ window.PRODUCTS=[
   "id": "w6-02",
   "name": "【ギフト】赤ドライフラワーブーケ 花束 3color",
   "brand": "flower りのん",
-  "price": 3300,
   "cat": "インテリア",
   "sub": "花・グリーン",
   "tags": [
@@ -2202,7 +2078,6 @@ window.PRODUCTS=[
   "id": "w6-03",
   "name": "【選べる4カラー】ドライフラワーのミニブーケ",
   "brand": "howdy flower",
-  "price": 2200,
   "cat": "インテリア",
   "sub": "花・グリーン",
   "tags": [
@@ -2220,7 +2095,6 @@ window.PRODUCTS=[
   "id": "w6-04",
   "name": "ヘリンボーンバックVネックエプロン",
   "brand": "Afternoon Tea",
-  "price": 4620,
   "cat": "キッチン・器",
   "sub": "キッチン小物",
   "tags": [
@@ -2238,7 +2112,6 @@ window.PRODUCTS=[
   "id": "w6-05",
   "name": "マイクロファイバーバスローブ ブルー M 111R08",
   "brand": "LIFELIKE",
-  "price": 4400,
   "cat": "ぬくぬく・癒し",
   "sub": "ルームウェア小物",
   "tags": [
@@ -2256,7 +2129,6 @@ window.PRODUCTS=[
   "id": "w6-06",
   "name": "エステガウン バスローブゴムタイプ ホワイト",
   "brand": "HANA",
-  "price": 1540,
   "cat": "ぬくぬく・癒し",
   "sub": "ルームウェア小物",
   "tags": [
@@ -2274,7 +2146,6 @@ window.PRODUCTS=[
   "id": "w6-07",
   "name": "【WEB限定】シルク混ハイソックス",
   "brand": "Tabio",
-  "price": 1540,
   "cat": "身につける",
   "sub": "ソックス",
   "tags": [
@@ -2292,7 +2163,6 @@ window.PRODUCTS=[
   "id": "w6-08",
   "name": "【カシミヤ混】チクチクしにくいあったかニット風柄ハイソックス",
   "brand": "Tabio",
-  "price": 1650,
   "cat": "身につける",
   "sub": "ソックス",
   "tags": [
@@ -2305,5 +2175,181 @@ window.PRODUCTS=[
   "url": "https://tabio.com/products/011170133",
   "img": "https://cdn.shopify.com/s/files/1/0963/2520/6294/files/011170133_74_1.jpg?v=1795673848&width=1200",
   "shop": "Tabio"
+ },
+ {
+  "id": "w7-01",
+  "name": "中が見えて調理しやすい ノンオイルフライヤー 2.2L ブラック",
+  "brand": "ニトリ",
+  "cat": "キッチン・器",
+  "sub": "キッチン小物",
+  "tags": [
+   "ノンフライ",
+   "揚げ物",
+   "ヘルシー"
+  ],
+  "desc": "油を使わずからっと揚がる、窓つきのフライヤー",
+  "url": "https://www.nitori-net.jp/ec/product/2113400056121s/",
+  "img": "https://www.nitori-net.jp/ecstatic/image/product/2113400056121/211340005612101.jpg",
+  "shop": "ニトリネット"
+ },
+ {
+  "id": "w7-02",
+  "name": "ハーフホットサンドメーカー シェルピンク K-HS3-SP",
+  "brand": "Toffy",
+  "cat": "キッチン・器",
+  "sub": "キッチン小物",
+  "tags": [
+   "朝ごはん",
+   "ホットサンド",
+   "レトロ"
+  ],
+  "desc": "食パン1枚を半分に折って焼ける小さなホットサンドメーカー",
+  "url": "https://www.yodobashi.com/product/100000001006319736/",
+  "img": "https://image.yodobashi.com/product/100/000/001/006/319/736/100000001006319736_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-03",
+  "name": "ガラスケトル KYUSU VEK-30I",
+  "brand": "ビタントニオ",
+  "cat": "キッチン・器",
+  "sub": "ティー道具",
+  "tags": [
+   "紅茶",
+   "ガラス",
+   "煮出し"
+  ],
+  "desc": "お湯の様子が見えるガラスの電気ケトル。煮出しもできる",
+  "url": "https://www.yodobashi.com/product/100000001007351630/",
+  "img": "https://image.yodobashi.com/product/100/000/001/007/351/630/100000001007351630_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-04",
+  "name": "超音波式加湿器 タンク2.0L アロマ対応 パンナホワイト HHF5-PAW",
+  "brand": "Toffy",
+  "cat": "ぬくぬく・癒し",
+  "sub": "リラックス",
+  "tags": [
+   "加湿",
+   "アロマ",
+   "冬"
+  ],
+  "desc": "アロマも使えるやさしい色の加湿器",
+  "url": "https://www.yodobashi.com/product/100000001010189364/",
+  "img": "https://image.yodobashi.com/product/100/000/001/010/189/364/100000001010189364_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-05",
+  "name": "アロマディフューザー150 オリエンタルホワイトティー",
+  "brand": "MONOEARTH",
+  "cat": "香り",
+  "sub": "ルームフレグランス",
+  "tags": [
+   "白茶",
+   "シトラス",
+   "ウッディ"
+  ],
+  "desc": "白茶にシトラスと花を合わせた香りのリードディフューザー",
+  "url": "https://www.yodobashi.com/product/100000001008636691/",
+  "img": "https://image.yodobashi.com/product/100/000/001/008/636/691/100000001008636691_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-06",
+  "name": "SoundCore 2 ワイヤレススピーカー ライトピンク",
+  "brand": "Anker",
+  "cat": "ガジェット",
+  "sub": "オーディオ",
+  "tags": [
+   "Bluetooth",
+   "防水",
+   "ピンク"
+  ],
+  "desc": "防水で長く鳴る、手のひらサイズのスピーカー",
+  "url": "https://www.yodobashi.com/product/100000001009916955/",
+  "img": "https://image.yodobashi.com/product/100/000/001/009/916/955/100000001009916955_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-07",
+  "name": "Portable Bath Speaker ホワイト",
+  "brand": "CIO",
+  "cat": "ガジェット",
+  "sub": "オーディオ",
+  "tags": [
+   "お風呂",
+   "防水",
+   "マグネット"
+  ],
+  "desc": "お風呂の壁にくっつけて音楽が聴ける防水スピーカー",
+  "url": "https://www.yodobashi.com/product/100000001009286881/",
+  "img": "https://image.yodobashi.com/product/100/000/001/009/286/881/100000001009286881_10203_001.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-08",
+  "name": "軽量ボアブランケット シングル ピンク",
+  "brand": "nishikawa",
+  "cat": "ぬくぬく・癒し",
+  "sub": "温めグッズ",
+  "tags": [
+   "毛布",
+   "吸湿発熱",
+   "ふわふわ"
+  ],
+  "desc": "軽くてあったかい、ふわふわのボア毛布",
+  "url": "https://www.yodobashi.com/product/100000001010321245/",
+  "img": "https://image.yodobashi.com/product/100/000/001/010/321/245/100000001010321245_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-09",
+  "name": "リゲインテック ベロアブランケット ベージュ",
+  "brand": "LOGOS",
+  "cat": "ぬくぬく・癒し",
+  "sub": "温めグッズ",
+  "tags": [
+   "ひざかけ",
+   "ベロア",
+   "あったか"
+  ],
+  "desc": "体温を生かして温まる、なめらかなひざかけ",
+  "url": "https://www.yodobashi.com/product/100000001010308401/",
+  "img": "https://image.yodobashi.com/product/100/000/001/010/308/401/100000001010308401_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-10",
+  "name": "てんしとあくまシリーズ ブランケット入りマスコット クロミ",
+  "brand": "サンリオ",
+  "cat": "ぬくぬく・癒し",
+  "sub": "リラックス",
+  "tags": [
+   "サンリオ",
+   "ぬいぐるみ",
+   "ブランケット"
+  ],
+  "desc": "抱きしめたくなるマスコット。背中にブランケットが入っている",
+  "url": "https://www.yodobashi.com/product/100000001009225292/",
+  "img": "https://image.yodobashi.com/product/100/000/001/009/225/292/100000001009225292_10203.jpg",
+  "shop": "ヨドバシ.com"
+ },
+ {
+  "id": "w7-11",
+  "name": "ウッドトレーがついた 丸い卓上ミラー ブラウン",
+  "brand": "shesay",
+  "cat": "インテリア",
+  "sub": "飾り・小物",
+  "tags": [
+   "鏡",
+   "木",
+   "インテリア"
+  ],
+  "desc": "小物を置ける木のトレーつきの丸い鏡",
+  "url": "https://www.yodobashi.com/product/100000001009112309/",
+  "img": "https://image.yodobashi.com/product/100/000/001/009/112/309/100000001009112309_10203.jpg",
+  "shop": "ヨドバシ.com"
  }
 ];

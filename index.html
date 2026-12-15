@@ -111,7 +111,6 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 .info{padding:6px 2px 1px;display:flex;flex-direction:column;gap:1px;flex:1}
 .name{font-size:11.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
 .brand{font-size:10.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.price{font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .catname{font-size:14.5px;font-weight:700;line-height:1.3}
 .examples{font-size:10.5px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tag{font-size:10.5px;color:var(--ink2);font-weight:700}
@@ -179,7 +178,6 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 .dcard .info{padding:9px 10px 4px}
 .dcard .name{font-size:13.5px;-webkit-line-clamp:3;min-height:0}
 .dcard .brand{font-size:11.5px}
-.dcard .price{font-size:17px;margin-top:2px}
 .dcard .desc{font-size:11.5px;color:var(--ink2);line-height:1.5;margin-top:3px}
 .dcard.inl{animation:inl .45s cubic-bezier(.2,1.4,.4,1) backwards}
 .dcard.inr{animation:inr .45s cubic-bezier(.2,1.4,.4,1) backwards}
@@ -217,7 +215,6 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 .rcard .rx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .rcard .name{font-size:14px;min-height:0}
 .rcard .brand{font-size:11.5px}
-.rcard .price{font-size:15px}
 .rcard a{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px;font-size:12.5px;font-weight:700;color:var(--ink2);text-underline-offset:3px}
 .rcard.rank1{flex-direction:column;gap:10px;padding:0;background:var(--accent-soft);border-width:3px;box-shadow:5px 5px 0 var(--ink);overflow:visible;animation:stampin1 .7s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes stampin1{0%{opacity:0;transform:scale(1.6) rotate(-8deg)}60%{opacity:1;transform:scale(.97) rotate(1deg)}100%{transform:none}}
@@ -225,7 +222,6 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 .rcard.rank1 .rimg{flex:none;width:100%;height:auto;aspect-ratio:4/3;border-radius:13px 13px 0 0;border:0;border-bottom:2px solid var(--ink)}
 .rcard.rank1 .rx{padding:0 14px 10px}
 .rcard.rank1 .name{font-size:18px;-webkit-line-clamp:3}
-.rcard.rank1 .price{font-size:19px}
 .slot.top{min-height:310px}
 .slot.top .box{height:310px;justify-content:center;flex-direction:column}
 .slot.top .box span{font-size:44px;width:auto}
@@ -256,8 +252,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     <div class="hero">
       <div class="strip" id="strip" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
       <h1>ほしいものさがし</h1>
-      <p>130点の中から、タップで好みをしぼっていきます。<br>最後に残った6つが、あなたのほしいもの。</p>
-      <div class="budget">すべて5,000円以下</div>
+      <p><span id="count">たくさん</span>の中から、タップで好みをしぼっていきます。<br>最後に残った6つが、あなたのほしいもの。</p>
     </div>
     <div class="howto">
       <div class="step"><span class="stepno">1</span><div>気になるものをタップ（<span class="mark mk-h"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2.1 0 3.6 1.2 4.4 2.5h2.4C14 6.2 15.5 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg></span>気になる）</div></div>
@@ -267,7 +262,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     <button class="cta" id="btnStart">はじめる</button>
     <button class="sub-btn" id="btnResume" hidden>つづきから</button>
     <button class="sub-btn" id="btnLastResult" hidden>前回の結果を見る</button>
-    <p class="small">全8ラウンドで、途中でやめても続きから遊べます。値段は調べた日の時点のものです。</p>
+    <p class="small">全8ラウンドで、途中でやめても続きから遊べます。</p>
     <p class="credit">効果音: <a href="https://snd.dev/" target="_blank" rel="noopener noreferrer">SND</a>（snd-lib） / <a href="https://kenney.nl/" target="_blank" rel="noopener noreferrer">Kenney</a>（CC0）<br>紙吹雪: <a href="https://github.com/catdad/canvas-confetti" target="_blank" rel="noopener noreferrer">canvas-confetti</a>（ISC）</p>
   </section>
 
@@ -321,10 +316,20 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     <div class="rlist" id="rlist"></div>
     <button class="skip" id="btnSkip">すぐ全部見る</button>
     <div class="resbtns" id="resbtns">
-      <button class="cta" id="btnCopy">リストをコピー</button>
+      <button class="cta" id="btnCopy">結果のリンクをコピー</button>
       <button class="sub-btn" id="btnMore">続きをさがす</button>
       <button class="sub-btn" id="btnAgain">もう一回あそぶ</button>
     </div>
+  </section>
+
+  <!-- SHARED INTRO -->
+  <section class="screen" id="sShared">
+    <div class="hero">
+      <h1>ほしいものさがし</h1>
+      <p>ほしいものランキングが届きました。<br>タップすると結果発表がはじまります。</p>
+    </div>
+    <button class="cta" id="btnSharedPlay">結果発表を見る</button>
+    <button class="sub-btn" id="btnSharedOwn">自分もあそぶ</button>
   </section>
 
   <!-- EMPTY -->
@@ -674,6 +679,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   var STORE = "hoshii-mono-sagashi-v1";
   var PRODUCTS = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
   var E = null;
+  var PBY = {}; PRODUCTS.forEach(function (p) { if (p && p.id) PBY[p.id] = p; });
 
   // ---------- category look ----------
   var HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2.1 0 3.6 1.2 4.4 2.5h2.4C14 6.2 15.5 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
@@ -691,7 +697,6 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     var h = 0; for (var i = 0; i < (cat || "").length; i++) h = (h * 31 + cat.charCodeAt(i)) % 360;
     return ["", "hsl(" + h + ",18%,45%)", "hsl(" + h + ",18%,45%)"];
   }
-  function yen(n) { return "¥" + Number(n || 0).toLocaleString("ja-JP"); }
   function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -866,7 +871,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 
   // ---------- screens ----------
   function show(id) {
-    ["sStart", "sRound", "sNarrow", "sDuel", "sResult", "sEmpty"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
+    ["sStart", "sRound", "sNarrow", "sDuel", "sResult", "sEmpty", "sShared"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
     $("foot").hidden = id !== "sRound";
     window.scrollTo(0, 0);
   }
@@ -913,8 +918,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       th.appendChild(imgOrFallback(p, p.name, false));
       info.appendChild(el("div", "name", p.name));
       if (p.brand) info.appendChild(el("div", "brand", p.brand));
-      info.appendChild(el("div", "price", yen(p.price)));
-      b.setAttribute("aria-label", p.name + " " + yen(p.price));
+      b.setAttribute("aria-label", p.name);
     }
     b.appendChild(th); b.appendChild(info);
     var badge = el("span", "badge"); badge.appendChild(icon(level === 2 ? STAR : HEART)); badge.setAttribute("aria-hidden", "true");
@@ -994,7 +998,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     ids.forEach(function (id) {
       var p = E.byId[id], row = el("div", "row");
       var rt = el("div", "rt"); rt.appendChild(imgOrFallback(p, "", false)); row.appendChild(rt);
-      var rx = el("div", "rx"); rx.appendChild(el("div", "name", p.name)); rx.appendChild(el("div", "price", yen(p.price))); row.appendChild(rx);
+      var rx = el("div", "rx"); rx.appendChild(el("div", "name", p.name)); row.appendChild(rx);
       var lvb = el("button", E.state.hearts[id] === 2 ? "lv2" : "lv1"); lvb.appendChild(icon(E.state.hearts[id] === 2 ? STAR : HEART));
       lvb.setAttribute("aria-label", "めっちゃ欲しいの切り替え");
       lvb.addEventListener("click", function () { E.setHeart(id, E.state.hearts[id] === 2 ? 1 : 2); syncAfterSheet(); openSheet(); });
@@ -1060,9 +1064,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       var th = el("div", "thumb"); th.appendChild(imgOrFallback(p, p.name, false)); b.appendChild(th);
       var info = el("div", "info");
       if (E.state.hearts[id] === 2) { var t = el("span", "tag star"); t.appendChild(icon(STAR)); t.appendChild(document.createTextNode("めっちゃ欲しい")); info.appendChild(t); }
-      info.appendChild(el("div", "name", p.name)); info.appendChild(el("div", "price", yen(p.price)));
+      info.appendChild(el("div", "name", p.name));
       b.appendChild(info); b.appendChild(el("span", "chk"));
-      b.setAttribute("aria-label", p.name + " " + yen(p.price)); b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", p.name); b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", function () {
         Sound.init();
         var k = nSel.indexOf(id);
@@ -1099,7 +1103,6 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       if (E.state.hearts[id] === 2) { var tg = el("span", "tag star"); tg.appendChild(icon(STAR)); tg.appendChild(document.createTextNode("めっちゃ欲しい")); info.appendChild(tg); }
       info.appendChild(el("div", "name", p.name));
       if (p.brand) info.appendChild(el("div", "brand", p.brand));
-      info.appendChild(el("div", "price", yen(p.price)));
       if (p.desc) info.appendChild(el("div", "desc", p.desc));
       pickArea.appendChild(info); c.appendChild(pickArea);
       var u = safeUrl(p.url);
@@ -1127,10 +1130,21 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   }
 
   var revealToken = 0;
+  var sharedIds = null; // set when the page was opened from a result link
+  function shareIdsFromHash() {
+    var m = /^#r=([A-Za-z0-9,_-]+)$/.exec(location.hash || "");
+    if (!m) return null;
+    var seen = {}, out = [];
+    m[1].split(",").forEach(function (id) { if (PBY[id] && !seen[id] && out.length < 6) { seen[id] = 1; out.push(id); } });
+    return out.length ? out : null;
+  }
+  function currentIds() { return sharedIds || (E ? E.ranking() : []); }
   function goResult(instant) {
-    phase = "result"; save();
+    if (!sharedIds) { phase = "result"; save(); }
     show("sResult");
-    var ids = E.ranking();
+    var ids = currentIds();
+    $("btnMore").hidden = !!sharedIds;
+    $("btnAgain").textContent = sharedIds ? "自分もあそぶ" : "もう一回あそぶ";
     var list = $("rlist"); list.innerHTML = "";
     $("resbtns").classList.remove("on"); $("btnSkip").hidden = !!instant;
     $("resSub").textContent = ids.length > 1 ? "ほしいもの ベスト" + ids.length : "いちばん欲しいもの";
@@ -1139,14 +1153,13 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     });
     var token = ++revealToken;
     function put(k) {
-      var id = ids[k], p = E.byId[id], rank = k + 1;
+      var id = ids[k], p = PBY[id], rank = k + 1;
       var r = el("div", "rcard rank" + rank);
       r.appendChild(el("div", "rank", rank === 1 ? "1位" : String(rank)));
       var ri = el("div", "rimg"); ri.appendChild(imgOrFallback(p, p.name, false)); r.appendChild(ri);
       var rx = el("div", "rx");
       rx.appendChild(el("div", "name", p.name));
       if (p.brand) rx.appendChild(el("div", "brand", p.brand));
-      rx.appendChild(el("div", "price", yen(p.price)));
       var u = safeUrl(p.url);
       if (u) { var a = el("a", null, (p.shop ? p.shop + "で見る" : "お店で見る")); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; rx.appendChild(a); }
       r.appendChild(rx);
@@ -1183,22 +1196,20 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   }
   function skipReveal() { revealToken++; goResult(true); }
 
+  function resultLink() {
+    var ids = currentIds();
+    return location.origin + location.pathname + "#r=" + ids.join(",");
+  }
   function copyList() {
-    var ids = E.ranking();
-    var lines = ["ほしいものリスト"];
-    ids.forEach(function (id, k) {
-      var p = E.byId[id];
-      lines.push((k + 1) + ". " + p.name + (p.brand ? "（" + p.brand + "）" : "") + " " + yen(p.price));
-      if (safeUrl(p.url)) lines.push(p.url);
-    });
-    var text = lines.join("\n");
+    var text = resultLink();
+    var okMsg = "結果のリンクをコピーしました";
     function fallbackCopy() {
       var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
       document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
       var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
-      ta.remove(); toast(ok ? "コピーしました" : "コピーできませんでした");
+      ta.remove(); toast(ok ? okMsg : "コピーできませんでした");
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast("コピーしました"); }, fallbackCopy);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallbackCopy);
     else fallbackCopy();
     Sound.init(); Sound.tap(); buzz(10);
   }
@@ -1227,7 +1238,18 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   $("btnSkip").addEventListener("click", skipReveal);
   $("btnCopy").addEventListener("click", copyList);
   $("btnMore").addEventListener("click", function () { Sound.init(); searchMore(); });
-  $("btnAgain").addEventListener("click", function () { Sound.init(); revealToken++; startNew(); });
+  function leaveShared() {
+    sharedIds = null;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+  }
+  $("btnAgain").addEventListener("click", function () {
+    Sound.init(); revealToken++;
+    if (sharedIds) { leaveShared(); show("sStart"); bootSaved(); return; }
+    startNew();
+  });
+  $("btnSharedPlay").addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); goResult(false); });
+  $("btnSharedOwn").addEventListener("click", function () { Sound.init(); leaveShared(); show("sStart"); bootSaved(); });
+  window.addEventListener("hashchange", function () { var ids = shareIdsFromHash(); if (ids) { revealToken++; sharedIds = ids; show("sShared"); } });
   $("btnEmptyMore").addEventListener("click", function () { Sound.init(); searchMore(); });
   $("btnMute1").addEventListener("click", toggleMute);
   $("btnMute2").addEventListener("click", toggleMute);
@@ -1253,12 +1275,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       tryNext();
     });
   })();
-  (function boot() {
+  function bootSaved() {
     var saved = store.get();
-    if (saved && saved.muted) Sound.on = false;
-    setMuteIcons();
-    if (!PRODUCTS.length) { $("btnStart").disabled = true; $("btnStart").textContent = "準備中"; return; }
-    if (saved && saved.eng) {
+    if (saved && saved.eng && !E) {
       E = GiftEngine.create(PRODUCTS);
       if (E.restore(saved.eng)) {
         phase = saved.phase || "play";
@@ -1268,6 +1287,16 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         else if (phase !== "result" && phase !== "start") $("btnResume").hidden = false;
       }
     }
+  }
+  (function boot() {
+    var saved = store.get();
+    if (saved && saved.muted) Sound.on = false;
+    setMuteIcons();
+    $("count").textContent = PRODUCTS.length + "点";
+    if (!PRODUCTS.length) { $("btnStart").disabled = true; $("btnStart").textContent = "準備中"; return; }
+    sharedIds = shareIdsFromHash();
+    if (sharedIds) { show("sShared"); return; }
+    bootSaved();
   })();
 })();
 </script>
