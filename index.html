@@ -373,7 +373,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="products.js?v=20261215j"></script>
+<script src="products.js?v=20261215k"></script>
 
 <!-- ===== Engine: selection + ranking logic (no DOM; also runs under node for tests) ===== -->
 <script id="engine">
@@ -410,6 +410,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     var S = {
       v: 1, round: 1, totalRounds: opts.totalRounds || (hasKinds ? 8 : 7), who: opts.who === "f" || opts.who === "m" ? opts.who : "",
       w: { cat: {}, sub: {}, tag: {}, kind: {} },
+      f: { cat: {}, sub: {}, kind: {} },
       shown: {}, catShown: {}, hearts: {}, heartOrder: [],
       cur: null, tour: null, ranking: null, narrow: null
     };
@@ -441,14 +442,21 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     function catDropped(c) { return S.round > 2 && wc(c) <= -0.25; }
     function heartedIds() { return S.heartOrder.filter(function (id) { return S.hearts[id] > 0 && byId[id]; }); }
     // what the player narrowed to so far. null = nothing picked yet, so everything stays open
+    // (kept as explicit picks, so cards passed over in product rounds never undo what was picked)
+    function F() { if (!S.f) S.f = { cat: {}, sub: {}, kind: {} }; return S.f; }
+    function pickFocus(cat, sub, kind) {
+      var f = F(); f.cat[cat] = 1;
+      if (sub) f.sub[cat + "|" + sub] = 1;
+      if (sub && kind) f.kind[cat + "|" + sub + "|" + kind] = 1;
+    }
     function focusCats() {
-      var a = cats.filter(function (c) { return catOk(c) && wc(c) > 0; });
+      var a = cats.filter(function (c) { return catOk(c) && F().cat[c]; });
       return a.length ? a : null;
     }
     function focusSubs() {
       var fc = focusCats();
       var inFc = function (k) { return !fc || fc.indexOf(k.split("|")[0]) >= 0; };
-      var a = subKeys.filter(function (k) { return subOk(k) && inFc(k) && (S.w.sub[k] || 0) > 0; });
+      var a = subKeys.filter(function (k) { return subOk(k) && inFc(k) && F().sub[k]; });
       if (a.length) return a;
       return fc ? subKeys.filter(function (k) { return subOk(k) && inFc(k); }) : null;
     }
@@ -533,26 +541,27 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       // 3) the rest of the big groups picked in round 1. Only when all of that is used up does it go wider.
       var fs = focusSubs(), fc = focusCats();
       var tiers = [
-        function (p) { return p.kind && (S.w.kind[p.cat + "|" + p.sub + "|" + p.kind] || 0) > 0; },
+        function (p) { return p.kind && F().kind[p.cat + "|" + p.sub + "|" + p.kind]; },
         function (p) { return (!fs || fs.indexOf(p.cat + "|" + p.sub) >= 0) && wk(p) >= 0; },
         function (p) { return !fc || fc.indexOf(p.cat) >= 0; }
       ];
-      var pool = [], inPool = {};
-      function addAll(list) { list.forEach(function (p) { if (!inPool[p.id]) { inPool[p.id] = 1; pool.push(p); } }); }
+      var pool = [], tierOf = {};
+      function addAll(list, t) { list.forEach(function (p) { if (!(p.id in tierOf)) { tierOf[p.id] = t; pool.push(p); } }); }
       var fresh = PP.filter(function (p) { return !S.shown[p.id]; });
-      tiers.forEach(function (t) { if (pool.length < PER) addAll(fresh.filter(t)); });
+      tiers.forEach(function (t, i) { if (pool.length < PER) addAll(fresh.filter(t), i); });
       if (pool.length < PER) {
         // ran out of new items inside the picks: bring back shown-but-not-hearted ones, oldest first
         var back = PP.filter(function (p) { return S.shown[p.id] && !(S.hearts[p.id] > 0) && tiers[2](p); })
           .sort(function (a, b) { return S.shown[a.id] - S.shown[b.id]; });
-        addAll(back.slice(0, PER - pool.length));
+        addAll(back.slice(0, PER - pool.length), 3);
       }
-      if (pool.length < PER) addAll(fresh.filter(function (p) { return !catDropped(p.cat); }));
+      if (pool.length < PER) addAll(fresh.filter(function (p) { return !catDropped(p.cat); }), 4);
       var noise = {}; pool.forEach(function (p) { noise[p.id] = rng() * 0.8; });
       // one shop shouldn't fill a round: at most 3 cards per shop until nothing else is left
+      // (the narrower tier always comes first, so the variety caps only spread cards inside what was picked)
       function ok(p, cap) { return !ids[p.id] && (subCount[p.sub] || 0) < cap && (shopCount[p.brand] || 0) < cap; }
       function take(p) { ids[p.id] = 1; subCount[p.sub] = (subCount[p.sub] || 0) + 1; shopCount[p.brand] = (shopCount[p.brand] || 0) + 1; chosen.push({ t: "p", k: p.id }); }
-      var best = pool.slice().sort(function (a, b) { return (score(b) + noise[b.id]) - (score(a) + noise[a.id]); });
+      var best = pool.slice().sort(function (a, b) { return (tierOf[a.id] - tierOf[b.id]) || ((score(b) + noise[b.id]) - (score(a) + noise[a.id])); });
 
       // ~2 similar to what was hearted (same sub or shared tags)
       var hs = heartedIds().map(function (id) { return byId[id]; });
@@ -564,7 +573,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
           p.tags.forEach(function (t) { s += (hTag[t] ? 1 : 0); });
           return { p: p, s: s };
         }).filter(function (x) { return x.s > 0; })
-          .sort(function (a, b) { return (b.s + noise[b.p.id]) - (a.s + noise[a.p.id]); });
+          .sort(function (a, b) { return (tierOf[a.p.id] - tierOf[b.p.id]) || ((b.s + noise[b.p.id]) - (a.s + noise[a.p.id])); });
         for (var i = 0; i < sim.length && chosen.length < 2; i++) if (ok(sim[i].p, 3)) take(sim[i].p);
       }
       // ~1 exploration from the least-shown category, only when nothing was picked at all
@@ -575,9 +584,13 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         if (ex.length) take(ex[0]);
       }
       // ~6 best-scoring
-      for (var cap = 3; cap <= PER && chosen.length < PER; cap += 3) {
-        for (var j = 0; j < best.length && chosen.length < PER; j++) if (ok(best[j], cap)) take(best[j]);
-      }
+      var tierIds = [0, 1, 2, 3, 4];
+      tierIds.forEach(function (t) {
+        var list = best.filter(function (p) { return tierOf[p.id] === t; });
+        for (var cap = 3; cap <= PER && chosen.length < PER; cap += 3) {
+          for (var j = 0; j < list.length && chosen.length < PER; j++) if (ok(list[j], cap)) take(list[j]);
+        }
+      });
       return shuffle(chosen);
     }
 
@@ -620,13 +633,14 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
           var lv = c.levels[i] || 0;
           if (cd.t === "cat") {
             add(S.w.cat, cd.k, lv ? lv : -0.15);
+            if (lv) pickFocus(cd.k);
           } else if (cd.t === "sub") {
             var cat = cd.k.split("|")[0];
-            if (lv) { add(S.w.sub, cd.k, lv); add(S.w.cat, cat, lv * 0.5); }
+            if (lv) { add(S.w.sub, cd.k, lv); add(S.w.cat, cat, lv * 0.5); pickFocus(cat, cd.k.split("|")[1]); }
             else { add(S.w.sub, cd.k, -0.3); add(S.w.cat, cat, -0.15); }
           } else if (cd.t === "kind") {
             var ka = cd.k.split("|"), ksk = ka[0] + "|" + ka[1];
-            if (lv) { add(S.w.kind, cd.k, lv); add(S.w.sub, ksk, lv * 0.5); add(S.w.cat, ka[0], lv * 0.3); }
+            if (lv) { add(S.w.kind, cd.k, lv); add(S.w.sub, ksk, lv * 0.5); add(S.w.cat, ka[0], lv * 0.3); pickFocus(ka[0], ka[1], ka[2]); }
             else { add(S.w.kind, cd.k, -0.4); add(S.w.sub, ksk, -0.1); }
           } else {
             var p = byId[cd.k]; if (!p) return;
@@ -635,6 +649,8 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
             add(S.catShown, p.cat, 1);
             if (lv) {
               add(S.w.cat, p.cat, lv); add(S.w.sub, sk, lv);
+              // a hearted product pulls its own kind into the focus (only inside what is already open)
+              if (focusCats()) pickFocus(p.cat, p.sub, p.kind);
               if (p.kind) add(S.w.kind, sk + "|" + p.kind, lv);
               p.tags.forEach(function (t) { add(S.w.tag, t, lv * 0.5); });
             } else { add(S.w.sub, sk, -0.3); add(S.w.cat, p.cat, -0.15); }
@@ -756,7 +772,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       serialize: function () { return JSON.parse(JSON.stringify(S)); },
       restore: function (saved) {
         if (!saved || saved.v !== 1) return false;
-        ["round","totalRounds","who","w","shown","catShown","hearts","heartOrder","cur","tour","ranking","narrow"].forEach(function (k) { if (k in saved) S[k] = saved[k]; });
+        ["round","totalRounds","who","w","f","shown","catShown","hearts","heartOrder","cur","tour","ranking","narrow"].forEach(function (k) { if (k in saved) S[k] = saved[k]; });
         S.heartOrder = (S.heartOrder || []).filter(function (id) { return byId[id] && S.hearts[id] > 0; });
         Object.keys(S.hearts).forEach(function (id) { if (!byId[id]) delete S.hearts[id]; });
         if (S.cur && S.cur.cards && S.cur.cards.some(function (cd) { return (cd.t === "p" && !byId[cd.k]) || (cd.t === "cat" && !subsOf[cd.k]) || (cd.t === "sub" && subKeys.indexOf(cd.k) < 0) || (cd.t === "kind" && kindKeys.indexOf(cd.k) < 0); })) S.cur = null;
