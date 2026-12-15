@@ -6,3 +6,22 @@
 - `products.js`: 商品データ（2026-12-15時点で各店舗ページの価格と画像を確認）
 
 価格や在庫は変わることがあるので、買う前にリンク先のページで確かめてください。
+
+## 遊び方の流れ
+
+1. 9枚のカードから気になるものをタップ（2回で「めっちゃ欲しい」）。全8ラウンド。
+2. 選んだものが多いときは、ジャンルごとに「残すならどれ？」のしぼりこみ画面が入ります（9件程度まで）。
+3. 最後に「どっちが欲しい？」の2択（最大16回）で順位を決めて、上位6つを発表します。
+
+## 効果音のクレジット
+
+- [SND](https://snd.dev/)（[snd-lib](https://github.com/snd-lib/snd-lib)、DENTSU INC.）のキット02・03。コードはMITライセンス。音は個人・商用を問わず無料で使えますが、著作権は各サウンドデザイナーにあり、音源そのものの再配布は禁止されているため、このリポジトリには含めず、snd-libのREADMEにある公式のjsDelivr配信から読み込んでいます。
+- 読み込めないときの代わりの音: Kenney「Interface Sounds」（[www.kenney.nl](https://www.kenney.nl)、CC0）。GitHub上の配布 [Calinou/kenney-interface-sounds](https://github.com/Calinou/kenney-interface-sounds) から取り、`sounds/` に短く変換して置いています（ライセンス文は `sounds/LICENSE-kenney.txt`）。
+
+## 見た目について
+
+AIで作ったページにありがちな見た目（紫〜ピンクのグラデーション、絵文字の飾り、どこも同じ角丸カードと影、跳ねる動き）を避けるため、次の資料のチェック項目に沿って作り直しました。
+
+- [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
+- [Laith0003/ux-skill](https://github.com/Laith0003/ux-skill)（Anti-AI-slopの項目）
+- [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill)（お店や日用品のページは写真と文字と平たい色で落ち着かせる）
