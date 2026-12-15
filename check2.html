@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>img check2</title><body><pre id="o">checking...</pre>
+<script>
+var Y="100000001003020789 100000001001491445 100000001004190056 100000001004190001 100000001005315657 100000001006020189 100000001004197765 100000001006810934 100000001002989474 100000001007665836 100000001002087770 100000001007492006 100000001003903293 100000001005766678 100000001007022471 100000001004569878 100000001007088661 100000001002898392 100000001003988690 100000001002248037 100000001007462743 100000001007131344 100000001002571931 100000001009238070 100000001002929067 100000001009890910".split(" ");
+var SUF=["_10203_001.jpg","_10203_002.jpg","_10204.jpg","_10204_001.jpg","_10001.jpg","_10001_001.jpg","_10202.jpg","_10203_003.jpg"];
+var res={},left=Y.length*SUF.length;
+Y.forEach(function(y){var seg=y.match(/.{3}/g).join("/");res[y]=[];SUF.forEach(function(s){var i=new Image();i.referrerPolicy="no-referrer";
+i.onload=function(){if(i.naturalWidth>=50)res[y].push(s+":"+i.naturalWidth);fin()};i.onerror=fin;i.src="https://image.yodobashi.com/product/"+seg+"/"+y+s;});});
+function fin(){if(--left===0)document.getElementById("o").textContent="DONE\n"+Y.map(function(y){return y+" "+res[y].join(",")}).join("\n");}
+</script>
