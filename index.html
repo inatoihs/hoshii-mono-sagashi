@@ -56,6 +56,7 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
 .mk-h{color:var(--accent)} .mk-s{color:var(--star)}
 .cta{display:block;width:100%;min-height:54px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;font-size:17px}
 .cta:active{background:#3a3835}
+.cta:disabled{background:var(--line2);color:#fff}
 .sub-btn{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);font-weight:600;font-size:15px}
 .small{font-size:12px;color:var(--ink2);margin-top:14px;line-height:1.7}
 
@@ -293,7 +294,7 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
 
 <div class="foot" id="foot" hidden>
   <div class="footin">
-    <button class="decide" id="btnDecide">気になるが集まった！そろそろ決める</button>
+    <button class="decide" id="btnDecide">そろそろ順位を決める</button>
     <div class="footrow">
       <button class="tray" id="tray" aria-label="気になるリストを見る">
         <span class="traycount" id="trayCount"></span>
@@ -504,6 +505,8 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
       },
       _narrowPass: function () {
         var N = S.narrow; if (!N) return;
+        // up to 12 the knockout handles it well; narrow only when clearly more
+        if (N.pool.length <= Math.max(N.target, 12) && !N.total) { N.queue = []; return; }
         if (N.pool.length <= N.target) { N.queue = []; return; }
         var sorted = N.pool.slice().sort(function (a, b) {
           var pa = byId[a], pb = byId[b];
@@ -774,8 +777,8 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
       th.appendChild(ps2.length ? imgOrFallback(ps2[0], s, false) : fallback(c, s, false));
       info.appendChild(el("span", "tag", c));
       info.appendChild(el("div", "catname", s));
-      var names = E.products.filter(function (p) { return p.cat === c && p.sub === s; }).slice(0, 2).map(function (p) { return p.brand || p.name; });
-      info.appendChild(el("div", "examples", names.join("・")));
+      var names = E.products.filter(function (p) { return p.cat === c && p.sub === s; }).slice(0, 4).map(function (p) { return p.brand || p.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      info.appendChild(el("div", "examples", names.slice(0, 2).join("・")));
       b.setAttribute("aria-label", c + " " + s);
     } else {
       var p = E.byId[cd.k];
@@ -1082,8 +1085,14 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
   (function strip() {
     var picks = ["香り", "おいしいもの", "身につける", "インテリア", "キッチン・器"], box = $("strip").children;
     picks.forEach(function (c, i) {
-      var p = PRODUCTS.filter(function (x) { return x.cat === c && safeUrl(x.img); })[0];
-      if (p && box[i]) { var im = imgOrFallback(p, "", false); im.alt = ""; box[i].appendChild(im); }
+      var list = PRODUCTS.filter(function (x) { return x.cat === c && safeUrl(x.img); }), n = 0;
+      function tryNext() {
+        var p = list[n++]; if (!p || !box[i]) return;
+        var im = document.createElement("img"); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.setAttribute("referrerpolicy", "no-referrer");
+        im.addEventListener("error", function () { im.remove(); tryNext(); });
+        im.src = p.img; box[i].appendChild(im);
+      }
+      tryNext();
     });
   })();
   (function boot() {
