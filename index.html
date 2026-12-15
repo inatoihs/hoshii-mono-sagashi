@@ -777,6 +777,13 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         Object.keys(S.hearts).forEach(function (id) { if (!byId[id]) delete S.hearts[id]; });
         if (S.cur && S.cur.cards && S.cur.cards.some(function (cd) { return (cd.t === "p" && !byId[cd.k]) || (cd.t === "cat" && !subsOf[cd.k]) || (cd.t === "sub" && subKeys.indexOf(cd.k) < 0) || (cd.t === "kind" && kindKeys.indexOf(cd.k) < 0); })) S.cur = null;
         if (!S.w.kind) S.w.kind = {};
+        // games saved before picks were kept: rebuild them from the weights so "つづきから" stays narrowed
+        if (!saved.f) {
+          S.f = { cat: {}, sub: {}, kind: {} };
+          Object.keys(S.w.cat).forEach(function (k) { if (S.w.cat[k] > 0) S.f.cat[k] = 1; });
+          Object.keys(S.w.sub).forEach(function (k) { if (S.w.sub[k] > 0) { S.f.sub[k] = 1; S.f.cat[k.split("|")[0]] = 1; } });
+          Object.keys(S.w.kind).forEach(function (k) { if (S.w.kind[k] > 0) S.f.kind[k] = 1; });
+        }
         if (S.narrow && [].concat(S.narrow.pool || [], S.narrow.kept || []).some(function (id) { return !byId[id]; })) S.narrow = null;
         if (S.tour && [].concat(S.tour.pool || [], S.tour.cands || [], S.tour.list || []).some(function (id) { return !byId[id]; })) S.tour = null;
         return true;
