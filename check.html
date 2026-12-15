@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>img check</title><body><pre id="o">checking...</pre>
+<script src="products.js?v=20261215c"></script>
+<script>
+var P=window.PRODUCTS,bad=[],done=0;
+P.forEach(function(p){var i=new Image();i.referrerPolicy="no-referrer";
+i.onload=function(){if(i.naturalWidth<20)bad.push(p.id+" tiny");fin()};i.onerror=function(){bad.push(p.id+" ERR");fin()};i.src=p.img;});
+function fin(){done++;if(done===P.length)document.getElementById("o").textContent="TOTAL "+P.length+" BAD "+bad.length+"\n"+bad.join("\n");}
+</script>

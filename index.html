@@ -77,6 +77,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 .mk-h{color:var(--accent)} .mk-s{color:var(--star)}
 .cta{display:block;width:100%;min-height:58px;border-radius:18px;background:var(--accent);color:#fff;font-weight:700;font-size:19px;letter-spacing:.06em;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .06s,box-shadow .06s}
 .cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.whoq{margin:4px 0 10px;text-align:center;font-weight:700;font-size:16px}
+.whorow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.whorow .cta{font-size:16px;letter-spacing:.02em;min-height:54px;padding:0 4px}
 .cta:disabled{background:#e9dccd;color:var(--ink2);box-shadow:0 3px 0 var(--ink2);border-color:var(--ink2)}
 .sub-btn{display:block;width:100%;min-height:50px;margin-top:12px;border-radius:16px;border:2px solid var(--ink);background:var(--surface);font-weight:700;font-size:15px;box-shadow:0 4px 0 var(--ink);transition:transform .06s,box-shadow .06s}
 .sub-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -259,10 +262,16 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       <div class="step"><span class="stepno">2</span><div>もう一度タップで<span class="mark mk-s"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>めっちゃ欲しい。3回目で取り消し</div></div>
       <div class="step"><span class="stepno">3</span><div>最後は「どっちが欲しい？」で順位を決めます</div></div>
     </div>
-    <button class="cta" id="btnStart">はじめる</button>
+    <p class="whoq" id="whoQ">だれ向けのものをさがす？</p>
+    <div class="whorow" role="group" aria-labelledby="whoQ">
+      <button class="cta whob" data-who="f">女性向け</button>
+      <button class="cta whob" data-who="m">男性向け</button>
+      <button class="cta whob" data-who="">どちらでも</button>
+    </div>
+    <button class="cta" id="btnStart" hidden>はじめる</button>
     <button class="sub-btn" id="btnResume" hidden>つづきから</button>
     <button class="sub-btn" id="btnLastResult" hidden>前回の結果を見る</button>
-    <p class="small">全8ラウンドで、途中でやめても続きから遊べます。</p>
+    <p class="small">全7ラウンドで、途中でやめても続きから遊べます。</p>
     <p class="credit">効果音: <a href="https://snd.dev/" target="_blank" rel="noopener noreferrer">SND</a>（snd-lib） / <a href="https://kenney.nl/" target="_blank" rel="noopener noreferrer">Kenney</a>（CC0）<br>紙吹雪: <a href="https://github.com/catdad/canvas-confetti" target="_blank" rel="noopener noreferrer">canvas-confetti</a>（ISC）</p>
   </section>
 
@@ -364,13 +373,13 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="products.js?v=20261215b"></script>
+<script src="products.js?v=20261215c"></script>
 
 <!-- ===== Engine: selection + ranking logic (no DOM; also runs under node for tests) ===== -->
 <script id="engine">
 (function (root) {
   "use strict";
-  var CAT_ORDER = ["香り","バスタイム","コスメ","ぬくぬく・癒し","おいしいもの","キッチン・器","身につける","バッグ・ポーチ","インテリア","デスク・勉強","アウトドア・運動","遊び・体験","ガジェット"];
+  var CAT_ORDER = ["香り・バス","コスメ・身だしなみ","ぬくぬく・癒し","おいしいもの・お酒","キッチン・器","身につける","バッグ・財布","インテリア","デスク・PC","アウトドア・スポーツ","遊び・ホビー","ガジェット・工具"];
 
   function create(products, opts) {
     opts = opts || {};
@@ -390,7 +399,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     });
 
     var S = {
-      v: 1, round: 1, totalRounds: opts.totalRounds || 8,
+      v: 1, round: 1, totalRounds: opts.totalRounds || 7, who: opts.who === "f" || opts.who === "m" ? opts.who : "",
       w: { cat: {}, sub: {}, tag: {} },
       shown: {}, catShown: {}, hearts: {}, heartOrder: [],
       cur: null, tour: null, ranking: null, narrow: null
@@ -405,29 +414,37 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       for (var i = 0; i < p.tags.length; i++) s += 0.6 * (S.w.tag[p.tags[i]] || 0);
       return s;
     }
+    // "who" answer at the start: hide items made clearly for the other side (u = for anyone)
+    function whoOk(p) { return !S.who || !p.who || p.who === "u" || p.who === S.who; }
+    function poolP() { var a = P.filter(whoOk); return a.length >= 30 ? a : P; }
+    function subOk(k) { var i = k.indexOf("|"), c = k.slice(0, i), s = k.slice(i + 1); return poolP().some(function (p) { return p.cat === c && p.sub === s; }); }
+    function catOk(c) { return poolP().some(function (p) { return p.cat === c; }); }
+    // categories the player passed over twice (in the genre round and again in the detail round) stop coming back
+    function catDropped(c) { return S.round > 2 && wc(c) <= -0.25; }
     function heartedIds() { return S.heartOrder.filter(function (id) { return S.hearts[id] > 0 && byId[id]; }); }
 
     // ---- card builders ----
     function fillTo9(cards, used) {
       // generic filler so a round always has up to 9 cards even on tiny data
       if (cards.length < 9) {
-        shuffle(subKeys.slice()).forEach(function (k) { if (cards.length < 9 && !used["s:" + k]) { used["s:" + k] = 1; cards.push({ t: "sub", k: k }); } });
+        shuffle(subKeys.filter(subOk)).forEach(function (k) { if (cards.length < 9 && !used["s:" + k]) { used["s:" + k] = 1; cards.push({ t: "sub", k: k }); } });
       }
       if (cards.length < 9) {
-        shuffle(P.slice()).forEach(function (p) { if (cards.length < 9 && !used["p:" + p.id]) { used["p:" + p.id] = 1; cards.push({ t: "p", k: p.id }); } });
+        shuffle(poolP().slice()).forEach(function (p) { if (cards.length < 9 && !used["p:" + p.id]) { used["p:" + p.id] = 1; cards.push({ t: "p", k: p.id }); } });
       }
       return cards;
     }
 
     function catRound() {
       var used = {}, cards = [];
-      shuffle(cats.slice()).slice(0, 9).forEach(function (c) { used["c:" + c] = 1; cards.push({ t: "cat", k: c }); });
-      return shuffle(fillTo9(cards, used));
+      // every genre on one screen (12 at most), in a fixed order so it reads like a menu
+      cats.filter(catOk).slice(0, 12).forEach(function (c) { used["c:" + c] = 1; cards.push({ t: "cat", k: c }); });
+      return fillTo9(cards, used);
     }
 
     function subRound() {
       var used = {}, cards = [];
-      var ranked = subKeys.map(function (k) {
+      var ranked = subKeys.filter(subOk).map(function (k) {
         var c = k.split("|")[0];
         return { k: k, c: c, s: wc(c) + (S.w.sub[k] || 0) + rng() * 0.5 };
       }).sort(function (a, b) { return b.s - a.s; });
@@ -435,20 +452,24 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       function take(x) { used["s:" + x.k] = 1; perCat[x.c] = (perCat[x.c] || 0) + 1; cards.push({ t: "sub", k: x.k }); }
       ranked.forEach(function (x) { if (cards.length < 6 && (perCat[x.c] || 0) < 3) take(x); });
       // exploration: subs from categories the player did not pick
-      var explore = shuffle(ranked.filter(function (x) { return !used["s:" + x.k] && wc(x.c) <= 0; }));
+      var explore = shuffle(ranked.filter(function (x) { return !used["s:" + x.k] && wc(x.c) <= 0; })).slice(0, 2);
       explore.forEach(function (x) { if (cards.length < 9 && !perCat[x.c]) take(x); });
       ranked.forEach(function (x) { if (cards.length < 9 && !used["s:" + x.k]) take(x); });
       return shuffle(fillTo9(cards, used));
     }
 
+    // 12 product cards a round: more of a big catalog gets seen without adding screens
+    var PER = opts.perRound || 12;
     function productRound() {
       var chosen = [], ids = {}, subCount = {};
-      var pool = P.filter(function (p) { return !S.shown[p.id]; });
-      if (pool.length < 9) {
+      var PP = poolP();
+      var pool = PP.filter(function (p) { return !S.shown[p.id] && !catDropped(p.cat); });
+      if (pool.length < PER) pool = PP.filter(function (p) { return !S.shown[p.id]; });
+      if (pool.length < PER) {
         // ran out of new items: bring back shown-but-not-hearted ones, oldest first
-        var back = P.filter(function (p) { return S.shown[p.id] && !(S.hearts[p.id] > 0); })
+        var back = PP.filter(function (p) { return S.shown[p.id] && !(S.hearts[p.id] > 0); })
           .sort(function (a, b) { return S.shown[a.id] - S.shown[b.id]; });
-        pool = pool.concat(back.slice(0, 9 - pool.length));
+        pool = pool.concat(back.slice(0, PER - pool.length));
       }
       var noise = {}; pool.forEach(function (p) { noise[p.id] = rng() * 0.8; });
       function ok(p, cap) { return !ids[p.id] && (subCount[p.sub] || 0) < cap; }
@@ -468,16 +489,17 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
           .sort(function (a, b) { return (b.s + noise[b.p.id]) - (a.s + noise[a.p.id]); });
         for (var i = 0; i < sim.length && chosen.length < 2; i++) if (ok(sim[i].p, 3)) take(sim[i].p);
       }
-      // ~1 exploration from the least-shown category
+      // ~1 exploration from the least-shown category, only in the first product rounds;
+      // after that every card goes to what the player already showed interest in
       var catsInPool = {}; pool.forEach(function (p) { if (!ids[p.id]) catsInPool[p.cat] = 1; });
       var expCats = Object.keys(catsInPool).sort(function (a, b) { return ((S.catShown[a] || 0) - (S.catShown[b] || 0)) || (rng() - 0.5); });
-      if (expCats.length) {
+      if (expCats.length && S.round <= 5) {
         var ex = shuffle(pool.filter(function (p) { return p.cat === expCats[0] && !ids[p.id]; }));
         if (ex.length) take(ex[0]);
       }
       // ~6 best-scoring
-      for (var cap = 3; cap <= 9 && chosen.length < 9; cap += 3) {
-        for (var j = 0; j < best.length && chosen.length < 9; j++) if (ok(best[j], cap)) take(best[j]);
+      for (var cap = 3; cap <= PER && chosen.length < PER; cap += 3) {
+        for (var j = 0; j < best.length && chosen.length < PER; j++) if (ok(best[j], cap)) take(best[j]);
       }
       return shuffle(chosen);
     }
@@ -486,7 +508,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 
     // ---- public API ----
     var E = {
-      state: S, products: P, byId: byId, cats: cats, subsOf: subsOf, score: score,
+      state: S, products: P, byId: byId, cats: cats, subsOf: subsOf, score: score, whoOk: whoOk,
       catOrder: CAT_ORDER,
       roundType: roundType,
       isFinaleDue: function () { return S.round > S.totalRounds; },
@@ -652,10 +674,10 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       serialize: function () { return JSON.parse(JSON.stringify(S)); },
       restore: function (saved) {
         if (!saved || saved.v !== 1) return false;
-        ["round","totalRounds","w","shown","catShown","hearts","heartOrder","cur","tour","ranking","narrow"].forEach(function (k) { if (k in saved) S[k] = saved[k]; });
+        ["round","totalRounds","who","w","shown","catShown","hearts","heartOrder","cur","tour","ranking","narrow"].forEach(function (k) { if (k in saved) S[k] = saved[k]; });
         S.heartOrder = (S.heartOrder || []).filter(function (id) { return byId[id] && S.hearts[id] > 0; });
         Object.keys(S.hearts).forEach(function (id) { if (!byId[id]) delete S.hearts[id]; });
-        if (S.cur && S.cur.cards && S.cur.cards.some(function (cd) { return cd.t === "p" && !byId[cd.k]; })) S.cur = null;
+        if (S.cur && S.cur.cards && S.cur.cards.some(function (cd) { return (cd.t === "p" && !byId[cd.k]) || (cd.t === "cat" && !subsOf[cd.k]) || (cd.t === "sub" && subKeys.indexOf(cd.k) < 0); })) S.cur = null;
         if (S.narrow && [].concat(S.narrow.pool || [], S.narrow.kept || []).some(function (id) { return !byId[id]; })) S.narrow = null;
         if (S.tour && [].concat(S.tour.pool || [], S.tour.cands || [], S.tour.list || []).some(function (id) { return !byId[id]; })) S.tour = null;
         return true;
@@ -686,11 +708,11 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   function icon(svg) { var t = document.createElement("span"); t.innerHTML = svg; return t.firstChild; }
   // muted, flat tile colors per category (used only when a product image is missing)
   var CAT_LOOK = {
-    "香り": ["", "#9c6b78", "#9c6b78"], "バスタイム": ["", "#5f7f8f", "#5f7f8f"], "コスメ": ["", "#a0605f", "#a0605f"],
-    "ぬくぬく・癒し": ["", "#a77b54", "#a77b54"], "おいしいもの": ["", "#7a5a45", "#7a5a45"], "キッチン・器": ["", "#8a7a5c", "#8a7a5c"],
-    "身につける": ["", "#6f6577", "#6f6577"], "バッグ・ポーチ": ["", "#8d6a55", "#8d6a55"], "インテリア": ["", "#8f8250", "#8f8250"],
-    "デスク・勉強": ["", "#4f7466", "#4f7466"], "アウトドア・運動": ["", "#5d7251", "#5d7251"], "遊び・体験": ["", "#6d6a86", "#6d6a86"],
-    "ガジェット": ["", "#5a6675", "#5a6675"]
+    "香り・バス": ["", "#9c6b78", "#9c6b78"], "コスメ・身だしなみ": ["", "#a0605f", "#a0605f"],
+    "ぬくぬく・癒し": ["", "#a77b54", "#a77b54"], "おいしいもの・お酒": ["", "#7a5a45", "#7a5a45"], "キッチン・器": ["", "#8a7a5c", "#8a7a5c"],
+    "身につける": ["", "#6f6577", "#6f6577"], "バッグ・財布": ["", "#8d6a55", "#8d6a55"], "インテリア": ["", "#8f8250", "#8f8250"],
+    "デスク・PC": ["", "#4f7466", "#4f7466"], "アウトドア・スポーツ": ["", "#5d7251", "#5d7251"], "遊び・ホビー": ["", "#6d6a86", "#6d6a86"],
+    "ガジェット・工具": ["", "#5a6675", "#5a6675"]
   };
   function look(cat) {
     if (CAT_LOOK[cat]) return CAT_LOOK[cat];
@@ -896,21 +918,22 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     var th = el("div", "thumb"), info = el("div", "info");
     if (cd.t === "cat") {
       b.classList.add("catcard");
-      var ps = stableImgs(function (p) { return p.cat === cd.k; }, 4, cd.k);
+      var ps = stableImgs(function (p) { return p.cat === cd.k && E.whoOk(p); }, 4, cd.k);
       if (ps.length >= 4) { th.classList.add("collage"); ps.forEach(function (p) { th.appendChild(imgOrFallback(p, "", false)); }); }
       else if (ps.length) th.appendChild(imgOrFallback(ps[0], cd.k, false));
       else th.appendChild(fallback(cd.k, cd.k, false));
       info.appendChild(el("div", "catname", cd.k));
-      info.appendChild(el("div", "examples", (E.subsOf[cd.k] || []).slice(0, 3).join("・")));
+      var okSubs = (E.subsOf[cd.k] || []).filter(function (s0) { return E.products.some(function (p) { return p.cat === cd.k && p.sub === s0 && E.whoOk(p); }); });
+      info.appendChild(el("div", "examples", okSubs.slice(0, 3).join("・")));
       b.setAttribute("aria-label", cd.k);
     } else if (cd.t === "sub") {
       b.classList.add("catcard");
       var parts = cd.k.split("|"), c = parts[0], s = parts[1];
-      var ps2 = stableImgs(function (p) { return p.cat === c && p.sub === s; }, 1, cd.k);
+      var ps2 = stableImgs(function (p) { return p.cat === c && p.sub === s && E.whoOk(p); }, 1, cd.k);
       th.appendChild(ps2.length ? imgOrFallback(ps2[0], s, false) : fallback(c, s, false));
       info.appendChild(el("span", "tag", c));
       info.appendChild(el("div", "catname", s));
-      var names = E.products.filter(function (p) { return p.cat === c && p.sub === s; }).slice(0, 4).map(function (p) { return p.brand || p.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      var names = E.products.filter(function (p) { return p.cat === c && p.sub === s && E.whoOk(p); }).slice(0, 4).map(function (p) { return p.brand || p.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
       info.appendChild(el("div", "examples", names.slice(0, 2).join("・")));
       b.setAttribute("aria-label", c + " " + s);
     } else {
@@ -1017,9 +1040,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   }
 
   // ---------- flow ----------
-  function startNew() {
+  function startNew(who) {
     store.clear();
-    E = GiftEngine.create(PRODUCTS);
+    E = GiftEngine.create(PRODUCTS, { who: who || "" });
     phase = "play"; show("sRound"); renderRound(); save();
   }
   function nextRound() {
@@ -1220,7 +1243,10 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 
   // ---------- wiring ----------
   function toggleMute() { Sound.on = !Sound.on; Sound.init(); if (Sound.on) Sound.tap(); setMuteIcons(); save(); }
-  $("btnStart").addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); startNew(); FX.banner("スタート！", "気になるものをどんどんタップ"); });
+  $("btnStart").addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); startNew(""); FX.banner("スタート！", "気になるものをどんどんタップ"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".whob"), function (b) {
+    b.addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); startNew(b.dataset.who); FX.banner("スタート！", "気になるものをどんどんタップ"); });
+  });
   $("btnResume").addEventListener("click", function () {
     Sound.init();
     if (phase === "narrow") { if (E.narrowNeeded()) { show("sNarrow"); renderNarrow(); } else startDuels(); }
@@ -1245,7 +1271,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   $("btnAgain").addEventListener("click", function () {
     Sound.init(); revealToken++;
     if (sharedIds) { leaveShared(); show("sStart"); bootSaved(); return; }
-    startNew();
+    startNew(E && E.state.who);
   });
   $("btnSharedPlay").addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); goResult(false); });
   $("btnSharedOwn").addEventListener("click", function () { Sound.init(); leaveShared(); show("sStart"); bootSaved(); });
@@ -1263,7 +1289,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 
   // ---------- boot ----------
   (function strip() {
-    var picks = ["香り", "おいしいもの", "身につける", "インテリア", "キッチン・器"], box = $("strip").children;
+    var picks = ["香り・バス", "身につける", "遊び・ホビー", "キッチン・器", "アウトドア・スポーツ"], box = $("strip").children;
     picks.forEach(function (c, i) {
       var list = PRODUCTS.filter(function (x) { return x.cat === c && safeUrl(x.img); }), n = 0;
       function tryNext() {
