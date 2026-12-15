@@ -440,6 +440,29 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     // categories the player passed over twice (in the genre round and again in the detail round) stop coming back
     function catDropped(c) { return S.round > 2 && wc(c) <= -0.25; }
     function heartedIds() { return S.heartOrder.filter(function (id) { return S.hearts[id] > 0 && byId[id]; }); }
+    // what the player narrowed to so far. null = nothing picked yet, so everything stays open
+    function focusCats() {
+      var a = cats.filter(function (c) { return catOk(c) && wc(c) > 0; });
+      return a.length ? a : null;
+    }
+    function focusSubs() {
+      var fc = focusCats();
+      var inFc = function (k) { return !fc || fc.indexOf(k.split("|")[0]) >= 0; };
+      var a = subKeys.filter(function (k) { return subOk(k) && inFc(k) && (S.w.sub[k] || 0) > 0; });
+      if (a.length) return a;
+      return fc ? subKeys.filter(function (k) { return subOk(k) && inFc(k); }) : null;
+    }
+    // take ranked items in turns from each group so every picked group gets its share
+    function roundRobin(ranked, groupOf, max) {
+      var groups = {}, order = [], out = [];
+      ranked.forEach(function (x) { var g = groupOf(x); if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(x); });
+      for (var i = 0; out.length < max; i++) {
+        var any = false;
+        order.forEach(function (g) { if (out.length < max && groups[g][i]) { out.push(groups[g][i]); any = true; } });
+        if (!any) break;
+      }
+      return out;
+    }
 
     // ---- card builders ----
     function fillTo9(cards, used) {
@@ -462,6 +485,15 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 
     function subRound() {
       var used = {}, cards = [];
+      // round 2 shows only the groups inside what was picked in round 1
+      var fc = focusCats();
+      if (fc) {
+        var inside = subKeys.filter(function (k) { return subOk(k) && fc.indexOf(k.split("|")[0]) >= 0; }).map(function (k) {
+          var c = k.split("|")[0];
+          return { k: k, c: c, s: wc(c) + rng() * 0.5 };
+        }).sort(function (a, b) { return b.s - a.s; });
+        return shuffle(roundRobin(inside, function (x) { return x.c; }, 12).map(function (x) { return { t: "sub", k: x.k }; }));
+      }
       var ranked = subKeys.filter(subOk).map(function (k) {
         var c = k.split("|")[0];
         return { k: k, c: c, s: wc(c) + (S.w.sub[k] || 0) + rng() * 0.5 };
@@ -478,19 +510,17 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 
     // round 3: the kinds of things inside the groups the player liked (still no product names)
     function kindRound() {
-      var used = {}, cards = [];
-      var ranked = kindKeys.filter(kindOk).map(function (k) {
+      // round 3 shows only the kinds inside the groups picked in round 2 (or round 1 if none were picked)
+      var fs = focusSubs();
+      var ranked = kindKeys.filter(function (k) {
+        if (!kindOk(k)) return false;
+        var a = k.split("|");
+        return !fs || fs.indexOf(a[0] + "|" + a[1]) >= 0;
+      }).map(function (k) {
         var a = k.split("|"), sk = a[0] + "|" + a[1];
         return { k: k, c: a[0], sk: sk, s: wc(a[0]) + 1.5 * (S.w.sub[sk] || 0) + rng() * 0.4 };
       }).sort(function (x, y) { return y.s - x.s; });
-      var perSub = {}, perCat = {};
-      function take(x) { used[x.k] = 1; perSub[x.sk] = (perSub[x.sk] || 0) + 1; perCat[x.c] = (perCat[x.c] || 0) + 1; cards.push({ t: "kind", k: x.k }); }
-      // the liked groups first, a few kinds each
-      ranked.forEach(function (x) { if (cards.length < 10 && x.s > 0.3 && (perSub[x.sk] || 0) < 3 && (perCat[x.c] || 0) < 5) take(x); });
-      // 2 to explore from groups not picked yet
-      shuffle(ranked.filter(function (x) { return !used[x.k] && wc(x.c) <= 0 && !(S.w.sub[x.sk] > 0); })).slice(0, 2).forEach(function (x) { if (cards.length < 12) take(x); });
-      ranked.forEach(function (x) { if (cards.length < 12 && !used[x.k] && (perSub[x.sk] || 0) < 3) take(x); });
-      return shuffle(cards);
+      return shuffle(roundRobin(ranked, function (x) { return x.sk; }, 12).map(function (x) { return { t: "kind", k: x.k }; }));
     }
 
     // 12 product cards a round: more of a big catalog gets seen without adding screens
@@ -498,14 +528,26 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     function productRound() {
       var chosen = [], ids = {}, subCount = {}, shopCount = {};
       var PP = poolP();
-      var pool = PP.filter(function (p) { return !S.shown[p.id] && !catDropped(p.cat); });
-      if (pool.length < PER) pool = PP.filter(function (p) { return !S.shown[p.id]; });
+      // products come only from what was narrowed to, widest last:
+      // 1) the kinds picked in round 3, 2) the rest of the groups picked in round 2,
+      // 3) the rest of the big groups picked in round 1. Only when all of that is used up does it go wider.
+      var fs = focusSubs(), fc = focusCats();
+      var tiers = [
+        function (p) { return p.kind && (S.w.kind[p.cat + "|" + p.sub + "|" + p.kind] || 0) > 0; },
+        function (p) { return (!fs || fs.indexOf(p.cat + "|" + p.sub) >= 0) && wk(p) >= 0; },
+        function (p) { return !fc || fc.indexOf(p.cat) >= 0; }
+      ];
+      var pool = [], inPool = {};
+      function addAll(list) { list.forEach(function (p) { if (!inPool[p.id]) { inPool[p.id] = 1; pool.push(p); } }); }
+      var fresh = PP.filter(function (p) { return !S.shown[p.id]; });
+      tiers.forEach(function (t) { if (pool.length < PER) addAll(fresh.filter(t)); });
       if (pool.length < PER) {
-        // ran out of new items: bring back shown-but-not-hearted ones, oldest first
-        var back = PP.filter(function (p) { return S.shown[p.id] && !(S.hearts[p.id] > 0); })
+        // ran out of new items inside the picks: bring back shown-but-not-hearted ones, oldest first
+        var back = PP.filter(function (p) { return S.shown[p.id] && !(S.hearts[p.id] > 0) && tiers[2](p); })
           .sort(function (a, b) { return S.shown[a.id] - S.shown[b.id]; });
-        pool = pool.concat(back.slice(0, PER - pool.length));
+        addAll(back.slice(0, PER - pool.length));
       }
+      if (pool.length < PER) addAll(fresh.filter(function (p) { return !catDropped(p.cat); }));
       var noise = {}; pool.forEach(function (p) { noise[p.id] = rng() * 0.8; });
       // one shop shouldn't fill a round: at most 3 cards per shop until nothing else is left
       function ok(p, cap) { return !ids[p.id] && (subCount[p.sub] || 0) < cap && (shopCount[p.brand] || 0) < cap; }
@@ -525,11 +567,10 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
           .sort(function (a, b) { return (b.s + noise[b.p.id]) - (a.s + noise[a.p.id]); });
         for (var i = 0; i < sim.length && chosen.length < 2; i++) if (ok(sim[i].p, 3)) take(sim[i].p);
       }
-      // ~1 exploration from the least-shown category, only in the first product rounds;
-      // after that every card goes to what the player already showed interest in
+      // ~1 exploration from the least-shown category, only when nothing was picked at all
       var catsInPool = {}; pool.forEach(function (p) { if (!ids[p.id]) catsInPool[p.cat] = 1; });
       var expCats = Object.keys(catsInPool).sort(function (a, b) { return ((S.catShown[a] || 0) - (S.catShown[b] || 0)) || (rng() - 0.5); });
-      if (expCats.length && S.round <= 5) {
+      if (expCats.length && S.round <= 5 && !fc) {
         var ex = shuffle(pool.filter(function (p) { return p.cat === expCats[0] && !ids[p.id]; }));
         if (ex.length) take(ex[0]);
       }
