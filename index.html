@@ -496,7 +496,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     // 12 product cards a round: more of a big catalog gets seen without adding screens
     var PER = opts.perRound || 12;
     function productRound() {
-      var chosen = [], ids = {}, subCount = {};
+      var chosen = [], ids = {}, subCount = {}, shopCount = {};
       var PP = poolP();
       var pool = PP.filter(function (p) { return !S.shown[p.id] && !catDropped(p.cat); });
       if (pool.length < PER) pool = PP.filter(function (p) { return !S.shown[p.id]; });
@@ -507,8 +507,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         pool = pool.concat(back.slice(0, PER - pool.length));
       }
       var noise = {}; pool.forEach(function (p) { noise[p.id] = rng() * 0.8; });
-      function ok(p, cap) { return !ids[p.id] && (subCount[p.sub] || 0) < cap; }
-      function take(p) { ids[p.id] = 1; subCount[p.sub] = (subCount[p.sub] || 0) + 1; chosen.push({ t: "p", k: p.id }); }
+      // one shop shouldn't fill a round: at most 3 cards per shop until nothing else is left
+      function ok(p, cap) { return !ids[p.id] && (subCount[p.sub] || 0) < cap && (shopCount[p.brand] || 0) < cap; }
+      function take(p) { ids[p.id] = 1; subCount[p.sub] = (subCount[p.sub] || 0) + 1; shopCount[p.brand] = (shopCount[p.brand] || 0) + 1; chosen.push({ t: "p", k: p.id }); }
       var best = pool.slice().sort(function (a, b) { return (score(b) + noise[b.id]) - (score(a) + noise[a.id]); });
 
       // ~2 similar to what was hearted (same sub or shared tags)
