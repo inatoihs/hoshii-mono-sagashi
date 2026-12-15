@@ -64,7 +64,7 @@ function whoOf(f, text) {
   if (fem && !mal) return "f"; if (mal && !fem) return "m"; return "u";
 }
 function cleanName(t) {
-  let s = String(t).replace(/[【\[《〔（(]?(送料無料|ポイント\d+倍|クーポン[^】\]]*|ネコポス[^】\]]*|メール便[^】\]]*|公式|正規品|楽天\d位|あす楽|期間限定|数量限定|限定|新作|再入荷|予約)[】\]》〕）)]?/g, " ")
+  let s = String(t).replace(/【[^】]{0,20}】/g, " ").replace(/[【\[《〔（(]?(送料無料|ポイント\d+倍|クーポン[^】\]]*|ネコポス[^】\]]*|メール便[^】\]]*|公式|正規品|楽天\d位|あす楽|期間限定|数量限定|限定|新作|再入荷|予約)[】\]》〕）)]?/g, " ")
     .replace(/[【\[《〔][^】\]》〕]{0,20}[】\]》〕]/g, " ").replace(/[★☆◆◇■□●○※♪]/g, " ").replace(/\s+/g, " ").trim();
   if (s.length > 44) s = s.slice(0, 43) + "…";
   return s;
