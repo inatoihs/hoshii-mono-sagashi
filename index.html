@@ -373,7 +373,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="products.js?v=20261215e"></script>
+<script src="products.js?v=20261215f"></script>
 
 <!-- ===== Engine: selection + ranking logic (no DOM; also runs under node for tests) ===== -->
 <script id="engine">
@@ -947,10 +947,26 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     kind: ["どんな種類のものがいい？", "まだ商品名は出てきません。気になる種類をタップ"],
     p: ["ほしいものをタップ", "1回で気になる、2回でめっちゃ欲しい"]
   };
-  function stableImgs(filter, n, key) {
+  // cover pictures: spread over different groups (kinds or shops) so one series doesn't fill the collage
+  function stableImgs(filter, n, key, groupOf) {
     var arr = E.products.filter(function (p) { return filter(p) && safeUrl(p.img); });
     var h = 0; for (var i = 0; i < key.length; i++) h = (h * 33 + key.charCodeAt(i)) >>> 0;
-    var out = []; for (var j = 0; j < arr.length && out.length < n; j++) out.push(arr[(h + j) % arr.length]);
+    var groups = {}, names = [];
+    arr.forEach(function (p) { var g = groupOf ? groupOf(p) : ""; if (!groups[g]) { groups[g] = []; names.push(g); } groups[g].push(p); });
+    names.sort(function (a, b) { return groups[b].length - groups[a].length; });
+    var out = [], seenShop = {};
+    for (var round = 0; out.length < n && round < 50; round++) {
+      var added = false;
+      for (var k = 0; k < names.length && out.length < n; k++) {
+        var g = groups[names[(k + h) % names.length]];
+        if (round >= g.length) continue;
+        var pick = g[(h + round * 7) % g.length];
+        if (out.indexOf(pick) >= 0) continue;
+        if (round === 0 && seenShop[pick.brand] && names.length > n) continue;
+        seenShop[pick.brand] = 1; out.push(pick); added = true;
+      }
+      if (!added && round > 0) break;
+    }
     return out;
   }
   function buildCard(cd, i, level) {
@@ -960,7 +976,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     var th = el("div", "thumb"), info = el("div", "info");
     if (cd.t === "cat") {
       b.classList.add("catcard");
-      var ps = stableImgs(function (p) { return p.cat === cd.k && E.whoOk(p); }, 4, cd.k);
+      var ps = stableImgs(function (p) { return p.cat === cd.k && E.whoOk(p); }, 4, cd.k, function (p) { return p.sub + "|" + p.kind; });
       if (ps.length >= 4) { th.classList.add("collage"); ps.forEach(function (p) { th.appendChild(imgOrFallback(p, "", false)); }); }
       else if (ps.length) th.appendChild(imgOrFallback(ps[0], cd.k, false));
       else th.appendChild(fallback(cd.k, cd.k, false));
@@ -971,7 +987,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     } else if (cd.t === "sub") {
       b.classList.add("catcard");
       var parts = cd.k.split("|"), c = parts[0], s = parts[1];
-      var ps2 = stableImgs(function (p) { return p.cat === c && p.sub === s && E.whoOk(p); }, 1, cd.k);
+      var ps2 = stableImgs(function (p) { return p.cat === c && p.sub === s && E.whoOk(p); }, 1, cd.k, function (p) { return p.kind; });
       th.appendChild(ps2.length ? imgOrFallback(ps2[0], s, false) : fallback(c, s, false));
       info.appendChild(el("span", "tag", c));
       info.appendChild(el("div", "catname", s));
@@ -982,7 +998,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     } else if (cd.t === "kind") {
       b.classList.add("catcard");
       var ka = cd.k.split("|");
-      var ps3 = stableImgs(function (p) { return p.cat === ka[0] && p.sub === ka[1] && p.kind === ka[2] && E.whoOk(p); }, 4, cd.k);
+      var ps3 = stableImgs(function (p) { return p.cat === ka[0] && p.sub === ka[1] && p.kind === ka[2] && E.whoOk(p); }, 4, cd.k, function (p) { return p.brand; });
       if (ps3.length >= 4) { th.classList.add("collage"); ps3.forEach(function (p) { th.appendChild(imgOrFallback(p, "", false)); }); }
       else th.appendChild(ps3.length ? imgOrFallback(ps3[0], ka[2], false) : fallback(ka[0], ka[2], false));
       info.appendChild(el("span", "tag", ka[1]));
