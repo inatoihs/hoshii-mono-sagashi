@@ -1,25 +1,5 @@
-# 1回目: 公式通販の一覧ページと新千歳空港の公式コラム（検索結果に出たURL）
-https://shop.ishiya.co.jp/products.json?limit=250
-https://www.royce.com/goods/detail/?o_no=8400 goods/detail/\?o_no=\d+$ 40
-https://www.royce.com/goods/detail/?o_no=2054 goods/detail/\?o_no=\d+$ 40
-https://www.royce.com/contents/potatochip goods/detail/\?o_no=\d+$ 20
-https://www.rokkatei-eshop.com/store/ProductList.aspx?PSIZE=30&SKEY=price&SORDER=1&page=1 ProductDetail\.aspx\?(pcd|sku)=\d+$ 40
-https://www.rokkatei-eshop.com/store/top.aspx ProductDetail\.aspx\?(pcd|sku)=\d+$ 40
-https://www.letao.jp/category/CHEESECAKE/ /item/[A-Z]\d+\.html$ 30
-https://www.kitakaro.com/
-https://www.kitakaro.com/category/BAUM01/
-https://www.kitakaro.com/category/6/?__pc_site_mode=pc
-https://www.ryugetsu.co.jp/i/01891 /i/\d+$ 30
-https://www.ryugetsu.co.jp/i/02354
-https://www.kinotoya.com/shop/kind/cheesetart/ shop/(product/[^/]+/|detail/\?item_id=\d+) 20
-https://www.snaffles.jp/online_sales/ online_sales/[a-z_]+/$ 15
-https://www.hanabatakebokujo.com/products/caramel.html
-https://www.hanabatakebokujo.com/products/snacks.html
-https://www.hanabatakebokujo.com/products/sweets.html
-https://www.sato-suisan.co.jp/shop/product?category_id=135 shop/product/\d+ 20
-https://www.sato-suisan.co.jp/shop/product?category_id=120 shop/product/\d+ 20
-https://www.sato-suisan.co.jp/shop/product?category_id=117 shop/product/\d+ 20
-https://www.hokkaido-airports.com/ja/new-chitose/special/column/hokkaido-souvenir/
+# 2回目: 一覧ページから商品ページへ（見出しごとに画像と本文も取る）
+https://www.hokkaido-airports.com/ja/new-chitose/special/column/hokkaido-souvenir/ special/column/[a-z0-9-]+/$ 30
 https://www.hokkaido-airports.com/ja/new-chitose/special/column/sapporo-souvenir/
 https://www.hokkaido-airports.com/ja/new-chitose/special/column/hokkaido-souvenir-limited/
 https://www.hokkaido-airports.com/ja/new-chitose/special/column/hokkaido-souvenir-ranking/
@@ -27,3 +7,26 @@ https://www.hokkaido-airports.com/ja/new-chitose/special/column/airport-souvenir
 https://www.hokkaido-airports.com/ja/new-chitose/special/column/sapporo-souvenir-limited/
 https://www.hokkaido-airports.com/ja/new-chitose/special/column/hokkaido-souvenir-gift/
 https://www.hokkaido-airports.com/ja/new-chitose/special/column/hokkaido-souvenir-exclusive/
+https://www.kitakaro.com/category/OKAKI01/ /item/\d+\.html$ 25
+https://www.kitakaro.com/category/WINTER_SWEETS/ /item/\d+\.html$ 25
+https://www.kitakaro.com/category/LIMITED01/ /item/\d+\.html$ 25
+https://www.kitakaro.com/category/BAUM01/ /item/\d+\.html$ 15
+https://www.letao.jp/category/CHEESECAKE/ /item/[A-Z]+\d+\.html$ 20
+https://www.letao.jp/category/CHOCOLATE/ /item/[A-Z]+\d+\.html$ 20
+https://www.letao.jp/category/BAKED_SWEETS/ /item/[A-Z]+\d+\.html$ 20
+https://www.letao.jp/category/LANGUEDECHAT/ /item/[A-Z]+\d+\.html$ 15
+https://www.sato-suisan.co.jp/shop/product?category_id=135 shop/product/detail/\d+$ 20
+https://www.sato-suisan.co.jp/shop/product?category_id=120 shop/product/detail/\d+$ 20
+https://www.sato-suisan.co.jp/shop/product?category_id=117 shop/product/detail/\d+$ 20
+https://www.sato-suisan.co.jp/shop/contents/price-3000 shop/product/detail/\d+$ 25
+https://www.snaffles.jp/online_sales/cheese_omelette/
+https://www.snaffles.jp/online_sales/cookie/
+https://www.snaffles.jp/online_sales/jam_choco/
+https://www.ryugetsu.co.jp/ /i/\d+ 40
+https://www.rokkatei-eshop.com/store/top.aspx ProductDetail\.aspx\?(pcd|sku)=\d+$ 40
+https://www.yodobashi.com/store/500035/ /product/\d+/$ 60
+https://www.yodobashi.com/maker/5000028630/ /product/\d+/$ 15
+https://www.yodobashi.com/maker/5000025612/ /product/\d+/$ 10
+https://www.yodobashi.com/maker/0000040159/ /product/\d+/$ 15
+https://www.royce.com/goods/detail/?o_no=2054
+https://www.hanabatakebokujo.com/products/caramel.html

@@ -117,11 +117,23 @@ function pageInfo(url, h) {
   }).filter(Boolean).slice(0, 80);
   const h1 = strip((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
   const h2s = [...h.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)].map((m) => strip(m[1])).filter(Boolean).slice(0, 60);
+  // 見出しごとの区切り（見出し・最初の画像・本文の頭）
+  const sections = [];
+  const parts = h.split(/(?=<h[234][^>]*>)/i).slice(1, 120);
+  for (const part of parts) {
+    const head = strip((part.match(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/i) || [])[1] || "");
+    const im = part.match(/<img[^>]+>/i);
+    let img = null;
+    if (im) { const src = (im[0].match(/\s(?:data-src|data-original|src)=["']([^"']+)["']/i) || [])[1]; if (src && !/^data:/.test(src)) { try { img = new URL(dec(src), url).href; } catch (e) {} } }
+    const links = [...part.matchAll(/<a[^>]+href=["']([^"'#]+)["']/gi)].map((m) => { try { return new URL(dec(m[1]), url).href; } catch (e) { return null; } }).filter(Boolean).slice(0, 6);
+    sections.push({ head, img, text: strip(part).slice(0, 700), links });
+  }
   return {
+    sections,
     title: strip((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || ""),
     ogTitle: meta(h, "og:title"), ogImage: meta(h, "og:image"), desc: meta(h, "og:description") || meta(h, "description"),
     h1, h2s, ld: ldProducts(h), prices, soldout, imgs,
-    text: text.slice(0, 2500),
+    text: text.slice(0, 4000), dates: [...new Set(text.match(/20[0-9]{2}[年.\/-][0-9]{1,2}[月.\/-][0-9]{1,2}日?/g) || [])].slice(0, 6),
   };
 }
 
