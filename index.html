@@ -373,7 +373,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="products.js?v=20261215m"></script>
+<script src="products.js?v=20261215n"></script>
 
 <!-- ===== Engine: selection + ranking logic (no DOM; also runs under node for tests) ===== -->
 <script id="engine">
@@ -548,7 +548,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       var pool = [], tierOf = {};
       function addAll(list, t) { list.forEach(function (p) { if (!(p.id in tierOf)) { tierOf[p.id] = t; pool.push(p); } }); }
       var fresh = PP.filter(function (p) { return !S.shown[p.id]; });
-      tiers.forEach(function (t, i) { if (pool.length < PER) addAll(fresh.filter(t), i); });
+      // everything inside the picks goes in the pool, so the variety caps below can spread a round
+      // over several groups and shops instead of filling it from one narrow kind
+      tiers.forEach(function (t, i) { addAll(fresh.filter(t), i); });
       if (pool.length < PER) {
         // ran out of new items inside the picks: bring back shown-but-not-hearted ones, oldest first
         var back = PP.filter(function (p) { return S.shown[p.id] && !(S.hearts[p.id] > 0) && tiers[2](p); })
@@ -584,13 +586,14 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
         if (ex.length) take(ex[0]);
       }
       // ~6 best-scoring
-      var tierIds = [0, 1, 2, 3, 4];
-      tierIds.forEach(function (t) {
-        var list = best.filter(function (p) { return tierOf[p.id] === t; });
-        for (var cap = 3; cap <= PER && chosen.length < PER; cap += 3) {
-          for (var j = 0; j < list.length && chosen.length < PER; j++) if (ok(list[j], cap)) take(list[j]);
-        }
-      });
+      // inside the picks: the picked kinds first (up to 6 of a group, 4 of a shop), then the rest of the picks
+      // (3 each), then the caps loosen step by step. Outside the picks only when nothing inside is left.
+      function fill(t, subCap, shopCap) {
+        best.forEach(function (p) { if (chosen.length < PER && tierOf[p.id] === t && !ids[p.id] && (subCount[p.sub] || 0) < subCap && (shopCount[p.brand] || 0) < shopCap) take(p); });
+      }
+      fill(0, 6, 4); fill(1, 3, 3); fill(2, 3, 3);
+      for (var cap = 6; cap <= PER; cap += 3) { fill(0, cap, cap); fill(1, cap, cap); fill(2, cap, cap); }
+      [3, 4].forEach(function (t) { for (var c2 = 3; c2 <= PER; c2 += 3) fill(t, c2, c2); });
       return shuffle(chosen);
     }
 

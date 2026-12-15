@@ -66,6 +66,7 @@ function whoOf(f, text) {
 function cleanName(t) {
   let s = String(t).replace(/【[^】]{0,20}】/g, " ").replace(/[【\[《〔（(]?(送料無料|ポイント\d+倍|クーポン[^】\]]*|ネコポス[^】\]]*|メール便[^】\]]*|公式|正規品|楽天\d位|あす楽|期間限定|数量限定|限定|新作|再入荷|予約)[】\]》〕）)]?/g, " ")
     .replace(/[【\[《〔][^】\]》〕]{0,20}[】\]》〕]/g, " ").replace(/[★☆◆◇■□●○※♪]/g, " ").replace(/\s+/g, " ").trim();
+  s = s.replace(/\s*[-–|｜]\s*(SALE|sale|セール)\s*$/, "").trim();
   if (s.length > 44) s = s.slice(0, 43) + "…";
   return s;
 }
@@ -101,6 +102,8 @@ for (const f of files.sort()) {
     // 店によっては vendor 欄に「クッションカバー」のような種類が入っている。種類なら手がかりに、ブランド名なら商品名から外す
     const vLeaf = vendorIsKind && it.vendor && it.vendor.length <= 20 ? bestIn2(it.vendor, false) : null;
     const leaf = classify(it.title, vLeaf ? it.vendor : it.type, "", vLeaf ? [s.shop.split(/[（(|｜\s]/)[0]] : [it.vendor, s.shop.split(/[（(|｜\s]/)[0]]) || (vLeaf ? null : null);
+    // 冷感グッズは「体があたたまるもの」に入れない
+    if (leaf && leaf.top === "体があたたまるもの" && /ひんやり|冷感|クール|\bcool\b/i.test(it.title)) { stat.unmatched++; continue; }
     if (!leaf) { stat.unmatched++; if (unmatchedSamples.length < 400 && Math.random() < 0.3) unmatchedSamples.push(it.title + " | " + it.type); continue; }
     const key = norm(cleanName(it.title)) + "@" + s.domain;
     if (seen.has(key)) { stat.dup++; continue; }
@@ -120,6 +123,7 @@ if (curSrc) {
   const W = {}; new Function("window", curSrc)(W);
   for (const p of W.PRODUCTS || []) {
     const leaf = classify(p.name, "", [p.sub, (p.tags || []).join(" "), p.desc].join(" "), [p.brand]);
+    if (leaf && leaf.top === "体があたたまるもの" && /ひんやり|冷感|クール|\bcool\b/i.test(p.name)) { stat.unmatched++; continue; }
     if (!leaf) { stat.unmatched++; unmatchedSamples.push("[curated] " + p.name + " | " + p.sub); continue; }
     if (out.some((q) => q.url === p.url || (norm(q.name) === norm(p.name) && q.shop === p.shop))) { stat.dup++; continue; }
     curated++;
