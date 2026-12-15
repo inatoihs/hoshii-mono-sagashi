@@ -373,7 +373,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="products.js?v=20261215k"></script>
+<script src="products.js?v=20261215m"></script>
 
 <!-- ===== Engine: selection + ranking logic (no DOM; also runs under node for tests) ===== -->
 <script id="engine">
@@ -1385,6 +1385,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     if (phase === "narrow") { if (E.narrowNeeded()) { show("sNarrow"); renderNarrow(); } else startDuels(); }
     else if (phase === "tour") { show("sDuel"); if (!E.pair()) goResult(); else renderDuel(); }
     else if (phase === "empty") show("sEmpty");
+    else if (E.isFinaleDue()) goFinale();
     else { phase = "play"; show("sRound"); renderRound(); }
   });
   $("btnLastResult").addEventListener("click", function () { Sound.init(); goResult(true); });

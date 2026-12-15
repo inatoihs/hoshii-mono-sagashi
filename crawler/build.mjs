@@ -27,7 +27,7 @@ function bestIn(text) {
   return best && best.f;
 }
 // 服や器などの「もの」の名前があるときは、食べもの・飲みものには入れない（「GREAT BEER Tシャツ」など）
-const GOODS = /(Tシャツ|シャツ|パーカ|キャップ|ハット|タオル|手ぬぐい|てぬぐい|(?<!コーヒー|ティー|ドリップ)バッグ|ステッカー|グラス|マグ|カバー|ホルダー|ポーチ|ソックス|靴下|トート|ボトル|タンブラー|皿|プレート|クッション|ぬいぐるみ|キャンドル|スプーン|箸|どんぶり|丼|コースター|エプロン|ケース|風呂敷|キーホルダー|アクリル|缶バッジ|フィギュア|ポスター|傘|ブランケット|ハンカチ|(?<!ン)ジャー|ポット|カップ(?!ヌードル|麺|焼)|アイマスク|充電|ネイル|ルージュ|グロス|シャドウ|アイブロウ|ブラッシュ|精油|エッセンシャルオイル|アロマ|フレグランス|香水|コロン|ディフューザー|消臭|ロールオン|ミスト|ボディ|ハンド(?!ドリップ)|(?<!ド)リップ|入浴|バス(?!ク)|石けん|石鹸|ソープ|シャンプー|クリーム(?!チーズ)|ローション|美容)/;
+const GOODS = /(Tシャツ|シャツ|パーカ|キャップ|ハット|タオル|手ぬぐい|てぬぐい|(?<!コーヒー|ティー|ドリップ)バッグ|ステッカー|グラス|マグ|カバー|ホルダー|ポーチ|ソックス|靴下|トート|ボトル|タンブラー|皿|プレート|クッション|ぬいぐるみ|キャンドル|スプーン|箸|どんぶり|丼|コースター|エプロン|ケース|風呂敷|キーホルダー|アクリル|缶バッジ|フィギュア|ポスター|傘|ブランケット|ハンカチ|(?<!ン)ジャー|ポット|カップ(?!ヌードル|麺|焼)|アイマスク|充電|ネイル|ルージュ|グロス|シャドウ|アイブロウ|ブラッシュ|精油|エッセンシャルオイル|アロマ|フレグランス|香水|コロン|ディフューザー|消臭|ロールオン|ミスト|ボディ|ハンド(?!ドリップ)|(?<!ド)リップ|入浴|バス(?!ク)|石けん|石鹸|ソープ|シャンプー|クリーム(?!チーズ)|ローション|美容|ビューティー|オイル(?!サーディン|漬)|ディスペンサ)/;
 function bestIn2(text, noFood) {
   let best = null;
   for (const f of leaves) {
@@ -97,12 +97,12 @@ for (const f of files.sort()) {
   const items = s.items.slice().sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
   for (const it of items) {
     stat.raw++;
-    if (/\bkids?\b|キッズ|ボクサー|ショーツ|ブラジャー|ナプキン(?!ホルダー)|講習|講座|セミナー|ワークショップ|体験|見学|試験|認定|社内|優待|専用】|会員限定|オンライン限定販売会|ご朱印|@.{0,8}校|教室|レッスン|コロニル|レザー(ソープ|クリーム|ローション|ケア)|シューケア|靴クリーム|防水スプレー|祝儀袋|のし袋|門松|お守り/i.test(it.title + " " + it.type)) continue;
+    if (/\bkids?\b|キッズ|ボクサー|ショーツ|ブラジャー|ナプキン(?!ホルダー)|講習|講座|セミナー|ワークショップ|体験|見学|試験|認定|社内|優待|専用】|会員限定|オンライン限定販売会|ご朱印|取替用|交換用|専用ブラケット|ブラケット|変換アダプタ|@.{0,8}校|教室|レッスン|コロニル|レザー(ソープ|クリーム|ローション|ケア)|シューケア|靴クリーム|防水スプレー|祝儀袋|のし袋|門松|お守り/i.test(it.title + " " + it.type)) continue;
     // 店によっては vendor 欄に「クッションカバー」のような種類が入っている。種類なら手がかりに、ブランド名なら商品名から外す
     const vLeaf = vendorIsKind && it.vendor && it.vendor.length <= 20 ? bestIn2(it.vendor, false) : null;
     const leaf = classify(it.title, vLeaf ? it.vendor : it.type, "", vLeaf ? [s.shop.split(/[（(|｜\s]/)[0]] : [it.vendor, s.shop.split(/[（(|｜\s]/)[0]]) || (vLeaf ? null : null);
     if (!leaf) { stat.unmatched++; if (unmatchedSamples.length < 400 && Math.random() < 0.3) unmatchedSamples.push(it.title + " | " + it.type); continue; }
-    const key = norm(it.title) + "@" + s.domain;
+    const key = norm(cleanName(it.title)) + "@" + s.domain;
     if (seen.has(key)) { stat.dup++; continue; }
     if (n >= PER_SHOP || (perKind[leaf.label] || 0) >= PER_SHOP_KIND) { stat.capped++; continue; }
     seen.add(key); n++; perKind[leaf.label] = (perKind[leaf.label] || 0) + 1;
@@ -121,6 +121,7 @@ if (curSrc) {
   for (const p of W.PRODUCTS || []) {
     const leaf = classify(p.name, "", [p.sub, (p.tags || []).join(" "), p.desc].join(" "), [p.brand]);
     if (!leaf) { stat.unmatched++; unmatchedSamples.push("[curated] " + p.name + " | " + p.sub); continue; }
+    if (out.some((q) => q.url === p.url || (norm(q.name) === norm(p.name) && q.shop === p.shop))) { stat.dup++; continue; }
     curated++;
     out.push({ id: p.id, name: p.name, brand: p.brand, cat: leaf.top, sub: leaf.mid, kind: leaf.label, tags: [leaf.label].concat((p.tags || []).slice(0, 2)), desc: (p.desc || "").slice(0, 80), url: p.url, img: p.img, shop: p.shop, who: p.who || whoOf(leaf, p.name) });
   }
