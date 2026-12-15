@@ -222,9 +222,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
 .rcard.rank1 .rimg{flex:none;width:100%;height:auto;aspect-ratio:4/3;border-radius:13px 13px 0 0;border:0;border-bottom:2px solid var(--ink)}
 .rcard.rank1 .rx{padding:0 14px 10px}
 .rcard.rank1 .name{font-size:18px;-webkit-line-clamp:3}
-.slot.top{min-height:310px}
-.slot.top .box{height:310px;justify-content:center;flex-direction:column}
-.slot.top .box span{font-size:44px;width:auto}
+.slot.first{min-height:310px}
+.slot.first .box{height:310px;justify-content:center;flex-direction:column}
+.slot.first .box span{font-size:44px;width:auto}
 .resbtns{display:none;margin-top:22px}
 .resbtns.on{display:block;animation:fadeIn .3s ease-out}
 .toast{position:fixed;left:50%;bottom:calc(30px + var(--safe-b));transform:translateX(-50%);opacity:0;z-index:60;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;transition:opacity .15s;pointer-events:none;white-space:nowrap}
@@ -1149,7 +1149,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     $("resbtns").classList.remove("on"); $("btnSkip").hidden = !!instant;
     $("resSub").textContent = ids.length > 1 ? "ほしいもの ベスト" + ids.length : "いちばん欲しいもの";
     var slots = ids.map(function (id, k) {
-      var s = el("div", "slot" + (k === 0 ? " top" : "")); var box = el("div", "box"); box.appendChild(el("span", null, String(k + 1))); box.appendChild(document.createTextNode(k === 0 ? "いちばん欲しいものは…" : "")); s.appendChild(box); list.appendChild(s); return s;
+      var s = el("div", "slot" + (k === 0 ? " first" : "")); var box = el("div", "box"); box.appendChild(el("span", null, String(k + 1))); box.appendChild(document.createTextNode(k === 0 ? "いちばん欲しいものは…" : "")); s.appendChild(box); list.appendChild(s); return s;
     });
     var token = ++revealToken;
     function put(k) {
