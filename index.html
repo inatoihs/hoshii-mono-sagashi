@@ -836,7 +836,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   // variable reward: cheers come at random, not on every tap
   var CHEERS1 = ["いいね！", "それ好きそう", "センスいい", "わかる〜", "かわいい", "ナイス！"];
   var CHEERS2 = ["めっちゃ！", "それだ！", "運命かも", "これは本命", "ときめき！"];
-  var combo = { n: 0, t: 0 }, sinceCheer = 0;
+  var combo = { n: 0, t: 0 }, sinceCheer = 0, comboShown = false;
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   // ---------- particles + confetti ----------
@@ -959,13 +959,13 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     if (lv === 1) {
       Sound.tap(); buzz(12); FX.burst(cx, cy, "heart", 7);
       sinceCheer++;
-      if (combo.n === 4) { FX.cheer(cx, r.top, "ノってきた！"); sinceCheer = 0; }
-      else if (Math.random() < 0.18 + sinceCheer * 0.06) { FX.cheer(cx, r.top, pick(CHEERS1)); sinceCheer = 0; }
+      if (combo.n === 4 && !comboShown && sinceCheer > 2) { FX.cheer(cx, r.top, "ノってきた！"); sinceCheer = 0; comboShown = true; }
+      else if (sinceCheer > 2 && Math.random() < 0.12 + (sinceCheer - 3) * 0.04) { FX.cheer(cx, r.top, pick(CHEERS1)); sinceCheer = 0; }
     } else if (lv === 2) {
       Sound.star(); buzz([15, 40, 25]); FX.burst(cx, cy, "star", 10);
       if (!FX.confetti({ particleCount: 26, spread: 70, startVelocity: 22, scalar: 0.7, ticks: 90, origin: { x: cx / innerWidth, y: cy / innerHeight } })) FX.burst(cx, cy, "star", 6);
       FX.shake($("grid"), 3, 220);
-      if (Math.random() < 0.6) FX.cheer(cx, r.top, pick(CHEERS2), true);
+      if (sinceCheer > 1 && Math.random() < 0.45) { FX.cheer(cx, r.top, pick(CHEERS2), true); sinceCheer = 0; } else sinceCheer++;
     } else { Sound.off(); }
     if (cd.t === "p" && lv > 0) {
       renderTray(false);
@@ -1019,6 +1019,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     phase = "play"; show("sRound"); renderRound(); save();
   }
   function nextRound() {
+    comboShown = false;
     Sound.init(); Sound.next(); buzz(8);
     E.commitRound();
     if (E.isFinaleDue()) return goFinale();
