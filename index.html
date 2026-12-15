@@ -565,6 +565,10 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
       function ok(p, cap) { return !ids[p.id] && (subCount[p.sub] || 0) < cap && (shopCount[p.brand] || 0) < cap; }
       function take(p) { ids[p.id] = 1; subCount[p.sub] = (subCount[p.sub] || 0) + 1; shopCount[p.brand] = (shopCount[p.brand] || 0) + 1; chosen.push({ t: "p", k: p.id }); }
       var best = pool.slice().sort(function (a, b) { return (tierOf[a.id] - tierOf[b.id]) || ((score(b) + noise[b.id]) - (score(a) + noise[a.id])); });
+      // inside the picked kinds, take turns kind by kind, so a kind picked early keeps showing up
+      // even after later rounds pile weight onto another kind
+      var t0 = best.filter(function (p) { return tierOf[p.id] === 0; });
+      best = roundRobin(t0, function (p) { return p.cat + "|" + p.sub + "|" + p.kind; }, t0.length).concat(best.filter(function (p) { return tierOf[p.id] !== 0; }));
 
       // ~2 similar to what was hearted (same sub or shared tags)
       var hs = heartedIds().map(function (id) { return byId[id]; });
