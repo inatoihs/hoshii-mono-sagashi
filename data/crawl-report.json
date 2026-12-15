@@ -18,15 +18,39 @@
   "kept": 0
  },
  {
-  "domain": "ankerjapan.com",
-  "status": "terms_ban",
+  "domain": "amameria.com",
+  "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
-  "base": "https://www.ankerjapan.com",
+  "base": "https://amameria.com"
+ },
+ {
+  "domain": "amber-tokyo.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "ambientec.co.jp",
+  "status": "no_terms_found",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://ambientec.co.jp",
   "currency": "JPY",
-  "shop": "Anker Japan 公式オンラインストア",
-  "terms": "/policies/terms-of-service",
-  "ban": "ラーパネル 家庭用蓄電池ソリューション イヤホン / ヘッドホン スピーカー / AIボイスレコーダー プロジェクター ロボット掃除機 セキュリティ・スマートホーム UVプリンター 体重体組成計 その他 ログイン 新規会員登録 直営店舗/ "
+  "shop": "Ambientec"
+ },
+ {
+  "domain": "ane-mone.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "ankerjapan.com",
+  "status": "duplicate_of_https://www.ankerjapan.com",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.ankerjapan.com"
  },
  {
   "domain": "aoyamaflowermarket.com",
@@ -82,6 +106,13 @@
   "base": "https://bellroy.com"
  },
  {
+  "domain": "belmont.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://belmont.co.jp"
+ },
+ {
   "domain": "beniya-ajiwai.co.jp",
   "status": "home_TypeError",
   "products_seen": 0,
@@ -94,6 +125,12 @@
   "kept": 0
  },
  {
+  "domain": "beverly-shop.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "bodoge.jp",
   "status": "not_shopify",
   "products_seen": 0,
@@ -101,11 +138,26 @@
   "base": "https://bodoge.jp"
  },
  {
+  "domain": "bonaventura.shop",
+  "status": "no_terms_found",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://bonaventura.shop",
+  "currency": "",
+  "shop": "bonaventura.shop"
+ },
+ {
   "domain": "botanistofficial.com",
   "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://botanistofficial.com"
+ },
+ {
+  "domain": "botchan.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "bruno-onlineshop.com",
@@ -153,6 +205,12 @@
   "kept": 0
  },
  {
+  "domain": "candle-june.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "captainstag.net",
   "status": "not_shopify",
   "products_seen": 0,
@@ -180,12 +238,22 @@
   "kept": 0
  },
  {
+  "domain": "cheero.net",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://cheero.net"
+ },
+ {
   "domain": "chiikawamarket.jp",
-  "status": "currency_USD",
+  "status": "terms_ban",
   "products_seen": 0,
   "kept": 0,
   "base": "https://chiikawamarket.jp",
-  "currency": "USD"
+  "currency": "JPY",
+  "shop": "ちいかわマーケット",
+  "terms": "/policies/terms-of-service",
+  "ban": "ある行為 公序良俗に反する行為その他法令に違反する行為、またはそれらのおそれのある行為 当社の事前の許可を得ることなく、自動化された手段（自動購入ツール・ロボットなどこれらに準ずる手段）を用いて商品を購入その他本サイトを利用する行為（商品ペ"
  },
  {
   "domain": "cio-online.jp",
@@ -201,14 +269,16 @@
  },
  {
   "domain": "coedobrewery.com",
-  "status": "ok",
-  "products_seen": 117,
-  "kept": 10,
-  "base": "https://coedobrewery.com",
-  "currency": "JPY",
-  "shop": "COEDO BREWERY 公式オンラインストア",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://coedobrewery.com",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://coedobrewery.com"
+ },
+ {
+  "domain": "coffeesupreme.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "coffeewrights.jp",
@@ -226,6 +296,12 @@
   "shop": "COHINA STORE",
   "terms": "/policies/terms-of-service",
   "reproduction_note": false
+ },
+ {
+  "domain": "cosme-kitchen.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "cotopaxi.jp",
@@ -263,6 +339,13 @@
   "reproduction_note": false
  },
  {
+  "domain": "designphil.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.designphil.co.jp"
+ },
+ {
   "domain": "diptyque.jp",
   "status": "currency_EUR",
   "products_seen": 0,
@@ -295,10 +378,16 @@
  },
  {
   "domain": "ensky.co.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.ensky.co.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.ensky.co.jp"
+ },
+ {
+  "domain": "epoch-puzzle.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "erbaviva.jp",
@@ -316,10 +405,25 @@
   "currency": "USD"
  },
  {
+  "domain": "ete-official.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "ferm-living.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "fernanda.jp",
+  "status": "no_terms_found",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://fernanda.jp",
+  "currency": "JPY",
+  "shop": "fernanda.jp"
  },
  {
   "domain": "foglinenwork.com",
@@ -372,6 +476,18 @@
   "kept": 0,
   "base": "https://furbo.com",
   "currency": "TWD"
+ },
+ {
+  "domain": "gauze-tokyo.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "gekkeikan.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "glitchcoffee.com",
@@ -439,6 +555,13 @@
   "base": "https://hacci1912.com"
  },
  {
+  "domain": "hanaemi.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://hanaemi.jp"
+ },
+ {
   "domain": "hanayamatoys.co.jp",
   "status": "not_shopify",
   "products_seen": 0,
@@ -482,12 +605,22 @@
   "kept": 0
  },
  {
+  "domain": "henri-charpentier.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.henri-charpentier.com"
+ },
+ {
   "domain": "herlipto.jp",
-  "status": "currency_USD",
+  "status": "terms_ban",
   "products_seen": 0,
   "kept": 0,
   "base": "https://herlipto.jp",
-  "currency": "USD"
+  "currency": "JPY",
+  "shop": "Her lip to",
+  "terms": "/policies/terms-of-service",
+  "ban": "ードのアップロードまたは送信、（h）他人の個人情報の収集または追跡、（i）スパム、フィッシング、ファーム、プレテクスト、スパイダー、クローリング、スクレイピング、（j）わいせつまたは不道徳な目的、（k）本サービス、関連ウェブサイト、他のウェ"
  },
  {
   "domain": "hibiyakadan.com",
@@ -497,7 +630,7 @@
  },
  {
   "domain": "hightide.co.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.hightide.co.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.hightide.co.jp"
@@ -528,6 +661,13 @@
   "base": "https://hobbyjapan.co.jp"
  },
  {
+  "domain": "hobbystock.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.hobbystock.jp"
+ },
+ {
   "domain": "hokkaido-milk.jp",
   "status": "home_TypeError",
   "products_seen": 0,
@@ -545,6 +685,17 @@
   "status": "home_403",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "hydroflask.co.jp",
+  "status": "ok",
+  "products_seen": 724,
+  "kept": 466,
+  "base": "https://hydroflask.co.jp",
+  "currency": "JPY",
+  "shop": "Hydro Flaskオフィシャルサイト",
+  "terms": "/policies/terms-of-service",
+  "reproduction_note": false
  },
  {
   "domain": "hydroflask.jp",
@@ -608,6 +759,21 @@
   "reproduction_note": false
  },
  {
+  "domain": "jellyjellycafe.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://jellyjellycafe.com"
+ },
+ {
+  "domain": "jp.baseus.com",
+  "status": "currency_USD",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.baseus.com",
+  "currency": "USD"
+ },
+ {
   "domain": "jp.bellroy.com",
   "status": "home_TypeError",
   "products_seen": 0,
@@ -636,6 +802,12 @@
   "ban": "ること。 （h）他者の個人情報を収集または追跡すること。 （i）スパム、フィッシング、ファーミング、プリテキスティング、スパイダー行為、クローリングまたはスクレイピング。 （j）わいせつまたは不道徳な目的で利用すること。 （k）本サービス、"
  },
  {
+  "domain": "jp.edifier.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "jp.gogocurry.com",
   "status": "ok",
   "products_seen": 38,
@@ -654,6 +826,18 @@
  },
  {
   "domain": "jp.hirotakajewelry.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "jp.marshall.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "jp.mejuri.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -705,6 +889,18 @@
   "reproduction_note": false
  },
  {
+  "domain": "jp.ulanzi.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "juchheim.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "kaico.jp",
   "status": "not_shopify",
   "products_seen": 0,
@@ -713,11 +909,14 @@
  },
  {
   "domain": "kakimori.com",
-  "status": "currency_USD",
-  "products_seen": 0,
-  "kept": 0,
+  "status": "ok",
+  "products_seen": 657,
+  "kept": 205,
   "base": "https://kakimori.com",
-  "currency": "USD"
+  "currency": "JPY",
+  "shop": "Kakimori",
+  "terms": "/policies/terms-of-service",
+  "reproduction_note": true
  },
  {
   "domain": "kamawanu.co.jp",
@@ -731,7 +930,19 @@
   "reproduction_note": false
  },
  {
+  "domain": "kamenoko-tawashi.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "kami-no-kousakujo.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "kamiterior.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -771,7 +982,20 @@
   "kept": 0
  },
  {
+  "domain": "kawada-toys.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://kawada-toys.com"
+ },
+ {
   "domain": "kaweco.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "ki-no-bi.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -801,7 +1025,19 @@
   "base": "https://www.kirin.co.jp"
  },
  {
+  "domain": "kitchen-nakamura.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "kiwami-official.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "klean-kanteen.co.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -820,8 +1056,34 @@
   "base": "https://www.kobako.jp"
  },
  {
+  "domain": "koffee-mameya.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://koffee-mameya.com"
+ },
+ {
+  "domain": "kokuyo-st.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.kokuyo.com"
+ },
+ {
   "domain": "kontex.com",
   "status": "home_403",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "kotobukiya.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "kuramae-tea.jp",
+  "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
  },
@@ -847,6 +1109,12 @@
  {
   "domain": "kuzefuku.com",
   "status": "home_403",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "kyoto-distillery.jp",
+  "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
  },
@@ -887,7 +1155,19 @@
   "shop": "lamy.jp"
  },
  {
+  "domain": "lattice.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "le-labo.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "leaves-coffee.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -912,10 +1192,16 @@
  },
  {
   "domain": "lindt.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.lindt.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.lindt.jp"
+ },
+ {
+  "domain": "lipps.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "lisn.co.jp",
@@ -929,6 +1215,13 @@
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "lupicia.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.lupicia.com"
  },
  {
   "domain": "mameya-kakoi.com",
@@ -952,25 +1245,19 @@
  },
  {
   "domain": "mariha.jp",
-  "status": "ok",
-  "products_seen": 891,
+  "status": "no_terms_found",
+  "products_seen": 0,
   "kept": 0,
   "base": "https://mariha.jp",
   "currency": "JPY",
-  "shop": "MARIHA Official Online Boutique",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "shop": "MARIHA Official Online Boutique"
  },
  {
   "domain": "marksandweb.com",
-  "status": "ok",
-  "products_seen": 472,
-  "kept": 229,
-  "base": "https://www.marksandweb.com",
-  "currency": "JPY",
-  "shop": "MARKS&WEB",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://www.marksandweb.com",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.marksandweb.com"
  },
  {
   "domain": "marna-inc.co.jp",
@@ -986,6 +1273,12 @@
   "kept": 0
  },
  {
+  "domain": "masking-tape.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "medulla.co.jp",
   "status": "not_shopify",
   "products_seen": 0,
@@ -997,6 +1290,13 @@
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "midori-store.net",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.midori-store.net"
  },
  {
   "domain": "mighty-leaf.jp",
@@ -1016,6 +1316,12 @@
   "ban": "ビスを利用してスパム、フィッシング、ファーミング、またはプレテキストを行うこと。(e) 本サービスにアクセスするために、ロボット、スパイダー、スクレイピング、データ収集および抽出ツール、自動デバイスまたはプロセス、AI ツール (エージェン"
  },
  {
+  "domain": "mimiamour.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "mini-mal.tokyo",
   "status": "ok",
   "products_seen": 194,
@@ -1027,10 +1333,26 @@
   "reproduction_note": true
  },
  {
+  "domain": "minimalworks.jp",
+  "status": "no_terms_found",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://minimalworks.jp",
+  "currency": "JPY",
+  "shop": "MINIMAL WORKS"
+ },
+ {
   "domain": "mobilepower.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "moheim.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://moheim.com"
  },
  {
   "domain": "mont-bell.jp",
@@ -1052,6 +1374,12 @@
   "kept": 0
  },
  {
+  "domain": "morozoff.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "mr-cheesecake.com",
   "status": "ok",
   "products_seen": 207,
@@ -1063,7 +1391,19 @@
   "reproduction_note": false
  },
  {
+  "domain": "mtwtape.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "mujirushi.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "muraco.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -1081,7 +1421,19 @@
   "kept": 0
  },
  {
+  "domain": "nakamuratokichi.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "nanaha.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "nanoblock.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -1100,6 +1452,13 @@
   "kept": 0
  },
  {
+  "domain": "nikka.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.nikka.com"
+ },
+ {
   "domain": "nippon-kodo.co.jp",
   "status": "home_TypeError",
   "products_seen": 0,
@@ -1113,6 +1472,12 @@
  },
  {
   "domain": "nomadgoods.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "nordisk.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -1148,6 +1513,12 @@
   "kept": 0
  },
  {
+  "domain": "ogawacoffee.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "oinkgames.com",
   "status": "not_shopify",
   "products_seen": 0,
@@ -1156,11 +1527,12 @@
  },
  {
   "domain": "onibuscoffee.com",
-  "status": "currency_USD",
+  "status": "no_terms_found",
   "products_seen": 0,
   "kept": 0,
   "base": "https://onibuscoffee.com",
-  "currency": "USD"
+  "currency": "JPY",
+  "shop": "ONIBUS COFFEE"
  },
  {
   "domain": "onlineshop.treeoflife.co.jp",
@@ -1182,6 +1554,13 @@
   "currency": "USD"
  },
  {
+  "domain": "oreno.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.oreno.co.jp"
+ },
+ {
   "domain": "osaji.net",
   "status": "terms_ban",
   "products_seen": 0,
@@ -1191,6 +1570,19 @@
   "shop": "OSAJI",
   "terms": "/policies/terms-of-service",
   "ban": "ーターウィルス、コンピューターコード、ファイル又はプログラムを本サービスにアップロード又はメール等の手段で送信する行為 クローリング（クローラ、ロボット又はスパイダー等のプログラム）、スクレイピング及びその他の類似の手段によって本サービスに"
+ },
+ {
+  "domain": "paddlerscoffee.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://paddlerscoffee.com"
+ },
+ {
+  "domain": "paperwork-store.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "paul-joe-beaute.com",
@@ -1204,11 +1596,30 @@
   "reproduction_note": false
  },
  {
+  "domain": "pazzo.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://pazzo.jp"
+ },
+ {
   "domain": "pen-house.net",
   "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.pen-house.net"
+ },
+ {
+  "domain": "phoebe-jp.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "pilot-shop.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "pitaka.jp",
@@ -1218,11 +1629,30 @@
   "base": "https://pitaka.jp"
  },
  {
+  "domain": "platinum-pen.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.platinum-pen.co.jp"
+ },
+ {
   "domain": "plusminuszero.jp",
   "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.plusminuszero.jp"
+ },
+ {
+  "domain": "post-general.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "puzzle-japan.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "puzzle-shop.jp",
@@ -1266,10 +1696,24 @@
   "reproduction_note": false
  },
  {
+  "domain": "sailor.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://sailor.co.jp"
+ },
+ {
   "domain": "sake-hundred.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "sake-world.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://sake-world.jp"
  },
  {
   "domain": "saketime.jp",
@@ -1277,6 +1721,13 @@
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.saketime.jp"
+ },
+ {
+  "domain": "sakura-tea.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://sakura-tea.jp"
  },
  {
   "domain": "salut-shop.jp",
@@ -1320,6 +1771,12 @@
   "kept": 0
  },
  {
+  "domain": "sghr.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shiftall.net",
   "status": "not_shopify",
   "products_seen": 0,
@@ -1347,7 +1804,25 @@
   "base": "https://shop.basefood.co.jp"
  },
  {
+  "domain": "shop.chabudo.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.chaho.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shop.daily-aroma.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.gekkeikan.co.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -1366,12 +1841,19 @@
   "kept": 0
  },
  {
+  "domain": "shop.hitachino.cc",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shop.hushtug.net",
-  "status": "currency_USD",
+  "status": "no_terms_found",
   "products_seen": 0,
   "kept": 0,
   "base": "https://shop.hushtug.net",
-  "currency": "USD"
+  "currency": "JPY",
+  "shop": "HushTug"
  },
  {
   "domain": "shop.hydroflask.jp",
@@ -1380,7 +1862,38 @@
   "kept": 0
  },
  {
+  "domain": "shop.iris-ohyama.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shop.iwaki-shop.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.jellyjellycafe.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://shop.jellyjellycafe.com"
+ },
+ {
+  "domain": "shop.kamenoko-tawashi.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.kawada-toys.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.ki-no-bi.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -1398,10 +1911,29 @@
   "kept": 0
  },
  {
+  "domain": "shop.koffee-mameya.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.kokuyo-st.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shop.kontex.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "shop.kotobukiya.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://shop.kotobukiya.co.jp"
  },
  {
   "domain": "shop.kunjudo.co.jp",
@@ -1422,6 +1954,24 @@
   "kept": 0
  },
  {
+  "domain": "shop.mtwtape.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.nanoblock.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.ogawacoffee.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shop.orionbeer.co.jp",
   "status": "ok",
   "products_seen": 720,
@@ -1433,13 +1983,64 @@
   "reproduction_note": false
  },
  {
+  "domain": "shop.paddlerscoffee.com",
+  "status": "no_terms_found",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://shop.paddlerscoffee.com",
+  "currency": "JPY",
+  "shop": "PADDLERS COFFEE"
+ },
+ {
+  "domain": "shop.sakeasy.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shop.sanchoku-nippon.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
  },
  {
+  "domain": "shop.tamiya.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.woodberrycoffee.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.yanoman.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.yokumoku.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "shop.yonayona.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "shop.zojirushi.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "sinn-purete.com",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -1453,6 +2054,12 @@
  },
  {
   "domain": "snowpeak.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "somesso.jp",
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
@@ -1488,6 +2095,12 @@
   "kept": 0
  },
  {
+  "domain": "ssu.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "stanley1913.jp",
   "status": "home_TypeError",
   "products_seen": 0,
@@ -1497,12 +2110,18 @@
   "domain": "store.bluebottlecoffee.jp",
   "status": "ok",
   "products_seen": 193,
-  "kept": 31,
+  "kept": 30,
   "base": "https://store.bluebottlecoffee.jp",
   "currency": "JPY",
   "shop": "BLUE BOTTLE COFFEE",
   "terms": "/policies/terms-of-service",
   "reproduction_note": false
+ },
+ {
+  "domain": "store.designphil.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "store.hitachino.cc",
@@ -1528,6 +2147,18 @@
   "reproduction_note": false
  },
  {
+  "domain": "sugorokuya.jp",
+  "status": "home_403",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "sukiyaki-st.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "sweet-grass.jp",
   "status": "home_TypeError",
   "products_seen": 0,
@@ -1535,14 +2166,20 @@
  },
  {
   "domain": "switchbot.jp",
-  "status": "terms_ban",
-  "products_seen": 0,
-  "kept": 0,
+  "status": "ok",
+  "products_seen": 255,
+  "kept": 66,
   "base": "https://www.switchbot.jp",
   "currency": "JPY",
   "shop": "SwitchBot (スイッチボット)",
   "terms": "/policies/terms-of-service",
-  "ban": "セール開催中｜最大58%OFF 2026/12/18 00:00:00 00 日 00 時 00 分 00 秒 スマートロボット SwitchBotロボット オートメーションロボット もっと見る ハブ4 新製品 ハブ3 ハブ2 ハブミニ(M"
+  "reproduction_note": false
+ },
+ {
+  "domain": "switchcoffeetokyo.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "tabio.com",
@@ -1563,15 +2200,19 @@
   "base": "https://taiyo-labo.jp"
  },
  {
+  "domain": "tea-pond.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "teaforte.jp",
-  "status": "ok",
-  "products_seen": 201,
-  "kept": 14,
+  "status": "no_terms_found",
+  "products_seen": 0,
+  "kept": 0,
   "base": "https://teaforte.jp",
   "currency": "JPY",
-  "shop": "紅茶ギフト専門店ティーフォルテ",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "shop": "紅茶ギフト専門店ティーフォルテ"
  },
  {
   "domain": "tealife.co.jp",
@@ -1606,11 +2247,23 @@
   "kept": 0
  },
  {
+  "domain": "thermos-shop.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "thermos.jp",
   "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.thermos.jp"
+ },
+ {
+  "domain": "tiger-corporation-shop.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "todaysspecial.jp",
@@ -1630,6 +2283,18 @@
   "reproduction_note": false
  },
  {
+  "domain": "tokyo-candle.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "tokyo-lightworks.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "tokyo-saryo.jp",
   "status": "home_TypeError",
   "products_seen": 0,
@@ -1640,6 +2305,19 @@
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "tokyocraftgin.com",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
+  "domain": "tolot.com",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://tolot.com"
  },
  {
   "domain": "toone-cosme.jp",
@@ -1654,11 +2332,23 @@
   "kept": 0
  },
  {
+  "domain": "toyoda-garden.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "travelers-factory.com",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.travelers-factory.com",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.travelers-factory.com"
+ },
+ {
+  "domain": "tsubame-pen.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "tsubame-shinko.jp",
@@ -1668,14 +2358,14 @@
  },
  {
   "domain": "tsuchiya-kaban.jp",
-  "status": "terms_ban",
-  "products_seen": 0,
-  "kept": 0,
+  "status": "ok",
+  "products_seen": 288,
+  "kept": 11,
   "base": "https://tsuchiya-kaban.jp",
   "currency": "JPY",
   "shop": "土屋鞄製造所",
   "terms": "/policies/terms-of-service",
-  "ban": " 利用規約｜TSUCHIYA KABAN公式オンラインストア｜土屋鞄製造所 コンテンツへスクロール 前へ 2026年HOLIDAY限定ギフトラッピングのご案内 2027年1月13日(水)からの製品価格改定に関す"
+  "reproduction_note": true
  },
  {
   "domain": "twelvesouth.jp",
@@ -1754,6 +2444,17 @@
   "base": "https://wasara.jp"
  },
  {
+  "domain": "woodberrycoffee.com",
+  "status": "ok",
+  "products_seen": 303,
+  "kept": 79,
+  "base": "https://www.woodberrycoffee.com",
+  "currency": "JPY",
+  "shop": "WOODBERRY COFFEE",
+  "terms": "/policies/terms-of-service",
+  "reproduction_note": false
+ },
+ {
   "domain": "www.akomeya.jp",
   "status": "not_shopify",
   "products_seen": 0,
@@ -1782,7 +2483,7 @@
   "currency": "JPY",
   "shop": "Anker Japan 公式オンラインストア",
   "terms": "/policies/terms-of-service",
-  "ban": "ラーパネル 家庭用蓄電池ソリューション イヤホン / ヘッドホン スピーカー / AIボイスレコーダー プロジェクター ロボット掃除機 セキュリティ・スマートホーム UVプリンター 体重体組成計 その他 ログイン 新規会員登録 直営店舗/ "
+  "ban": "ホスト、送信、使用、公開、又は配布すること アンカー・ジャパンの書面による同意なく、本ウェブサイトに関して体系的もしくは自動化されたデータ収集活動を行うこと (制限なしのスクレイピング、データマイニング、データの抽出、データ収集を含む) 未"
  },
  {
   "domain": "www.asahishuzo.ne.jp",
@@ -1805,14 +2506,14 @@
  },
  {
   "domain": "www.bruno-onlineshop.com",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://bruno-onlineshop.com",
   "products_seen": 0,
   "kept": 0,
   "base": "https://bruno-onlineshop.com"
  },
  {
   "domain": "www.bulk.co.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://bulk.co.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://bulk.co.jp"
@@ -1825,11 +2526,10 @@
  },
  {
   "domain": "www.chiikawamarket.jp",
-  "status": "currency_USD",
+  "status": "duplicate_of_https://chiikawamarket.jp",
   "products_seen": 0,
   "kept": 0,
-  "base": "https://chiikawamarket.jp",
-  "currency": "USD"
+  "base": "https://chiikawamarket.jp"
  },
  {
   "domain": "www.cio-online.jp",
@@ -1870,21 +2570,17 @@
  },
  {
   "domain": "www.foglinenwork.com",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://foglinenwork.com",
   "products_seen": 0,
   "kept": 0,
   "base": "https://foglinenwork.com"
  },
  {
   "domain": "www.francfranc.com",
-  "status": "ok",
-  "products_seen": 3000,
-  "kept": 1340,
-  "base": "https://francfranc.com",
-  "currency": "JPY",
-  "shop": "Francfranc（フランフラン）公式通販 家具・インテリア・生活雑貨",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://francfranc.com",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://francfranc.com"
  },
  {
   "domain": "www.hario.com",
@@ -1900,11 +2596,23 @@
   "base": "https://www.hasamiyaki.jp"
  },
  {
+  "domain": "www.helinox.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "www.hightide.co.jp",
   "status": "not_shopify",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.hightide.co.jp"
+ },
+ {
+  "domain": "www.hirota-glass.co.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "www.hitachino.cc",
@@ -1927,21 +2635,17 @@
  },
  {
   "domain": "www.ikeuchi.org",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.ikeuchi.org",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.ikeuchi.org"
  },
  {
   "domain": "www.ippodo-tea.co.jp",
-  "status": "ok",
-  "products_seen": 173,
-  "kept": 92,
-  "base": "https://www.ippodo-tea.co.jp",
-  "currency": "JPY",
-  "shop": "一保堂茶舗",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://www.ippodo-tea.co.jp",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.ippodo-tea.co.jp"
  },
  {
   "domain": "www.ishiya.co.jp",
@@ -1952,14 +2656,10 @@
  },
  {
   "domain": "www.jackery.jp",
-  "status": "ok",
-  "products_seen": 104,
-  "kept": 15,
-  "base": "https://www.jackery.jp",
-  "currency": "JPY",
-  "shop": "Jackery Japan",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "status": "duplicate_of_https://www.jackery.jp",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.jackery.jp"
  },
  {
   "domain": "www.johnmasters-select.jp",
@@ -1969,7 +2669,7 @@
   "base": "https://johnmastersorganics.jp",
   "currency": "JPY",
   "shop": "ジョンマスターオーガニック",
-  "terms": "/policies/terms-of-service",
+  "terms": "/pages/terms",
   "reproduction_note": false
  },
  {
@@ -1986,7 +2686,7 @@
   "base": "https://www.kameda-netshop.jp",
   "currency": "JPY",
   "shop": "亀田製菓通販いちば",
-  "terms": "/policies/terms-of-service",
+  "terms": "/pages/policy",
   "reproduction_note": false
  },
  {
@@ -1998,14 +2698,10 @@
  },
  {
   "domain": "www.kinto.co.jp",
-  "status": "ok",
-  "products_seen": 680,
-  "kept": 347,
-  "base": "https://kinto.co.jp",
-  "currency": "JPY",
-  "shop": "KINTO",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": true
+  "status": "duplicate_of_https://kinto.co.jp",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://kinto.co.jp"
  },
  {
   "domain": "www.koh-gen-do.com",
@@ -2021,6 +2717,12 @@
   "base": "https://www.lindt.jp"
  },
  {
+  "domain": "www.lipps.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "www.lisn.co.jp",
   "status": "not_shopify",
   "products_seen": 0,
@@ -2029,7 +2731,7 @@
  },
  {
   "domain": "www.manduka.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://manduka.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://manduka.jp"
@@ -2066,6 +2768,13 @@
   "base": "https://www.mitake-shokuhin.co.jp"
  },
  {
+  "domain": "www.moheim.com",
+  "status": "duplicate_of_https://moheim.com",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://moheim.com"
+ },
+ {
   "domain": "www.niigata-sake.com",
   "status": "not_shopify",
   "products_seen": 0,
@@ -2087,21 +2796,27 @@
  },
  {
   "domain": "www.pen-house.net",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.pen-house.net",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.pen-house.net"
  },
  {
   "domain": "www.plusminuszero.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://www.plusminuszero.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://www.plusminuszero.jp"
  },
  {
+  "domain": "www.post-general.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
+ },
+ {
   "domain": "www.recolte-jp.com",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://recolte-jp.com",
   "products_seen": 0,
   "kept": 0,
   "base": "https://recolte-jp.com"
@@ -2132,14 +2847,16 @@
  },
  {
   "domain": "www.switchbot.jp",
-  "status": "terms_ban",
+  "status": "duplicate_of_https://www.switchbot.jp",
   "products_seen": 0,
   "kept": 0,
-  "base": "https://www.switchbot.jp",
-  "currency": "JPY",
-  "shop": "SwitchBot (スイッチボット)",
-  "terms": "/policies/terms-of-service",
-  "ban": "セール開催中｜最大58%OFF 2026/12/18 00:00:00 00 日 00 時 00 分 00 秒 スマートロボット SwitchBotロボット オートメーションロボット もっと見る ハブ4 新製品 ハブ3 ハブ2 ハブミニ(M"
+  "base": "https://www.switchbot.jp"
+ },
+ {
+  "domain": "www.tea-pond.jp",
+  "status": "home_TypeError",
+  "products_seen": 0,
+  "kept": 0
  },
  {
   "domain": "www.tenyo.co.jp",
@@ -2177,21 +2894,24 @@
  },
  {
   "domain": "www.valx.jp",
-  "status": "not_shopify",
+  "status": "duplicate_of_https://shop.valx.jp",
   "products_seen": 0,
   "kept": 0,
   "base": "https://shop.valx.jp"
  },
  {
   "domain": "www.waq-online.com",
-  "status": "ok",
-  "products_seen": 128,
+  "status": "duplicate_of_https://waq-online.com",
+  "products_seen": 0,
   "kept": 0,
-  "base": "https://waq-online.com",
-  "currency": "JPY",
-  "shop": "WAQ公式オンラインストア",
-  "terms": "/policies/terms-of-service",
-  "reproduction_note": false
+  "base": "https://waq-online.com"
+ },
+ {
+  "domain": "www.yamamotohonke.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://yamamotohonke.jp"
  },
  {
   "domain": "www.yamazaki-home.jp",
@@ -2210,6 +2930,13 @@
   "status": "home_TypeError",
   "products_seen": 0,
   "kept": 0
+ },
+ {
+  "domain": "yanoman.co.jp",
+  "status": "not_shopify",
+  "products_seen": 0,
+  "kept": 0,
+  "base": "https://www.yanoman.co.jp"
  },
  {
   "domain": "yogaworks.co.jp",
@@ -2256,5 +2983,11 @@
   "products_seen": 0,
   "kept": 0,
   "base": "https://yuskin.co.jp"
+ },
+ {
+  "domain": "zigen-shop.com",
+  "status": "home_526",
+  "products_seen": 0,
+  "kept": 0
  }
 ]
