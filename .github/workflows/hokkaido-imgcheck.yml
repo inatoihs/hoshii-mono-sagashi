@@ -21,11 +21,12 @@ jobs:
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright@1 && npx playwright install --with-deps chromium
           cp "$GITHUB_WORKSPACE/hokkaido/tools/playtest.mjs" /tmp/pw/playtest.mjs
           ROOT="$GITHUB_WORKSPACE" node /tmp/pw/playtest.mjs
+          ROOT="$GITHUB_WORKSPACE" LIVE_URL="https://inatoihs.github.io/hoshii-mono-sagashi/hokkaido/" node /tmp/pw/playtest.mjs && cp hokkaido/tools/playtest-out.json hokkaido/tools/playtest-live-out.json && git checkout -q hokkaido/tools/shots || true
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hokkaido/tools/imgcheck-out.json hokkaido/tools/playtest-out.json hokkaido/tools/shots
+          git add hokkaido/tools/imgcheck-out.json hokkaido/tools/playtest-out.json hokkaido/tools/playtest-live-out.json hokkaido/tools/shots
           git commit -m "北海道土産の画像確認（自動）" || exit 0
           git pull --rebase -q origin "$GITHUB_REF_NAME"
           git push -q origin HEAD:"$GITHUB_REF_NAME"

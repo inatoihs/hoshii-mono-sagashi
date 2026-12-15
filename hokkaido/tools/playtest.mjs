@@ -1,4 +1,4 @@
-// 北海道みやげ版をブラウザで通しで遊んで確かめる（GitHub Actions で動かす）。結果は playtest-out.json と shots/ に書く。
+// 北海道みやげ版をブラウザで通しで遊んで確かめる（LIVE_URL を渡すと公開中のページで確かめる）（GitHub Actions で動かす）。結果は playtest-out.json と shots/ に書く。
 import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -17,7 +17,7 @@ for (const run of [1, 2]) try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   page.on("pageerror", (e) => out.errors.push("pageerror: " + e.message));
   page.on("console", (m) => { if (m.type() === "error") out.errors.push("console: " + m.text()); });
-  await page.goto("http://localhost:8123/hokkaido/", { waitUntil: "load" });
+  await page.goto(process.env.LIVE_URL || "http://localhost:8123/hokkaido/", { waitUntil: "load" });
   await page.waitForTimeout(1500);
   const screen = () => page.evaluate(() => (document.querySelector(".screen.on") || {}).id);
   const imgsBad = () => page.evaluate(() => Array.from(document.querySelectorAll(".screen.on img")).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
