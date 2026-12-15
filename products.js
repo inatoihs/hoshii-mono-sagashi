@@ -2161,5 +2161,149 @@ window.PRODUCTS = [
 "url": "https://www.yodobashi.com/product/100000001008904520/",
 "img": "https://image.yodobashi.com/product/100/000/001/008/904/520/100000001008904520_10203.jpg",
 "shop": "ヨドバシ.com"
+},
+{
+"id": "w6-01",
+"name": "ヘアードライヤー ionity（イオニティ） 大風量/速乾モデル ダークグレー EH-NE4K-H",
+"brand": "Panasonic",
+"price": 3590,
+"cat": "ガジェット",
+"sub": "便利ガジェット",
+"tags": [
+"ヘアケア",
+"家電",
+"速乾",
+"グレー"
+],
+"desc": "大風量で髪がすばやく乾くドライヤー",
+"url": "https://www.yodobashi.com/product/100000001008889836/",
+"img": "https://image.yodobashi.com/product/100/000/001/008/889/836/100000001008889836_10203.jpg",
+"shop": "ヨドバシ.com"
+},
+{
+"id": "w6-02",
+"name": "【ギフト】赤ドライフラワーブーケ 花束 3color",
+"brand": "flower りのん",
+"price": 3300,
+"cat": "インテリア",
+"sub": "花・グリーン",
+"tags": [
+"ドライフラワー",
+"赤",
+"花束",
+"ハンドメイド"
+],
+"desc": "赤が映える長く飾れるドライフラワー",
+"url": "https://www.creema.jp/item/19177546/detail",
+"img": "https://c.p02.c4a.im/images/item/19177546/35871d93332e9a26241f61425726148803858394a3215942350b79668c0548f8?d=583x585",
+"shop": "Creema"
+},
+{
+"id": "w6-03",
+"name": "【選べる4カラー】ドライフラワーのミニブーケ",
+"brand": "howdy flower",
+"price": 2200,
+"cat": "インテリア",
+"sub": "花・グリーン",
+"tags": [
+"ドライフラワー",
+"小さめ",
+"花束",
+"ハンドメイド"
+],
+"desc": "机に飾れる小さなドライフラワー束",
+"url": "https://www.creema.jp/item/17348576/detail",
+"img": "https://c.p02.c4a.im/images/item/17348576/08ef91d96240a491648d8748158af895882f6d4e8708095546f7840451d4d0a8?d=583x585",
+"shop": "Creema"
+},
+{
+"id": "w6-04",
+"name": "ヘリンボーンバックVネックエプロン",
+"brand": "Afternoon Tea",
+"price": 4620,
+"cat": "キッチン・器",
+"sub": "キッチン小物",
+"tags": [
+"エプロン",
+"料理",
+"ネイビー",
+"大人っぽい"
+],
+"desc": "背中がV字ですっきり見えるエプロン",
+"url": "https://shop.afternoon-tea.net/shop/g/gJR49-26200038/",
+"img": "https://shop.afternoon-tea.net/img/goods/JR49-26200038/L/JR49-26200038_31.jpg",
+"shop": "Afternoon Tea"
+},
+{
+"id": "w6-05",
+"name": "マイクロファイバーバスローブ ブルー M 111R08",
+"brand": "LIFELIKE",
+"price": 4400,
+"cat": "ぬくぬく・癒し",
+"sub": "ルームウェア小物",
+"tags": [
+"バスローブ",
+"青",
+"ふわふわ",
+"お風呂上がり"
+],
+"desc": "お風呂上がりにはおる青いバスローブ",
+"url": "https://www.yodobashi.com/product/100000001008299693/",
+"img": "https://image.yodobashi.com/product/100/000/001/008/299/693/100000001008299693_10203.jpg",
+"shop": "ヨドバシ.com"
+},
+{
+"id": "w6-06",
+"name": "エステガウン バスローブゴムタイプ ホワイト",
+"brand": "HANA",
+"price": 1540,
+"cat": "ぬくぬく・癒し",
+"sub": "ルームウェア小物",
+"tags": [
+"バスローブ",
+"白",
+"お風呂上がり",
+"気軽"
+],
+"desc": "さっと巻ける気軽なバスローブ",
+"url": "https://www.yodobashi.com/product/100000001007820631/",
+"img": "https://image.yodobashi.com/product/100/000/001/007/820/631/100000001007820631_10203.jpg",
+"shop": "ヨドバシ.com"
+},
+{
+"id": "w6-07",
+"name": "【WEB限定】シルク混ハイソックス",
+"brand": "Tabio",
+"price": 1540,
+"cat": "身につける",
+"sub": "ソックス",
+"tags": [
+"シルク",
+"ちょっといい",
+"あったか",
+"ベージュ"
+],
+"desc": "シルク混で肌ざわりのいいハイソックス",
+"url": "https://tabio.com/jp/detail/011770072/",
+"img": "https://cdn.shopify.com/s/files/1/0963/2520/6294/files/yFhP3zeQdhRkP5l0VZKQHRK-KWV-KKy-WdHKezb6c-Yf_XS6EsP_luMV9iGAdL9lL7fh8Aj3qFxgqLMm5aqx1IWm_mto-oSBcNriFlLM_s0.jpg?v=1795146289&width=1200",
+"shop": "Tabio"
+},
+{
+"id": "w6-08",
+"name": "【カシミヤ混】チクチクしにくいあったかニット風柄ハイソックス",
+"brand": "Tabio",
+"price": 1650,
+"cat": "身につける",
+"sub": "ソックス",
+"tags": [
+"カシミヤ",
+"ちょっといい",
+"あったか",
+"ニット柄"
+],
+"desc": "カシミヤ混でチクチクしにくい靴下",
+"url": "https://tabio.com/products/011170133",
+"img": "https://cdn.shopify.com/s/files/1/0963/2520/6294/files/011170133_74_1.jpg?v=1795673848&width=1200",
+"shop": "Tabio"
 }
 ];
