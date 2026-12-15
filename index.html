@@ -528,7 +528,15 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
         var keep = (keepIds || []).filter(function (id) { return g.ids.indexOf(id) >= 0; }).slice(0, g.keep);
         if (!keep.length) keep = g.ids.slice().sort(function (a, b) { return ((S.hearts[b] || 0) - (S.hearts[a] || 0)) || (score(byId[b]) - score(byId[a])); }).slice(0, g.keep);
         N.kept = N.kept.concat(keep); N.done++;
-        if (!N.queue.length) { N.pool = N.kept; E._narrowPass(); }
+        if (!N.queue.length) {
+          // if only a few were kept, top up to 6 from the rest so the result still has 5-6 picks
+          var kept = N.kept.slice();
+          if (kept.length < 6) {
+            var rest = N.pool.filter(function (id) { return kept.indexOf(id) < 0; }).sort(function (a, b) { return ((S.hearts[b] || 0) - (S.hearts[a] || 0)) || (score(byId[b]) - score(byId[a])); });
+            kept = kept.concat(rest.slice(0, 6 - kept.length));
+          }
+          N.pool = kept; E._narrowPass();
+        }
       },
 
       // ---- pairwise "which do you want more?" ----
