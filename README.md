@@ -25,3 +25,11 @@ AIで作ったページにありがちな見た目（紫〜ピンクのグラデ
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
 - [Laith0003/ux-skill](https://github.com/Laith0003/ux-skill)（Anti-AI-slopの項目）
 - [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill)（お店や日用品のページは写真と文字と平たい色で落ち着かせる）
+
+## 楽しさの作り方（参考にしたもの）
+
+- 押した手応え・パーティクル・少しの揺れ・一瞬の止め: 講演「Juice it or lose it」（Martin Jonasson, Petri Purho）と「The Art of Screenshake」（Jan Willem Nijman）
+- 演出の強さは中〜強にとどめる: Kao (2020) "The effects of juiciness in an action RPG"（なし・過剰より中・強が良い）
+- 声かけはランダムに出す: Schultz (2016) "Dopamine reward prediction error coding"（予想外のご褒美に強く反応する）
+- 紙吹雪: [canvas-confetti](https://github.com/catdad/canvas-confetti)（ISC ライセンス、jsDelivr から読み込み、動きを減らす設定の端末では出しません）
+- 文字: Google Fonts の Mochiy Pop P One、Zen Maru Gothic（SIL Open Font License）
