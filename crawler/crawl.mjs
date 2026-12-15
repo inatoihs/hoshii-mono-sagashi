@@ -8,6 +8,7 @@ const UA = "hoshii-mono-sagashi-crawler/1.0 (+https://github.com/inatoihs/hoshii
 const WAIT = 1200;           // 1リクエストごとの間隔(ms)
 const MAX_PAGES = 12;        // 1店あたり最大 12 x 250 = 3000 商品を見る
 const MIN_PRICE = 1000, MAX_PRICE = 6000;
+const SEEN_BASE = new Set();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const BAN = /(スクレイピング|スクレイプ|クローラ|クローリング|クロール|スパイダー|ロボット|自動化された|自動的な(手段|方法|プログラム)|機械的(な|に)|自動収集|データマイニング|scrap|crawl|spider|robot|automated (means|system|process)|data ?mining|\bbots?\b)/i;
@@ -17,7 +18,7 @@ const NG = /(ギフトカード|gift ?card|e-?gift|送料|配送料|ラッピン
 async function get(url, { json = false, text = false } = {}) {
   await sleep(WAIT);
   try {
-    const r = await fetch(url, { headers: { "user-agent": UA, "accept-language": "ja" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+    const r = await fetch(url, { headers: { "user-agent": UA, "accept-language": "ja", cookie: "localization=JP; cart_currency=JPY" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
     if (!r.ok) return { ok: false, status: r.status, url: r.url };
     if (json) return { ok: true, url: r.url, body: await r.json() };
     return { ok: true, url: r.url, body: await r.text() };
@@ -54,6 +55,8 @@ async function crawlStore(domain) {
   if (!home.ok) { rep.status = "home_" + home.status; return { rep }; }
   const base = new URL(home.url).origin;
   rep.base = base;
+  if (SEEN_BASE.has(base)) { rep.status = "duplicate_of_" + base; return { rep }; }
+  SEEN_BASE.add(base);
   const isShopify = /cdn\.shopify\.com|Shopify\.shop|shopify-features/i.test(home.body);
   if (!isShopify) { rep.status = "not_shopify"; return { rep }; }
   const cur = (home.body.match(/Shopify\.currency\s*=\s*\{"active":"([A-Z]{3})"/) || [])[1] || (home.body.match(/"currency(?:Code)?"\s*:\s*"([A-Z]{3})"/) || [])[1] || "";
@@ -68,8 +71,12 @@ async function crawlStore(domain) {
   for (const p of TERMS_PATHS) {
     const t = await get(base + p);
     if (t.ok && new URL(t.url).pathname !== "/") {
-      const txt = stripTags(t.body);
-      if (/(規約|terms|利用条件|ご利用)/i.test(txt) && txt.length > 800) { termsFound = { path: p, txt }; break; }
+      // メニューやフッターを除いて、規約の本文だけを見る
+      let b = t.body, i = b.indexOf("shopify-policy__body");
+      if (i >= 0) { b = b.slice(i); const j = b.search(/<footer|shopify-section-footer|id="shopify-section-[^"]*footer/i); if (j > 0) b = b.slice(0, j); }
+      else { const m = b.match(/<main[\s\S]*?<\/main>/i); b = m ? m[0] : ""; }
+      const txt = stripTags(b);
+      if (/(規約|terms|利用条件|ご利用|条項|第\s*\d+\s*条)/i.test(txt) && txt.length > 800) { termsFound = { path: p, txt }; break; }
     }
   }
   if (!termsFound) { rep.status = "no_terms_found"; return { rep }; }
@@ -126,7 +133,7 @@ async function worker() {
     report.push(res.rep);
     console.log(JSON.stringify(res.rep).slice(0, 300));
     if (res.items && res.items.length) {
-      await fs.writeFile(new URL(`../data/shops/${d}.json`, import.meta.url), JSON.stringify({ domain: d, base: res.base, shop: res.shop, fetched: new Date().toISOString(), terms: res.rep.terms, items: res.items }));
+      await fs.writeFile(new URL(`../data/shops/${new URL(res.base).hostname}.json`, import.meta.url), JSON.stringify({ domain: d, base: res.base, shop: res.shop, fetched: new Date().toISOString(), terms: res.rep.terms, items: res.items }));
     }
   }
 }
