@@ -677,15 +677,17 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
   function save() { if (E) store.set({ phase: phase, eng: E.serialize(), muted: !Sound.on }); }
 
   // ---------- sound + vibration ----------
-  // Sounds: SND (snd-lib, https://snd.dev / github.com/snd-lib/snd-lib) kits 02 "piano" and 03, loaded from
+  // Sounds: SND (snd-lib, https://snd.dev / github.com/snd-lib/snd-lib) kit 02 "piano" only (soft, rounded), loaded from
   // the official jsDelivr URL as its README shows (SND terms: free to use, raw files not redistributed here).
   // Fallback when the CDN can't be reached: Kenney "Interface Sounds" (CC0) in ./sounds/.
   var SND_BASE = "https://cdn.jsdelivr.net/gh/snd-lib/snd-lib@v1.2.4/assets/sounds/sprite/";
   var SND_MAP = {
-    heart: ["03", 42, 0.274, 0.9], off: ["03", 40, 0.225, 0.8], next: ["03", 20, 0.139, 0.7], tick: ["03", 30, 0.03, 0.8],
-    star: ["02", 22, 0.261, 0.9], pick: ["02", 34, 0.196, 0.9], reveal: ["02", 50, 0.75, 0.7], best: ["02", 4, 3.001, 0.8]
+    // name: [kit, start s, length s, gain]  (tap_05, toggle_off, button, tap_02, select, toggle_on, transition_up, celebration)
+    heart: ["02", 42, 0.22, 2.2], off: ["02", 44, 0.55, 0.8], next: ["02", 0, 0.551, 0.5], tick: ["02", 36, 0.214, 2.2],
+    star: ["02", 22, 0.261, 1.2], pick: ["02", 46, 0.517, 0.8], reveal: ["02", 50, 0.75, 0.7], best: ["02", 4, 3.001, 0.8]
   };
-  var KENNEY = { heart: "heart", off: "off", next: "next", tick: "heart", star: "star", pick: "pick", reveal: "reveal", best: "best" };
+  // fallback uses only the softer Kenney files, through a low-pass filter
+  var KENNEY = { heart: "pick", off: "next", next: "next", tick: "pick", star: "star", pick: "pick", reveal: "star", best: "best" };
   var Sound = {
     ctx: null, on: true, kits: {}, local: {}, loading: false,
     init: function () {
@@ -702,7 +704,7 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
     _fetch: function (url) { var s = this; return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) { return s._decode(b); }); },
     _load: function () {
       var s = this;
-      ["03", "02"].forEach(function (k) { s._fetch(SND_BASE + k + "/audioSprite.m4a").then(function (b) { s.kits[k] = b; }, function () {}); });
+      ["02"].forEach(function (k) { s._fetch(SND_BASE + k + "/audioSprite.m4a").then(function (b) { s.kits[k] = b; }, function () {}); });
       Object.keys(KENNEY).forEach(function (n) { var f = KENNEY[n]; s._fetch("sounds/" + f + ".mp3").then(function (b) { s.local[n] = b; }, function () {}); });
     },
     play: function (name, when) {
@@ -710,7 +712,7 @@ svg.ic{width:18px;height:18px;display:block;fill:currentColor}
       try {
         var m = SND_MAP[name], c = this.ctx, src = c.createBufferSource(), g = c.createGain(), t = c.currentTime + (when || 0);
         if (m && this.kits[m[0]]) { src.buffer = this.kits[m[0]]; g.gain.value = m[3]; src.connect(g); g.connect(c.destination); src.start(t, m[1], m[2]); }
-        else if (this.local[name]) { src.buffer = this.local[name]; g.gain.value = 0.6; src.connect(g); g.connect(c.destination); src.start(t); }
+        else if (this.local[name]) { var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; src.buffer = this.local[name]; g.gain.value = 0.6; src.connect(lp); lp.connect(g); g.connect(c.destination); src.start(t); }
       } catch (e) {}
     },
     tap: function () { this.play("heart"); }, star: function () { this.play("star"); }, off: function () { this.play("off"); },

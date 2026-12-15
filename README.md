@@ -15,7 +15,7 @@
 
 ## 効果音のクレジット
 
-- [SND](https://snd.dev/)（[snd-lib](https://github.com/snd-lib/snd-lib)、DENTSU INC.）のキット02・03。コードはMITライセンス。音は個人・商用を問わず無料で使えますが、著作権は各サウンドデザイナーにあり、音源そのものの再配布は禁止されているため、このリポジトリには含めず、snd-libのREADMEにある公式のjsDelivr配信から読み込んでいます。
+- [SND](https://snd.dev/)（[snd-lib](https://github.com/snd-lib/snd-lib)、DENTSU INC.）のキット02（ピアノの柔らかい音）だけを使用。コードはMITライセンス。音は個人・商用を問わず無料で使えますが、著作権は各サウンドデザイナーにあり、音源そのものの再配布は禁止されているため、このリポジトリには含めず、snd-libのREADMEにある公式のjsDelivr配信から読み込んでいます。
 - 読み込めないときの代わりの音: Kenney「Interface Sounds」（[www.kenney.nl](https://www.kenney.nl)、CC0）。GitHub上の配布 [Calinou/kenney-interface-sounds](https://github.com/Calinou/kenney-interface-sounds) から取り、`sounds/` に短く変換して置いています（ライセンス文は `sounds/LICENSE-kenney.txt`）。
 
 ## 見た目について
