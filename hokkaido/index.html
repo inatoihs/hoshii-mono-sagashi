@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf6ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<!-- canvas-confetti (ISC, github.com/catdad/canvas-confetti), from the jsDelivr URL its README gives -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<meta name="robots" content="noindex">
+<title>ほしいものさがし 北海道みやげ</title>
+<style>
+:root{
+  --bg:#fdf6ec; --dot:#f1e4d2; --surface:#fffdf9; --ink:#3b2a2a; --ink2:#8a7470; --line:#ead9c6;
+  --accent:#e8455c; --accent-soft:#ffe1e6; --star:#f4b62c; --star-soft:#fff1c9; --mint:#8fd3bd; --sky:#a9cdf2;
+  --sh:3px 3px 0 var(--ink);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  color:var(--ink); background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.2px, transparent 1.3px); background-size:16px 16px;
+  min-height:100vh; min-height:100dvh; overflow-x:hidden; font-feature-settings:"palt"; -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--ink)}
+[hidden]{display:none !important}
+svg.ic{width:20px;height:20px;display:block;fill:currentColor}
+.pop-font,.logo,.hero h1,.prompt h2,.duelhead h2,.reshead h2,.banner b{font-family:"Mochiy Pop P One","Zen Maru Gothic",sans-serif;font-weight:400}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px calc(160px + var(--safe-b))}
+.screen{display:none}
+.screen.on{display:block;animation:fadeIn .2s ease-out both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(.9)}55%{transform:scale(1.08)}75%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;margin:-12px -14px 12px;padding:10px 14px 10px;background:var(--bg)}
+.toprow{display:flex;align-items:center;gap:8px}
+.logo{font-size:16px;flex:1;white-space:nowrap;color:var(--accent)}
+.iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink);background:var(--surface);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.iconbtn:active{transform:translate(2px,2px);box-shadow:none}
+.bar{position:relative;height:14px;margin-top:8px;border-radius:99px;background:var(--surface);border:2px solid var(--ink);overflow:visible}
+.bar i{position:relative;display:block;height:100%;width:0;border-radius:99px;background-color:var(--accent);
+  background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px);transition:width .5s cubic-bezier(.3,1.5,.5,1)}
+.bar i::after{content:"";position:absolute;right:-12px;top:50%;width:24px;height:24px;margin-top:-13px;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='2' fill='%23ffd166' stroke='%233b2a2a' stroke-width='1.8'/%3E%3Crect x='2' y='6' width='20' height='5' rx='1.5' fill='%23e8455c' stroke='%233b2a2a' stroke-width='1.8'/%3E%3Cpath d='M12 6v15' stroke='%233b2a2a' stroke-width='1.8'/%3E%3Cpath d='M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0' fill='none' stroke='%233b2a2a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.bar.go i::after{animation:wob .5s ease-in-out}
+.barlabel{font-size:12px;color:var(--ink2);margin-top:6px;display:flex;justify-content:space-between;font-weight:700}
+.barlabel b{color:var(--accent)}
+
+/* ---------- start ---------- */
+.hero{padding:10px 0 4px;text-align:center}
+.strip{position:relative;height:200px;margin:4px 0 14px}
+.strip>*{position:absolute;width:118px;height:118px;background:#fff;padding:6px 6px 18px;border:2px solid var(--ink);border-radius:6px;box-shadow:var(--sh);overflow:hidden;animation:floaty 3.2s ease-in-out infinite}
+.strip>* img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}
+.strip>*:nth-child(1){left:50%;top:30px;margin-left:-62px;transform:rotate(-3deg);z-index:3;width:128px;height:138px}
+.strip>*:nth-child(2){left:2%;top:10px;transform:rotate(-10deg);animation-delay:-.6s}
+.strip>*:nth-child(3){right:2%;top:6px;transform:rotate(9deg);animation-delay:-1.2s}
+.strip>*:nth-child(4){left:12%;top:96px;transform:rotate(6deg);width:92px;height:92px;animation-delay:-1.8s}
+.strip>*:nth-child(5){right:12%;top:98px;transform:rotate(-6deg);width:92px;height:92px;animation-delay:-2.4s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.hero h1{font-size:32px;margin:6px 0 8px;color:var(--accent);letter-spacing:.02em;text-shadow:2px 2px 0 var(--accent-soft)}
+.hero p{margin:0;color:var(--ink);font-size:15px;line-height:1.7;font-weight:500}
+.budget{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;background:var(--star);border:2px solid var(--ink);padding:5px 14px;border-radius:99px;box-shadow:2px 2px 0 var(--ink);transform:rotate(-2deg)}
+.howto{margin:20px 0;background:var(--surface);border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh);padding:4px 14px}
+.step{display:flex;gap:12px;align-items:center;padding:11px 0;font-size:15px;line-height:1.55;border-bottom:2px dashed var(--line);font-weight:500}
+.step:last-child{border-bottom:0}
+.stepno{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--ink);background:var(--mint)}
+.step:nth-child(2) .stepno{background:var(--star)} .step:nth-child(3) .stepno{background:var(--sky)}
+.mark{display:inline-flex;vertical-align:-3px;width:18px;height:18px;margin:0 1px}
+.mark svg{width:18px;height:18px;fill:currentColor}
+.mk-h{color:var(--accent)} .mk-s{color:var(--star)}
+.cta{display:block;width:100%;min-height:58px;border-radius:18px;background:var(--accent);color:#fff;font-weight:700;font-size:19px;letter-spacing:.06em;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.whoq{margin:4px 0 10px;text-align:center;font-weight:700;font-size:16px}
+.whorow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.whorow .cta{font-size:16px;letter-spacing:.02em;min-height:54px;padding:0 4px}
+.cta:disabled{background:#e9dccd;color:var(--ink2);box-shadow:0 3px 0 var(--ink2);border-color:var(--ink2)}
+.sub-btn{display:block;width:100%;min-height:50px;margin-top:12px;border-radius:16px;border:2px solid var(--ink);background:var(--surface);font-weight:700;font-size:15px;box-shadow:0 4px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+.sub-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.small{font-size:12px;color:var(--ink2);margin-top:16px;line-height:1.7;text-align:center}
+
+/* ---------- round ---------- */
+.prompt{margin:0 0 12px}
+.prompt h2{margin:0;font-size:21px}
+.prompt p{margin:4px 0 0;font-size:13px;color:var(--ink2);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}
+.card{position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:14px;box-shadow:var(--sh);text-align:left;display:flex;flex-direction:column;padding:5px;user-select:none;-webkit-user-select:none;touch-action:manipulation;min-width:0;transition:background-color .15s,transform .08s,box-shadow .08s}
+.card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.card .thumb{border-radius:9px}
+.card.deal{animation:deal .42s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes deal{from{opacity:0;transform:translateY(26px) rotate(calc(var(--rot,0) * 1deg)) scale(.8)}to{opacity:1;transform:none}}
+.card[data-level="1"]{background:var(--accent-soft)}
+.card[data-level="2"]{background:var(--star-soft)}
+.card.pop{animation:boing .45s ease-out}
+.badge{position:absolute;top:-8px;right:-8px;z-index:3;width:34px;height:34px;display:grid;place-items:center;opacity:0;transform:scale(.3) rotate(-30deg);transition:opacity .1s,transform .3s cubic-bezier(.2,1.8,.4,1);pointer-events:none}
+.badge svg{fill:currentColor;width:34px;height:34px;filter:drop-shadow(1.5px 1.5px 0 var(--ink))}
+.card[data-level="1"] .badge,.card[data-level="2"] .badge{opacity:1;transform:rotate(-12deg)}
+.card[data-level="1"] .badge{color:var(--accent)} .card[data-level="2"] .badge{color:var(--star)}
+.badge svg path{stroke:#fff;stroke-width:2.2;paint-order:stroke}
+.lvtext{align-self:flex-start;font-size:10.5px;font-weight:700;margin-top:3px;padding:1px 7px;border-radius:99px;min-height:0;display:none}
+.card[data-level="1"] .lvtext{display:inline-block;background:var(--accent);color:#fff}
+.card[data-level="2"] .lvtext{display:inline-block;background:var(--star);color:var(--ink)}
+.thumb{position:relative;width:100%;aspect-ratio:1/1;background:#f3e9dc;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#fff}
+.collage>*{min-width:0;min-height:0}
+.fb{width:100%;height:100%;display:flex;align-items:flex-end;padding:8px;color:#fff;font-weight:700;font-size:12px;line-height:1.35;word-break:break-all;overflow:hidden}
+.info{padding:6px 2px 1px;display:flex;flex-direction:column;gap:1px;flex:1}
+.name{font-size:11.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.brand{font-size:10.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catname{font-size:14.5px;font-weight:700;line-height:1.3}
+.examples{font-size:10.5px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10.5px;color:var(--ink2);font-weight:700}
+.tag.star{color:#b07a00;display:flex;align-items:center;gap:3px}
+.tag.star svg{width:12px;height:12px;fill:currentColor}
+
+/* ---------- effects ---------- */
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:70;will-change:transform,opacity}
+.fx svg{width:100%;height:100%;display:block}
+.cheer{position:fixed;z-index:71;pointer-events:none;font-family:"Mochiy Pop P One","Zen Maru Gothic",sans-serif;font-size:18px;color:var(--accent);
+  -webkit-text-stroke:5px #fff;paint-order:stroke fill;white-space:nowrap;animation:cheer 1s cubic-bezier(.2,1.4,.4,1) forwards}
+.cheer.gold{color:#d79500}
+@keyframes cheer{0%{opacity:0;transform:translate(-50%,0) scale(.4) rotate(-8deg)}20%{opacity:1;transform:translate(-50%,-18px) scale(1.15) rotate(-4deg)}70%{opacity:1;transform:translate(-50%,-30px) scale(1) rotate(-4deg)}100%{opacity:0;transform:translate(-50%,-44px) scale(.95) rotate(-4deg)}}
+.banner{position:fixed;left:0;right:0;top:34%;z-index:72;display:flex;justify-content:center;pointer-events:none}
+.banner b{display:inline-block;font-size:30px;color:#fff;background:var(--accent);border:3px solid var(--ink);border-radius:20px;padding:10px 26px;box-shadow:4px 4px 0 var(--ink);animation:stamp 1s cubic-bezier(.2,1.5,.4,1) forwards}
+.banner b small{display:block;font-size:13px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;text-align:center;margin-top:2px}
+@keyframes stamp{0%{opacity:0;transform:scale(2) rotate(-10deg)}25%{opacity:1;transform:scale(1) rotate(-3deg)}80%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:translateY(-30px) scale(.9) rotate(-3deg)}}
+
+/* ---------- tray / footer ---------- */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(12px + var(--safe-b));background:var(--bg);border-top:2px solid var(--ink)}
+.footin{max-width:560px;margin:0 auto}
+.footrow{display:flex;align-items:center;gap:8px}
+.tray{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:52px;border-radius:16px;border:2px solid var(--ink);background:var(--surface);padding:4px 8px;text-align:left;box-shadow:2px 2px 0 var(--ink)}
+.traycount{flex:0 0 auto;font-weight:700;font-size:16px;display:flex;align-items:center;gap:3px;color:var(--accent);font-variant-numeric:tabular-nums}
+.traycount svg{width:20px;height:20px;fill:currentColor}
+.traycount.bump{animation:boing .45s ease-out}
+.traythumbs{display:flex;gap:3px;overflow:hidden;flex:1;min-width:0}
+.tt{flex:0 0 30px;width:30px;height:30px;border-radius:8px;overflow:hidden;background:#f3e9dc;border:1.5px solid var(--ink)}
+.tt:first-child{animation:boing .45s ease-out}
+.tt.star{background:var(--star);border-color:#c98a00;box-shadow:0 0 0 1.5px var(--star)}
+.tt img,.tt .fb{width:100%;height:100%;object-fit:cover;padding:0;font-size:0}
+.traylabel{font-size:12px;color:var(--ink2);font-weight:700}
+.next{flex:0 0 auto;min-width:96px;min-height:52px;border-radius:16px;background:var(--accent);color:#fff;font-weight:700;font-size:17px;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+.next:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.next:disabled{background:#e9dccd;color:var(--ink2)}
+.decide{display:none;width:100%;min-height:46px;margin-bottom:10px;border-radius:16px;border:2px solid var(--ink);background:var(--star);font-weight:700;font-size:15px;box-shadow:0 3px 0 var(--ink)}
+.decide.show{display:block;animation:boing .5s ease-out}
+.decide:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(59,42,42,.35)}
+.sheet.on{display:block}
+.sheetin{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--bg);border:2px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 14px calc(16px + var(--safe-b));max-width:560px;margin:0 auto;animation:up .3s cubic-bezier(.2,1.3,.4,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 6px;font-size:17px;font-family:"Mochiy Pop P One","Zen Maru Gothic",sans-serif;font-weight:400}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed var(--line)}
+.row .rt{flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#f3e9dc;border:1.5px solid var(--ink)}
+.row .rt img{width:100%;height:100%;object-fit:cover}
+.row .rx{flex:1;min-width:0}
+.row .rx .name{min-height:0}
+.row button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--surface);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 8px}
+.row button.lv1{color:var(--accent)} .row button.lv2{color:#d79500}
+.row button svg{width:18px;height:18px;fill:currentColor}
+
+/* ---------- duel ---------- */
+.duelhead{margin:2px 0 14px;text-align:center}
+.duelhead h2{margin:0;font-size:24px;color:var(--accent)}
+.duelhead p{margin:4px 0 0;font-size:13px;color:var(--ink2);font-weight:500}
+.duel{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duel::after{content:"VS";position:absolute;left:50%;top:32%;transform:translate(-50%,-50%) rotate(-8deg);z-index:4;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Mochiy Pop P One",sans-serif;font-size:17px;color:var(--ink);background:var(--star);border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);animation:vs .5s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes vs{from{transform:translate(-50%,-50%) scale(0) rotate(-90deg)}}
+.dcard{background:var(--surface);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;min-width:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s,background-color .2s}
+.dcard .thumb{border-radius:0;border-bottom:2px solid var(--ink)}
+.dcard .info{padding:9px 10px 4px}
+.dcard .name{font-size:13.5px;-webkit-line-clamp:3;min-height:0}
+.dcard .brand{font-size:11.5px}
+.dcard .desc{font-size:11.5px;color:var(--ink2);line-height:1.5;margin-top:3px}
+.dcard.inl{animation:inl .45s cubic-bezier(.2,1.4,.4,1) backwards}
+.dcard.inr{animation:inr .45s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes inl{from{opacity:0;transform:translateX(-40px) rotate(-6deg)}}
+@keyframes inr{from{opacity:0;transform:translateX(40px) rotate(6deg)}}
+.dcard.win{background:var(--accent-soft);transform:scale(1.05) rotate(-1.5deg);z-index:5}
+.dcard.lose{opacity:.25;transform:scale(.86) rotate(4deg) translateY(16px)}
+.shoplink{display:flex;align-items:center;min-height:44px;margin:0 10px 4px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.pass{display:block;margin:16px auto 0;min-height:44px;padding:0 18px;font-size:14px;color:var(--ink2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- narrow ---------- */
+.card.sel{background:var(--mint)}
+.card .chk{position:absolute;top:-7px;left:-7px;z-index:3;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:none}
+.narrowing .card .chk{display:block}
+.card.sel .chk{background:var(--accent);animation:boing .35s ease-out}
+.card.sel .chk::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.narrowing .badge{display:none}
+
+/* ---------- result ---------- */
+.reshead{margin:10px 0 16px;text-align:center}
+.reshead h2{margin:0;font-size:30px;color:var(--accent);text-shadow:2px 2px 0 var(--accent-soft)}
+.reshead p{margin:4px 0 0;color:var(--ink2);font-size:13px;font-weight:700}
+.rlist{display:flex;flex-direction:column;gap:10px}
+.slot{min-height:96px}
+.box{height:96px;border-radius:16px;border:2px dashed var(--ink2);display:flex;align-items:center;padding:0 18px;gap:12px;color:var(--ink2);font-size:14px;font-weight:700;background:rgba(255,255,255,.5)}
+.box span{font-family:"Mochiy Pop P One",sans-serif;font-size:24px;color:var(--ink);width:30px}
+.box.wait{animation:shake .18s linear infinite;border-color:var(--accent);color:var(--accent)}
+@keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-.6deg)}75%{transform:translate(2px,-1px) rotate(.6deg)}}
+.rcard{display:flex;gap:12px;align-items:stretch;background:var(--surface);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--sh);padding:10px;animation:stampin .45s cubic-bezier(.2,1.6,.4,1) both;position:relative}
+@keyframes stampin{from{opacity:0;transform:scale(1.3) rotate(-4deg)}to{opacity:1;transform:none}}
+.rcard .rank{flex:0 0 34px;height:34px;align-self:center;border-radius:50%;display:grid;place-items:center;font-family:"Mochiy Pop P One",sans-serif;font-size:16px;border:2px solid var(--ink);background:var(--mint)}
+.rcard.rank2 .rank{background:#dfe3ea} .rcard.rank3 .rank{background:#f2c9a0}
+.rcard .rimg{flex:0 0 74px;width:74px;height:74px;border-radius:10px;overflow:hidden;background:#f3e9dc;border:1.5px solid var(--ink)}
+.rcard .rimg img{width:100%;height:100%;object-fit:cover}
+.rcard .rx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rcard .name{font-size:14px;min-height:0}
+.rcard .brand{font-size:11.5px}
+.rcard a{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px;font-size:12.5px;font-weight:700;color:var(--ink2);text-underline-offset:3px}
+.rcard.rank1{flex-direction:column;gap:10px;padding:0;background:var(--accent-soft);border-width:3px;box-shadow:5px 5px 0 var(--ink);overflow:visible;animation:stampin1 .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampin1{0%{opacity:0;transform:scale(1.6) rotate(-8deg)}60%{opacity:1;transform:scale(.97) rotate(1deg)}100%{transform:none}}
+.rcard.rank1 .rank{position:absolute;top:-14px;left:-10px;z-index:2;width:auto;height:auto;padding:6px 14px;border-radius:99px;background:var(--star);font-size:17px;transform:rotate(-8deg);box-shadow:2px 2px 0 var(--ink)}
+.rcard.rank1 .rimg{flex:none;width:100%;height:auto;aspect-ratio:4/3;border-radius:13px 13px 0 0;border:0;border-bottom:2px solid var(--ink)}
+.rcard.rank1 .rimg{background:#fff}.rcard.rank1 .rimg img{object-fit:contain}
+.rcard.rank1 .rx{padding:0 14px 10px}
+.rcard.rank1 .name{font-size:18px;-webkit-line-clamp:3}
+.slot.first{min-height:310px}
+.slot.first .box{height:310px;justify-content:center;flex-direction:column}
+.slot.first .box span{font-size:44px;width:auto}
+.resbtns{display:none;margin-top:22px}
+.resbtns.on{display:block;animation:fadeIn .3s ease-out}
+.toast{position:fixed;left:50%;bottom:calc(30px + var(--safe-b));transform:translateX(-50%);opacity:0;z-index:60;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;transition:opacity .15s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.skip{display:block;margin:12px auto 0;min-height:44px;padding:0 16px;font-size:13px;color:var(--ink2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.empty{padding:30px 0 20px;color:var(--ink2);line-height:1.7;text-align:center}
+.empty h2{color:var(--ink);font-size:20px;margin:0 0 6px}
+.credit{font-size:11px;color:var(--ink2);margin-top:24px;line-height:1.6;text-align:center}
+.credit a{color:var(--ink2)}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:65;width:100%;height:100%}
+
+@media (min-width:600px){ .name{font-size:13px} .catname{font-size:16px} .examples{font-size:11.5px} .strip{height:220px} }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <!-- START -->
+  <section class="screen on" id="sStart">
+    <div class="hero">
+      <div class="strip" id="strip" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
+      <h1>ほしいものさがし<br>北海道みやげ</h1>
+      <p><span id="count">たくさん</span>の中から、タップで好みをしぼっていきます。<br>最後に残った6つが、あなたのほしい北海道みやげ。</p>
+    </div>
+    <div class="howto">
+      <div class="step"><span class="stepno">1</span><div>気になるものをタップ（<span class="mark mk-h"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2.1 0 3.6 1.2 4.4 2.5h2.4C14 6.2 15.5 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg></span>気になる）</div></div>
+      <div class="step"><span class="stepno">2</span><div>もう一度タップで<span class="mark mk-s"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>めっちゃ欲しい。3回目で取り消し</div></div>
+      <div class="step"><span class="stepno">3</span><div>最後は「どっちが欲しい？」で順位を決めます</div></div>
+    </div>
+    <p class="whoq" id="whoQ" hidden>だれ向けのものをさがす？</p>
+    <div class="whorow" hidden role="group" aria-labelledby="whoQ">
+      <button class="cta whob" data-who="f">女性向け</button>
+      <button class="cta whob" data-who="m">男性向け</button>
+      <button class="cta whob" data-who="">どちらでも</button>
+    </div>
+    <button class="cta" id="btnStart">はじめる</button>
+    <button class="sub-btn" id="btnResume" hidden>つづきから</button>
+    <button class="sub-btn" id="btnLastResult" hidden>前回の結果を見る</button>
+    <p class="small">全8ラウンドで、途中でやめても続きから遊べます。</p>
+    <p class="credit">効果音: <a href="https://snd.dev/" target="_blank" rel="noopener noreferrer">SND</a>（snd-lib） / <a href="https://kenney.nl/" target="_blank" rel="noopener noreferrer">Kenney</a>（CC0）<br>紙吹雪: <a href="https://github.com/catdad/canvas-confetti" target="_blank" rel="noopener noreferrer">canvas-confetti</a>（ISC）<br>品: 新千歳空港（北海道エアポート）の公式特集記事と、ISHIYA・柳月の公式通販で2026年12月16日に確かめたものから。写真は各ページのもの。値段や売っているかはお店で確かめてください。<br><a href="../">ふつうのほしいものさがしへ</a></p>
+  </section>
+
+  <!-- ROUND -->
+  <section class="screen" id="sRound">
+    <div class="top">
+      <div class="toprow">
+        <div class="logo">北海道みやげさがし</div>
+        <button class="iconbtn" id="btnMute1" aria-label="音とふるえ"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="barlabel"><span id="roundNo">ラウンド 1</span><span id="toGo"></span></div>
+    </div>
+    <div class="prompt"><h2 id="pTitle"></h2><p id="pSub"></p></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- DUEL -->
+  <section class="screen" id="sDuel">
+    <div class="top">
+      <div class="toprow">
+        <div class="logo">北海道みやげさがし</div>
+        <button class="iconbtn" id="btnMute2" aria-label="音とふるえ"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="bar"><i id="bar2"></i></div>
+      <div class="barlabel"><span id="duelNo"></span><span><b>結果発表</b>まで もうすこし</span></div>
+    </div>
+    <div class="duelhead"><h2>どっちが欲しい？</h2><p>ほしい方をタップしてください</p></div>
+    <div class="duel" id="duel"></div>
+    <button class="pass" id="btnPass">うーん、えらべない</button>
+  </section>
+
+  <!-- NARROW -->
+  <section class="screen" id="sNarrow">
+    <div class="top">
+      <div class="toprow">
+        <div class="logo">北海道みやげさがし</div>
+        <button class="iconbtn" id="btnMute3" aria-label="音とふるえ"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="bar"><i id="bar3"></i></div>
+      <div class="barlabel"><span id="narrowNo"></span><span>選んだものが多いので、先にしぼります</span></div>
+    </div>
+    <div class="prompt"><h2 id="nTitle"></h2><p id="nSub"></p></div>
+    <div class="grid narrowing" id="ngrid"></div>
+    <div class="foot" id="nfoot"><div class="footin"><button class="cta" id="btnNarrowOk" disabled>これを残す</button></div></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="sResult">
+    <div class="reshead"><h2>結果発表</h2><p id="resSub">ほしいものランキング</p></div>
+    <div class="rlist" id="rlist"></div>
+    <button class="skip" id="btnSkip">すぐ全部見る</button>
+    <div class="resbtns" id="resbtns">
+      <button class="cta" id="btnCopy">結果のリンクをコピー</button>
+      <button class="sub-btn" id="btnMore">続きをさがす</button>
+      <button class="sub-btn" id="btnAgain">もう一回あそぶ</button>
+    </div>
+  </section>
+
+  <!-- SHARED INTRO -->
+  <section class="screen" id="sShared">
+    <div class="hero">
+      <h1>ほしいものさがし<br>北海道みやげ</h1>
+      <p>ほしいものランキングが届きました。<br>タップすると結果発表がはじまります。</p>
+    </div>
+    <button class="cta" id="btnSharedPlay">結果発表を見る</button>
+    <button class="sub-btn" id="btnSharedOwn">自分もあそぶ</button>
+  </section>
+
+  <!-- EMPTY -->
+  <section class="screen" id="sEmpty">
+    <div class="empty">
+      <h2>まだ「気になる」がありません</h2>
+      <p>もう少しだけ見てみましょう。</p>
+    </div>
+    <button class="cta" id="btnEmptyMore">もう少しさがす</button>
+  </section>
+</div>
+
+<div class="foot" id="foot" hidden>
+  <div class="footin">
+    <button class="decide" id="btnDecide">そろそろ順位を決める</button>
+    <div class="footrow">
+      <button class="tray" id="tray" aria-label="気になるリストを見る">
+        <span class="traycount" id="trayCount"></span>
+        <span class="traythumbs" id="trayThumbs"><span class="traylabel">気になるトレイ</span></span>
+      </button>
+      <button class="next" id="btnNext">次へ</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="気になるリスト">
+  <div class="sheetin">
+    <h3>気になるリスト</h3>
+    <div id="sheetList"></div>
+    <button class="sub-btn" id="btnSheetClose">とじる</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="products.js?v=20261216h"></script>
+
+<!-- ===== Engine: selection + ranking logic (no DOM; also runs under node for tests) ===== -->
+<script id="engine">
+(function (root) {
+  "use strict";
+  var CAT_ORDER = ["香り・バス","コスメ・身だしなみ","ぬくぬく・癒し","おいしいもの・お酒","キッチン・器","身につける","バッグ・財布","インテリア","デスク・PC","アウトドア・スポーツ","遊び・ホビー","ガジェット・工具"];
+
+  function create(products, opts) {
+    opts = opts || {};
+    var rng = opts.rng || Math.random;
+    var P = (products || []).filter(function (p) { return p && p.id && p.cat && p.sub; });
+    var byId = {}; P.forEach(function (p) { if (!Array.isArray(p.tags)) p.tags = []; byId[p.id] = p; });
+
+    // taxonomy read from the data (never hard-coded products)
+    var cats = [], subsOf = {}, subKeys = [], kindsOf = {}, kindKeys = [];
+    P.forEach(function (p) {
+      if (!subsOf[p.cat]) { subsOf[p.cat] = []; cats.push(p.cat); }
+      if (subsOf[p.cat].indexOf(p.sub) < 0) { subsOf[p.cat].push(p.sub); subKeys.push(p.cat + "|" + p.sub); }
+      if (p.kind) {
+        var sk0 = p.cat + "|" + p.sub;
+        if (!kindsOf[sk0]) kindsOf[sk0] = [];
+        if (kindsOf[sk0].indexOf(p.kind) < 0) { kindsOf[sk0].push(p.kind); kindKeys.push(sk0 + "|" + p.kind); }
+      }
+    });
+    // order of the abstract groups comes from the tree when given (window.GIFT_TREE), else the old genre order
+    var ORDER = (opts.tree || []).map(function (t) { return t.label; });
+    if (!ORDER.length) ORDER = CAT_ORDER;
+    cats.sort(function (a, b) {
+      var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    var hasKinds = kindKeys.length > 0;
+
+    var S = {
+      v: 1, round: 1, totalRounds: opts.totalRounds || (hasKinds ? 8 : 7), who: opts.who === "f" || opts.who === "m" ? opts.who : "",
+      w: { cat: {}, sub: {}, tag: {}, kind: {} },
+      f: { cat: {}, sub: {}, kind: {} },
+      shown: {}, catShown: {}, hearts: {}, heartOrder: [],
+      cur: null, tour: null, ranking: null, narrow: null
+    };
+
+    function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function wc(c) { return S.w.cat[c] || 0; }
+    function ws(c, s) { return S.w.sub[c + "|" + s] || 0; }
+    function add(map, k, v) { map[k] = (map[k] || 0) + v; }
+    function wk(p) { return p.kind ? (S.w.kind[p.cat + "|" + p.sub + "|" + p.kind] || 0) : 0; }
+    function score(p) {
+      var s = wc(p.cat) + 1.3 * ws(p.cat, p.sub) + 1.6 * wk(p);
+      for (var i = 0; i < p.tags.length; i++) s += 0.6 * (S.w.tag[p.tags[i]] || 0);
+      return s;
+    }
+    // "who" answer at the start: hide items made clearly for the other side (u = for anyone)
+    function whoOk(p) { return !S.who || !p.who || p.who === "u" || p.who === S.who; }
+    // the pool and which groups it covers are cached (thousands of items): rebuilt only when "who" changes
+    var _pool = null, _poolWho = null, _has = null;
+    function poolP() {
+      if (_pool && _poolWho === S.who) return _pool;
+      var a = P.filter(whoOk); _pool = a.length >= 30 ? a : P; _poolWho = S.who; _has = {};
+      _pool.forEach(function (p) { _has["c:" + p.cat] = 1; _has["s:" + p.cat + "|" + p.sub] = 1; if (p.kind) _has["k:" + p.cat + "|" + p.sub + "|" + p.kind] = 1; });
+      return _pool;
+    }
+    function subOk(k) { poolP(); return !!_has["s:" + k]; }
+    function catOk(c) { poolP(); return !!_has["c:" + c]; }
+    function kindOk(k) { poolP(); return !!_has["k:" + k]; }
+    // categories the player passed over twice (in the genre round and again in the detail round) stop coming back
+    function catDropped(c) { return S.round > 2 && wc(c) <= -0.25; }
+    function heartedIds() { return S.heartOrder.filter(function (id) { return S.hearts[id] > 0 && byId[id]; }); }
+    // what the player narrowed to so far. null = nothing picked yet, so everything stays open
+    // (kept as explicit picks, so cards passed over in product rounds never undo what was picked)
+    function F() { if (!S.f) S.f = { cat: {}, sub: {}, kind: {} }; return S.f; }
+    function pickFocus(cat, sub, kind) {
+      var f = F(); f.cat[cat] = 1;
+      if (sub) f.sub[cat + "|" + sub] = 1;
+      if (sub && kind) f.kind[cat + "|" + sub + "|" + kind] = 1;
+    }
+    function focusCats() {
+      var a = cats.filter(function (c) { return catOk(c) && F().cat[c]; });
+      return a.length ? a : null;
+    }
+    function focusSubs() {
+      var fc = focusCats();
+      var inFc = function (k) { return !fc || fc.indexOf(k.split("|")[0]) >= 0; };
+      var a = subKeys.filter(function (k) { return subOk(k) && inFc(k) && F().sub[k]; });
+      if (a.length) return a;
+      return fc ? subKeys.filter(function (k) { return subOk(k) && inFc(k); }) : null;
+    }
+    // take ranked items in turns from each group so every picked group gets its share
+    function roundRobin(ranked, groupOf, max) {
+      var groups = {}, order = [], out = [];
+      ranked.forEach(function (x) { var g = groupOf(x); if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(x); });
+      for (var i = 0; out.length < max; i++) {
+        var any = false;
+        order.forEach(function (g) { if (out.length < max && groups[g][i]) { out.push(groups[g][i]); any = true; } });
+        if (!any) break;
+      }
+      return out;
+    }
+
+    // ---- card builders ----
+    function fillTo9(cards, used) {
+      // generic filler so a round always has up to 9 cards even on tiny data
+      if (cards.length < 9) {
+        shuffle(subKeys.filter(subOk)).forEach(function (k) { if (cards.length < 9 && !used["s:" + k]) { used["s:" + k] = 1; cards.push({ t: "sub", k: k }); } });
+      }
+      if (cards.length < 9) {
+        shuffle(poolP().slice()).forEach(function (p) { if (cards.length < 9 && !used["p:" + p.id]) { used["p:" + p.id] = 1; cards.push({ t: "p", k: p.id }); } });
+      }
+      return cards;
+    }
+
+    function catRound() {
+      var used = {}, cards = [];
+      // every genre on one screen (12 at most), in a fixed order so it reads like a menu
+      cats.filter(catOk).slice(0, 16).forEach(function (c) { used["c:" + c] = 1; cards.push({ t: "cat", k: c }); });
+      return fillTo9(cards, used);
+    }
+
+    function subRound() {
+      var used = {}, cards = [];
+      // round 2 shows only the groups inside what was picked in round 1
+      var fc = focusCats();
+      if (fc) {
+        var inside = subKeys.filter(function (k) { return subOk(k) && fc.indexOf(k.split("|")[0]) >= 0; }).map(function (k) {
+          var c = k.split("|")[0];
+          return { k: k, c: c, s: wc(c) + rng() * 0.5 };
+        }).sort(function (a, b) { return b.s - a.s; });
+        return shuffle(roundRobin(inside, function (x) { return x.c; }, 12).map(function (x) { return { t: "sub", k: x.k }; }));
+      }
+      var ranked = subKeys.filter(subOk).map(function (k) {
+        var c = k.split("|")[0];
+        return { k: k, c: c, s: wc(c) + (S.w.sub[k] || 0) + rng() * 0.5 };
+      }).sort(function (a, b) { return b.s - a.s; });
+      var perCat = {};
+      function take(x) { used["s:" + x.k] = 1; perCat[x.c] = (perCat[x.c] || 0) + 1; cards.push({ t: "sub", k: x.k }); }
+      ranked.forEach(function (x) { if (cards.length < 6 && (perCat[x.c] || 0) < 3) take(x); });
+      // exploration: subs from categories the player did not pick
+      var explore = shuffle(ranked.filter(function (x) { return !used["s:" + x.k] && wc(x.c) <= 0; })).slice(0, 2);
+      explore.forEach(function (x) { if (cards.length < 9 && !perCat[x.c]) take(x); });
+      ranked.forEach(function (x) { if (cards.length < 9 && !used["s:" + x.k]) take(x); });
+      return shuffle(fillTo9(cards, used));
+    }
+
+    // round 3: the kinds of things inside the groups the player liked (still no product names)
+    function kindRound() {
+      // round 3 shows only the kinds inside the groups picked in round 2 (or round 1 if none were picked)
+      var fs = focusSubs();
+      var ranked = kindKeys.filter(function (k) {
+        if (!kindOk(k)) return false;
+        var a = k.split("|");
+        return !fs || fs.indexOf(a[0] + "|" + a[1]) >= 0;
+      }).map(function (k) {
+        var a = k.split("|"), sk = a[0] + "|" + a[1];
+        return { k: k, c: a[0], sk: sk, s: wc(a[0]) + 1.5 * (S.w.sub[sk] || 0) + rng() * 0.4 };
+      }).sort(function (x, y) { return y.s - x.s; });
+      return shuffle(roundRobin(ranked, function (x) { return x.sk; }, 12).map(function (x) { return { t: "kind", k: x.k }; }));
+    }
+
+    // 12 product cards a round: more of a big catalog gets seen without adding screens
+    var PER = opts.perRound || 12;
+    function productRound() {
+      var chosen = [], ids = {}, subCount = {}, shopCount = {};
+      var PP = poolP();
+      // products come only from what was narrowed to, widest last:
+      // 1) the kinds picked in round 3, 2) the rest of the groups picked in round 2,
+      // 3) the rest of the big groups picked in round 1. Only when all of that is used up does it go wider.
+      var fs = focusSubs(), fc = focusCats();
+      var tiers = [
+        function (p) { return p.kind && F().kind[p.cat + "|" + p.sub + "|" + p.kind]; },
+        function (p) { return (!fs || fs.indexOf(p.cat + "|" + p.sub) >= 0) && wk(p) >= 0; },
+        function (p) { return !fc || fc.indexOf(p.cat) >= 0; }
+      ];
+      var pool = [], tierOf = {};
+      function addAll(list, t) { list.forEach(function (p) { if (!(p.id in tierOf)) { tierOf[p.id] = t; pool.push(p); } }); }
+      var fresh = PP.filter(function (p) { return !S.shown[p.id]; });
+      // everything inside the picks goes in the pool, so the variety caps below can spread a round
+      // over several groups and shops instead of filling it from one narrow kind
+      tiers.forEach(function (t, i) { addAll(fresh.filter(t), i); });
+      if (pool.length < PER) {
+        // ran out of new items inside the picks: bring back shown-but-not-hearted ones, oldest first
+        var back = PP.filter(function (p) { return S.shown[p.id] && !(S.hearts[p.id] > 0) && tiers[2](p); })
+          .sort(function (a, b) { return S.shown[a.id] - S.shown[b.id]; });
+        addAll(back.slice(0, PER - pool.length), 3);
+      }
+      if (pool.length < PER) addAll(fresh.filter(function (p) { return !catDropped(p.cat); }), 4);
+      var noise = {}; pool.forEach(function (p) { noise[p.id] = rng() * 0.8; });
+      // one shop shouldn't fill a round: at most 3 cards per shop until nothing else is left
+      // (the narrower tier always comes first, so the variety caps only spread cards inside what was picked)
+      function ok(p, cap) { return !ids[p.id] && (subCount[p.sub] || 0) < cap && (shopCount[p.brand] || 0) < cap; }
+      function take(p) { ids[p.id] = 1; subCount[p.sub] = (subCount[p.sub] || 0) + 1; shopCount[p.brand] = (shopCount[p.brand] || 0) + 1; chosen.push({ t: "p", k: p.id }); }
+      var best = pool.slice().sort(function (a, b) { return (tierOf[a.id] - tierOf[b.id]) || ((score(b) + noise[b.id]) - (score(a) + noise[a.id])); });
+      // inside the picked kinds, take turns kind by kind, so a kind picked early keeps showing up
+      // even after later rounds pile weight onto another kind
+      var t0 = best.filter(function (p) { return tierOf[p.id] === 0; });
+      best = roundRobin(t0, function (p) { return p.cat + "|" + p.sub + "|" + p.kind; }, t0.length).concat(best.filter(function (p) { return tierOf[p.id] !== 0; }));
+
+      // ~2 similar to what was hearted (same sub or shared tags)
+      var hs = heartedIds().map(function (id) { return byId[id]; });
+      if (hs.length) {
+        var hSub = {}, hTag = {};
+        hs.forEach(function (h) { hSub[h.cat + "|" + h.sub] = 1 + (S.hearts[h.id] > 1 ? 1 : 0); h.tags.forEach(function (t) { add(hTag, t, 1); }); });
+        var sim = pool.map(function (p) {
+          var s = (hSub[p.cat + "|" + p.sub] || 0) * 1.5;
+          p.tags.forEach(function (t) { s += (hTag[t] ? 1 : 0); });
+          return { p: p, s: s };
+        }).filter(function (x) { return x.s > 0; })
+          .sort(function (a, b) { return (tierOf[a.p.id] - tierOf[b.p.id]) || ((b.s + noise[b.p.id]) - (a.s + noise[a.p.id])); });
+        for (var i = 0; i < sim.length && chosen.length < 2; i++) if (ok(sim[i].p, 3)) take(sim[i].p);
+      }
+      // ~1 exploration from the least-shown category, only when nothing was picked at all
+      var catsInPool = {}; pool.forEach(function (p) { if (!ids[p.id]) catsInPool[p.cat] = 1; });
+      var expCats = Object.keys(catsInPool).sort(function (a, b) { return ((S.catShown[a] || 0) - (S.catShown[b] || 0)) || (rng() - 0.5); });
+      if (expCats.length && S.round <= 5 && !fc) {
+        var ex = shuffle(pool.filter(function (p) { return p.cat === expCats[0] && !ids[p.id]; }));
+        if (ex.length) take(ex[0]);
+      }
+      // ~6 best-scoring
+      // inside the picks: the picked kinds first (up to 6 of a group, 4 of a shop), then the rest of the picks
+      // (3 each), then the caps loosen step by step. Outside the picks only when nothing inside is left.
+      function fill(t, subCap, shopCap) {
+        best.forEach(function (p) { if (chosen.length < PER && tierOf[p.id] === t && !ids[p.id] && (subCount[p.sub] || 0) < subCap && (shopCount[p.brand] || 0) < shopCap) take(p); });
+      }
+      fill(0, 6, 4); fill(1, 3, 3); fill(2, 3, 3);
+      for (var cap = 6; cap <= PER; cap += 3) { fill(0, cap, cap); fill(1, cap, cap); fill(2, cap, cap); }
+      [3, 4].forEach(function (t) { for (var c2 = 3; c2 <= PER; c2 += 3) fill(t, c2, c2); });
+      return shuffle(chosen);
+    }
+
+    function roundType(r) { return r === 1 ? "cat" : r === 2 ? "sub" : (r === 3 && hasKinds) ? "kind" : "p"; }
+
+    // ---- public API ----
+    var E = {
+      state: S, products: P, byId: byId, cats: cats, subsOf: subsOf, kindsOf: kindsOf, score: score, whoOk: whoOk,
+      catOrder: CAT_ORDER,
+      roundType: roundType,
+      isFinaleDue: function () { return S.round > S.totalRounds; },
+      current: function () {
+        if (!S.cur || S.cur.round !== S.round) {
+          var type = roundType(S.round);
+          var cards = type === "cat" ? catRound() : type === "sub" ? subRound() : type === "kind" ? kindRound() : productRound();
+          S.cur = { round: S.round, type: type, cards: cards, levels: cards.map(function () { return 0; }) };
+        }
+        return S.cur;
+      },
+      setLevel: function (i, level) {
+        var c = S.cur; if (!c || !c.cards[i]) return;
+        c.levels[i] = level;
+        if (c.cards[i].t === "p") E.setHeart(c.cards[i].k, level);
+      },
+      setHeart: function (id, level) {
+        if (!byId[id]) return;
+        if (level > 0) {
+          if (!(S.hearts[id] > 0)) S.heartOrder.push(id);
+          S.hearts[id] = level;
+        } else {
+          delete S.hearts[id];
+          S.heartOrder = S.heartOrder.filter(function (x) { return x !== id; });
+        }
+        if (S.cur) S.cur.cards.forEach(function (cd, i) { if (cd.t === "p" && cd.k === id) S.cur.levels[i] = level > 0 ? level : 0; });
+      },
+      hearted: heartedIds,
+      commitRound: function () {
+        var c = S.cur; if (!c) return;
+        c.cards.forEach(function (cd, i) {
+          var lv = c.levels[i] || 0;
+          if (cd.t === "cat") {
+            add(S.w.cat, cd.k, lv ? lv : -0.15);
+            if (lv) pickFocus(cd.k);
+          } else if (cd.t === "sub") {
+            var cat = cd.k.split("|")[0];
+            if (lv) { add(S.w.sub, cd.k, lv); add(S.w.cat, cat, lv * 0.5); pickFocus(cat, cd.k.split("|")[1]); }
+            else { add(S.w.sub, cd.k, -0.3); add(S.w.cat, cat, -0.15); }
+          } else if (cd.t === "kind") {
+            var ka = cd.k.split("|"), ksk = ka[0] + "|" + ka[1];
+            if (lv) { add(S.w.kind, cd.k, lv); add(S.w.sub, ksk, lv * 0.5); add(S.w.cat, ka[0], lv * 0.3); pickFocus(ka[0], ka[1], ka[2]); }
+            else { add(S.w.kind, cd.k, -0.4); add(S.w.sub, ksk, -0.1); }
+          } else {
+            var p = byId[cd.k]; if (!p) return;
+            var sk = p.cat + "|" + p.sub;
+            S.shown[p.id] = S.round;
+            add(S.catShown, p.cat, 1);
+            if (lv) {
+              add(S.w.cat, p.cat, lv); add(S.w.sub, sk, lv);
+              // a hearted product pulls its own kind into the focus (only inside what is already open)
+              if (focusCats()) pickFocus(p.cat, p.sub, p.kind);
+              if (p.kind) add(S.w.kind, sk + "|" + p.kind, lv);
+              p.tags.forEach(function (t) { add(S.w.tag, t, lv * 0.5); });
+            } else { add(S.w.sub, sk, -0.3); add(S.w.cat, p.cat, -0.15); }
+          }
+        });
+        S.round += 1; S.cur = null;
+      },
+      extendRounds: function (n) { S.totalRounds = (S.round - 1) + n; S.tour = null; S.ranking = null; S.narrow = null; },
+
+      // ---- narrowing for heavy tappers: "keep the best few of this genre" screens ----
+      // When far more items were hearted than the finale can compare, show them genre by genre
+      // (up to 9 per screen) and keep a few per screen, until about NARROW_TARGET remain.
+      startNarrow: function (target, trigger) {
+        target = target || 12;
+        var ids = heartedIds();
+        var stars = ids.filter(function (id) { return S.hearts[id] === 2; });
+        // "めっちゃ欲しい" comes first: if there are enough of them, only they go on
+        var pool = stars.length >= 6 ? stars : ids;
+        S.narrow = { target: target, trigger: trigger || Math.max(target, 12), pool: pool, queue: [], kept: [], done: 0, total: 0 };
+        E._narrowPass();
+        return S.narrow;
+      },
+      _narrowPass: function () {
+        var N = S.narrow; if (!N) return;
+        // up to 12 the knockout handles it well; narrow only when clearly more
+        if (N.pool.length <= (N.trigger || Math.max(N.target, 12)) && !N.total) { N.queue = []; return; }
+        if (N.pool.length <= N.target) { N.queue = []; return; }
+        var sorted = N.pool.slice().sort(function (a, b) {
+          var pa = byId[a], pb = byId[b];
+          var ia = cats.indexOf(pa.cat), ib = cats.indexOf(pb.cat);
+          return (ia - ib) || (pa.sub < pb.sub ? -1 : pa.sub > pb.sub ? 1 : 0);
+        });
+        var nScreens = Math.ceil(sorted.length / 9), size = Math.ceil(sorted.length / nScreens), q = [];
+        for (var i = 0; i < sorted.length; i += size) q.push(sorted.slice(i, i + size));
+        var ratio = N.target / sorted.length;
+        N.queue = q.map(function (g) { return { ids: g, keep: Math.max(1, Math.min(g.length - 1, Math.round(g.length * ratio) + 1)) }; });
+        N.kept = []; N.total += q.length;
+      },
+      narrowNeeded: function () { return !!(S.narrow && S.narrow.queue.length); },
+      narrowGroup: function () { return S.narrow && S.narrow.queue[0] || null; },
+      narrowProgress: function () { var N = S.narrow; return N && N.total ? N.done / N.total : 1; },
+      narrowAnswer: function (keepIds) {
+        var N = S.narrow; if (!N || !N.queue.length) return;
+        var g = N.queue.shift();
+        var keep = (keepIds || []).filter(function (id) { return g.ids.indexOf(id) >= 0; }).slice(0, g.keep);
+        if (!keep.length) keep = g.ids.slice().sort(function (a, b) { return ((S.hearts[b] || 0) - (S.hearts[a] || 0)) || (score(byId[b]) - score(byId[a])); }).slice(0, g.keep);
+        N.kept = N.kept.concat(keep); N.done++;
+        if (!N.queue.length) {
+          // if only a few were kept, top up to 6 from the rest so the result still has 5-6 picks
+          var kept = N.kept.slice();
+          if (kept.length < 6) {
+            var rest = N.pool.filter(function (id) { return kept.indexOf(id) < 0; }).sort(function (a, b) { return ((S.hearts[b] || 0) - (S.hearts[a] || 0)) || (score(byId[b]) - score(byId[a])); });
+            kept = kept.concat(rest.slice(0, 6 - kept.length));
+          }
+          N.pool = kept; E._narrowPass();
+        }
+      },
+
+      // ---- pairwise "which do you want more?" ----
+      // 1) knockout among the lowest seeds until K remain, 2) binary-insertion sort of those K.
+      startTournament: function (K, budget) {
+        K = K || 6; budget = budget || 20;
+        var ids = heartedIds();
+        if (S.narrow && S.narrow.pool && !S.narrow.queue.length) ids = S.narrow.pool.filter(function (id) { return byId[id]; });
+        // "めっちゃ欲しい" first, then the rest, each in the order they were picked.
+        // No early knockout: an item only drops out after losing to the one in 6th place,
+        // so nothing picked early is thrown away just because it met another favorite first.
+        var order = {}; S.heartOrder.forEach(function (id, i) { order[id] = i; });
+        var cands = ids.slice().sort(function (a, b) { return ((S.hearts[b] || 0) - (S.hearts[a] || 0)) || ((order[a] || 0) - (order[b] || 0)); });
+        S.tour = { v: 2, K: K, budget: budget, cands: cands, i: 0, list: [], lo: 0, hi: 0, phase: "new", cmp: 0, pair: null, total: cands.length };
+        S.ranking = null;
+        E._advance();
+        return S.tour;
+      },
+      _advance: function () {
+        var T = S.tour; if (!T) return;
+        while (true) {
+          if (T.i >= T.cands.length) { T.pair = null; T.phase = "done"; S.ranking = T.list.slice(0, T.K); return; }
+          var c = T.cands[T.i];
+          if (T.phase === "new") {
+            if (T.list.length === 0) { T.list.push(c); T.i++; continue; }
+            if (T.cmp >= T.budget) { if (T.list.length < T.K) T.list.push(c); T.i++; continue; }
+            if (T.list.length >= T.K) { T.phase = "gate"; T.pair = [c, T.list[T.K - 1]]; return; }
+            T.lo = 0; T.hi = T.list.length; T.phase = "search";
+          }
+          if (T.phase === "gate") { T.pair = [c, T.list[T.K - 1]]; return; }
+          if (T.lo >= T.hi || T.cmp >= T.budget) {
+            T.list.splice(T.lo, 0, c); if (T.list.length > T.K) T.list.length = T.K;
+            T.i++; T.phase = "new"; continue;
+          }
+          T.mid = (T.lo + T.hi) >> 1;
+          T.pair = [c, T.list[T.mid]]; return;
+        }
+      },
+      pair: function () { return S.tour ? S.tour.pair : null; },
+      answer: function (winnerId) {
+        var T = S.tour; if (!T || !T.pair) return;
+        var c = T.pair[0], candWins = winnerId === c;
+        T.cmp++;
+        if (T.phase === "gate") {
+          if (candWins) { T.lo = 0; T.hi = T.K - 1; T.phase = "search"; }
+          else { T.i++; T.phase = "new"; }
+        } else if (T.phase === "search") {
+          if (candWins) T.hi = T.mid; else T.lo = T.mid + 1;
+        }
+        T.pair = null;
+        E._advance();
+      },
+      pass: function () {
+        // "can't choose": keep the one already placed (the earlier / starred pick)
+        var T = S.tour; if (!T || !T.pair) return;
+        var a = T.pair[0], b = T.pair[1];
+        var sa = (S.hearts[a] || 0), sb = (S.hearts[b] || 0);
+        E.answer(sa > sb ? a : b);
+      },
+      tourProgress: function () { var T = S.tour; if (!T) return 1; return T.cands.length ? Math.min(1, T.i / T.cands.length) : 1; },
+      ranking: function () { return (S.ranking || []).filter(function (id) { return byId[id]; }); },
+
+      serialize: function () { return JSON.parse(JSON.stringify(S)); },
+      restore: function (saved) {
+        if (!saved || saved.v !== 1) return false;
+        ["round","totalRounds","who","w","f","shown","catShown","hearts","heartOrder","cur","tour","ranking","narrow"].forEach(function (k) { if (k in saved) S[k] = saved[k]; });
+        S.heartOrder = (S.heartOrder || []).filter(function (id) { return byId[id] && S.hearts[id] > 0; });
+        Object.keys(S.hearts).forEach(function (id) { if (!byId[id]) delete S.hearts[id]; });
+        if (S.cur && S.cur.cards && S.cur.cards.some(function (cd) { return (cd.t === "p" && !byId[cd.k]) || (cd.t === "cat" && !subsOf[cd.k]) || (cd.t === "sub" && subKeys.indexOf(cd.k) < 0) || (cd.t === "kind" && kindKeys.indexOf(cd.k) < 0); })) S.cur = null;
+        if (!S.w.kind) S.w.kind = {};
+        // games saved before picks were kept: rebuild them from the weights so "つづきから" stays narrowed
+        if (!saved.f) {
+          S.f = { cat: {}, sub: {}, kind: {} };
+          Object.keys(S.w.cat).forEach(function (k) { if (S.w.cat[k] > 0) S.f.cat[k] = 1; });
+          Object.keys(S.w.sub).forEach(function (k) { if (S.w.sub[k] > 0) { S.f.sub[k] = 1; S.f.cat[k.split("|")[0]] = 1; } });
+          Object.keys(S.w.kind).forEach(function (k) { if (S.w.kind[k] > 0) S.f.kind[k] = 1; });
+        }
+        if (S.narrow && [].concat(S.narrow.pool || [], S.narrow.kept || []).some(function (id) { return !byId[id]; })) S.narrow = null;
+        if (S.tour && S.tour.v !== 2) S.tour = null;
+        if (S.tour && [].concat(S.tour.pool || [], S.tour.cands || [], S.tour.list || []).some(function (id) { return !byId[id]; })) S.tour = null;
+        return true;
+      }
+    };
+    return E;
+  }
+
+  var api = { create: create };
+  root.GiftEngine = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<!-- ===== UI ===== -->
+<script id="ui">
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var STORE = "hoshii-mono-sagashi-hokkaido-v1";
+  var PRODUCTS = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+  var E = null;
+  var PBY = {}; PRODUCTS.forEach(function (p) { if (p && p.id) PBY[p.id] = p; });
+
+  // ---------- category look ----------
+  var HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2.1 0 3.6 1.2 4.4 2.5h2.4C14 6.2 15.5 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+  function icon(svg) { var t = document.createElement("span"); t.innerHTML = svg; return t.firstChild; }
+  // muted, flat tile colors per category (used only when a product image is missing)
+  var CAT_LOOK = {
+    "香り・バス": ["", "#9c6b78", "#9c6b78"], "コスメ・身だしなみ": ["", "#a0605f", "#a0605f"],
+    "ぬくぬく・癒し": ["", "#a77b54", "#a77b54"], "おいしいもの・お酒": ["", "#7a5a45", "#7a5a45"], "キッチン・器": ["", "#8a7a5c", "#8a7a5c"],
+    "身につける": ["", "#6f6577", "#6f6577"], "バッグ・財布": ["", "#8d6a55", "#8d6a55"], "インテリア": ["", "#8f8250", "#8f8250"],
+    "デスク・PC": ["", "#4f7466", "#4f7466"], "アウトドア・スポーツ": ["", "#5d7251", "#5d7251"], "遊び・ホビー": ["", "#6d6a86", "#6d6a86"],
+    "ガジェット・工具": ["", "#5a6675", "#5a6675"]
+  };
+  function look(cat) {
+    if (CAT_LOOK[cat]) return CAT_LOOK[cat];
+    var h = 0; for (var i = 0; i < (cat || "").length; i++) h = (h * 31 + cat.charCodeAt(i)) % 360;
+    return ["", "hsl(" + h + ",18%,45%)", "hsl(" + h + ",18%,45%)"];
+  }
+  function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : ""; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function fallback(cat, label, withEmoji) {
+    var L = look(cat), d = el("div", "fb");
+    d.style.background = L[1];
+    if (label) d.appendChild(document.createTextNode(label));
+    return d;
+  }
+  function imgOrFallback(p, label, withEmoji) {
+    var src = safeUrl(p && p.img);
+    if (!src) return fallback(p && p.cat, label, withEmoji);
+    var im = document.createElement("img");
+    im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.alt = (p && p.name) || "";
+    im.setAttribute("referrerpolicy", "no-referrer");
+    im.addEventListener("error", function () { if (im.parentNode) im.parentNode.replaceChild(fallback(p.cat, label, withEmoji), im); });
+    im.src = src;
+    return im;
+  }
+
+  // ---------- storage ----------
+  var store = {
+    get: function () { try { var s = localStorage.getItem(STORE); return s ? JSON.parse(s) : null; } catch (e) { return null; } },
+    set: function (o) { try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {} },
+    clear: function () { try { localStorage.removeItem(STORE); } catch (e) {} }
+  };
+  var phase = "start";
+  function save() { if (E) store.set({ phase: phase, eng: E.serialize(), muted: !Sound.on }); }
+
+  // ---------- sound + vibration ----------
+  // Sounds: SND (snd-lib, https://snd.dev / github.com/snd-lib/snd-lib) kit 02 "piano" only (soft, rounded), loaded from
+  // the official jsDelivr URL as its README shows (SND terms: free to use, raw files not redistributed here).
+  // Fallback when the CDN can't be reached: Kenney "Interface Sounds" (CC0) in ./sounds/.
+  var SND_BASE = "https://cdn.jsdelivr.net/gh/snd-lib/snd-lib@v1.2.4/assets/sounds/sprite/";
+  var SND_MAP = {
+    // name: [kit, start s, length s, gain]  (tap_05, toggle_off, button, tap_02, select, toggle_on, transition_up, celebration)
+    heart: ["02", 42, 0.22, 2.2], off: ["02", 44, 0.55, 0.8], next: ["02", 0, 0.551, 0.5], tick: ["02", 36, 0.214, 2.2],
+    star: ["02", 22, 0.261, 1.2], pick: ["02", 46, 0.517, 0.8], reveal: ["02", 50, 0.75, 0.7], best: ["02", 4, 3.001, 0.8]
+  };
+  // fallback uses only the softer Kenney files, through a low-pass filter
+  var KENNEY = { heart: "pick", off: "next", next: "next", tick: "pick", star: "star", pick: "pick", reveal: "star", best: "best" };
+  var Sound = {
+    ctx: null, on: true, kits: {}, local: {}, loading: false,
+    init: function () {
+      try {
+        if (!this.ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+        if (this.ctx && !this.loading) { this.loading = true; this._load(); }
+      } catch (e) {}
+    },
+    _decode: function (buf) {
+      var c = this.ctx;
+      return new Promise(function (res, rej) { try { var p = c.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
+    },
+    _fetch: function (url) { var s = this; return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) { return s._decode(b); }); },
+    _load: function () {
+      var s = this;
+      ["02"].forEach(function (k) { s._fetch(SND_BASE + k + "/audioSprite.m4a").then(function (b) { s.kits[k] = b; }, function () {}); });
+      Object.keys(KENNEY).forEach(function (n) { var f = KENNEY[n]; s._fetch("../sounds/" + f + ".mp3").then(function (b) { s.local[n] = b; }, function () {}); });
+    },
+    play: function (name, when) {
+      if (!this.on || !this.ctx) return;
+      try {
+        var m = SND_MAP[name], c = this.ctx, src = c.createBufferSource(), g = c.createGain(), t = c.currentTime + (when || 0);
+        if (m && this.kits[m[0]]) { src.buffer = this.kits[m[0]]; g.gain.value = m[3]; src.connect(g); g.connect(c.destination); src.start(t, m[1], m[2]); }
+        else if (this.local[name]) { var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; src.buffer = this.local[name]; g.gain.value = 0.6; src.connect(lp); lp.connect(g); g.connect(c.destination); src.start(t); }
+      } catch (e) {}
+    },
+    tap: function () { this.play("heart"); }, star: function () { this.play("star"); }, off: function () { this.play("off"); },
+    tick: function () { this.play("tick"); }, next: function () { this.play("next"); }, pick: function () { this.play("pick"); },
+    reveal: function () { this.play("reveal"); }, fanfare: function () { this.play("best"); }
+  };
+  function buzz(p) { if (Sound.on && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+
+  // ---------- juice: short, readable feedback on every action ----------
+  // Ideas from "Juice it or lose it" (Jonasson & Purho) and "The art of screenshake" (Nijman):
+  // squash/bounce, particles, lasting marks, a brief hit pause, light shake. Kept at a medium-high level
+  // (Kao 2020: medium and high juice beat none and extreme). Surprise rewards follow reward-prediction-error
+  // findings (Schultz 2016): an unexpected bonus feels better than a fully expected one, so cheers are random.
+  var FX = {
+    rect: function (e) { return e.getBoundingClientRect(); },
+    spawn: function (svg, x, y, size, color) {
+      var d = el("div", "fx"); d.innerHTML = svg; d.style.width = d.style.height = size + "px"; d.style.color = color;
+      d.firstChild.style.fill = "currentColor"; d.style.transform = "translate(" + (x - size / 2) + "px," + (y - size / 2) + "px)";
+      document.body.appendChild(d); return d;
+    },
+    burst: function (x, y, kind, n) {
+      if (RM || !document.body.animate) return;
+      var cols = kind === "star" ? ["#f4b62c", "#ffd166", "#e8455c"] : ["#e8455c", "#ff8fa3", "#ffb3c1"];
+      for (var i = 0; i < n; i++) {
+        var size = 10 + Math.random() * 10, a = (Math.PI * 2 * i / n) + Math.random() * 0.5, dist = 34 + Math.random() * 30;
+        var d = FX.spawn(kind === "star" && i % 2 ? STAR : HEART, x, y, size, cols[i % cols.length]);
+        var dx = Math.cos(a) * dist, dy = Math.sin(a) * dist - 10, rot = (Math.random() - 0.5) * 90;
+        var x0 = x - size / 2, y0 = y - size / 2;
+        d.animate([
+          { transform: "translate(" + x0 + "px," + y0 + "px) scale(.3)", opacity: 1 },
+          { transform: "translate(" + (x0 + dx) + "px," + (y0 + dy) + "px) scale(1) rotate(" + rot + "deg)", opacity: 1, offset: .55 },
+          { transform: "translate(" + (x0 + dx * 1.15) + "px," + (y0 + dy + 22) + "px) scale(.7) rotate(" + rot + "deg)", opacity: 0 }
+        ], { duration: 620 + Math.random() * 200, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = (function (dd) { return function () { dd.remove(); }; })(d);
+      }
+    },
+    fly: function (fromEl, toEl, color, svg, done) {
+      if (RM || !document.body.animate || !toEl) { if (done) done(); return; }
+      var a = FX.rect(fromEl), b = FX.rect(toEl), size = 26;
+      var x0 = a.left + a.width / 2 - size / 2, y0 = a.top + a.height / 3 - size / 2, x1 = b.left + 14 - size / 2, y1 = b.top + b.height / 2 - size / 2;
+      var d = FX.spawn(svg || HEART, x0 + size / 2, y0 + size / 2, size, color);
+      var mx = (x0 + x1) / 2 + (x1 < x0 ? -40 : 40), my = Math.min(y0, y1) - 60;
+      d.animate([
+        { transform: "translate(" + x0 + "px," + y0 + "px) scale(1.2)" },
+        { transform: "translate(" + mx + "px," + my + "px) scale(1)", offset: .45 },
+        { transform: "translate(" + x1 + "px," + y1 + "px) scale(.6)" }
+      ], { duration: 520, easing: "cubic-bezier(.5,0,.6,1)" }).onfinish = function () { d.remove(); if (done) done(); };
+    },
+    cheer: function (x, y, text, gold) {
+      if (RM) return;
+      var c = el("div", "cheer" + (gold ? " gold" : ""), text);
+      c.style.left = Math.max(60, Math.min(innerWidth - 60, x)) + "px"; c.style.top = (y - 10) + "px";
+      document.body.appendChild(c); setTimeout(function () { c.remove(); }, 1050);
+    },
+    banner: function (big, small) {
+      if (RM) return;
+      var w = el("div", "banner"), b = el("b", null, big);
+      if (small) b.appendChild(el("small", null, small));
+      w.appendChild(b); document.body.appendChild(w); setTimeout(function () { w.remove(); }, 1050);
+    },
+    shake: function (target, px, ms) {
+      if (RM || !target.animate) return;
+      var k = []; for (var i = 0; i < 6; i++) { var f = (1 - i / 6) * px; k.push({ transform: "translate(" + ((Math.random() - 0.5) * 2 * f) + "px," + ((Math.random() - 0.5) * 2 * f) + "px)" }); }
+      k.push({ transform: "none" }); target.animate(k, { duration: ms || 280 });
+    },
+    confetti: function (opts) {
+      if (typeof window.confetti !== "function") return false;
+      if (!FX.shapes) {
+        try { FX.shapes = [window.confetti.shapeFromPath({ path: "M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2.1 0 3.6 1.2 4.4 2.5h2.4C14 6.2 15.5 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z" }), "star", "circle"]; }
+        catch (e) { FX.shapes = ["star", "circle"]; }
+      }
+      var o = { disableForReducedMotion: true, shapes: FX.shapes, colors: ["#e8455c", "#ff8fa3", "#f4b62c", "#8fd3bd", "#a9cdf2"], zIndex: 66 };
+      for (var k in opts) o[k] = opts[k];
+      window.confetti(o); return true;
+    }
+  };
+  // variable reward: cheers come at random, not on every tap
+  var CHEERS1 = ["いいね！", "それ好きそう", "センスいい", "わかる〜", "かわいい", "ナイス！"];
+  var CHEERS2 = ["めっちゃ！", "それだ！", "運命かも", "これは本命", "ときめき！"];
+  var combo = { n: 0, t: 0 }, sinceCheer = 0, comboShown = false;
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  // ---------- particles + confetti ----------
+  function confetti(ms) {
+    if (RM) return;
+    var cv = $("confetti"), ctx = cv.getContext("2d"), W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size();
+    var cols = ["#e8455c", "#f4b62c", "#8fd3bd", "#a9cdf2"];
+    var bits = [];
+    for (var i = 0; i < 70; i++) bits.push({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.35, vx: (Math.random() - 0.5) * 12, vy: -Math.random() * 14 - 4,
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length] });
+    var t0 = performance.now();
+    (function frame(t) {
+      var el2 = t - t0; ctx.clearRect(0, 0, W, H);
+      bits.forEach(function (b) {
+        b.vy += 0.32; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c;
+        ctx.globalAlpha = Math.max(0, 1 - el2 / ms); ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 1.7))); ctx.restore();
+      });
+      if (el2 < ms) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+  function center(node) { var r = node.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("on"); }, 1800); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, RM ? Math.min(ms, 150) : ms); }); }
+
+  // ---------- screens ----------
+  function show(id) {
+    ["sStart", "sRound", "sNarrow", "sDuel", "sResult", "sEmpty", "sShared"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
+    $("foot").hidden = id !== "sRound";
+    window.scrollTo(0, 0);
+  }
+  function setMuteIcons() { ["btnMute1", "btnMute2", "btnMute3"].forEach(function (b) { $(b).style.opacity = Sound.on ? "1" : ".35"; $(b).setAttribute("aria-pressed", String(!Sound.on)); $(b).setAttribute("aria-label", Sound.on ? "音とふるえ: オン" : "音とふるえ: オフ"); }); }
+
+  // ---------- round rendering ----------
+  var PROMPTS = {
+    cat: ["どんなものが気になる？", "ピンときたものをタップ。いくつでもOK"],
+    sub: ["もうちょっとくわしく", "この中で気になるのは？"],
+    kind: ["どんな種類のものがいい？", "まだ商品名は出てきません。気になる種類をタップ"],
+    p: ["ほしいものをタップ", "1回で気になる、2回でめっちゃ欲しい"]
+  };
+  // cover pictures: spread over different groups (kinds or shops) so one series doesn't fill the collage
+  function stableImgs(filter, n, key, groupOf) {
+    var arr = E.products.filter(function (p) { return filter(p) && safeUrl(p.img); });
+    var h = 0; for (var i = 0; i < key.length; i++) h = (h * 33 + key.charCodeAt(i)) >>> 0;
+    var groups = {}, names = [];
+    arr.forEach(function (p) { var g = groupOf ? groupOf(p) : ""; if (!groups[g]) { groups[g] = []; names.push(g); } groups[g].push(p); });
+    names.sort(function (a, b) { return groups[b].length - groups[a].length; });
+    var out = [], seenShop = {};
+    for (var round = 0; out.length < n && round < 50; round++) {
+      var added = false;
+      for (var k = 0; k < names.length && out.length < n; k++) {
+        var g = groups[names[(k + h) % names.length]];
+        if (round >= g.length) continue;
+        var pick = g[(h + round * 7) % g.length];
+        if (out.indexOf(pick) >= 0) continue;
+        if (round === 0 && seenShop[pick.brand] && names.length > n) continue;
+        seenShop[pick.brand] = 1; out.push(pick); added = true;
+      }
+      if (!added && round > 0) break;
+    }
+    return out;
+  }
+  function buildCard(cd, i, level) {
+    var b = el("button", "card deal");
+    b.style.setProperty("--i", i); b.style.setProperty("--rot", ((i % 3) - 1) * 8);
+    b.dataset.i = i; b.dataset.level = level || 0;
+    var th = el("div", "thumb"), info = el("div", "info");
+    if (cd.t === "cat") {
+      b.classList.add("catcard");
+      var ps = stableImgs(function (p) { return p.cat === cd.k && E.whoOk(p); }, 4, cd.k, function (p) { return p.sub + "|" + p.kind; });
+      if (ps.length >= 4) { th.classList.add("collage"); ps.forEach(function (p) { th.appendChild(imgOrFallback(p, "", false)); }); }
+      else if (ps.length) th.appendChild(imgOrFallback(ps[0], cd.k, false));
+      else th.appendChild(fallback(cd.k, cd.k, false));
+      info.appendChild(el("div", "catname", cd.k));
+      var okSubs = (E.subsOf[cd.k] || []).filter(function (s0) { return E.products.some(function (p) { return p.cat === cd.k && p.sub === s0 && E.whoOk(p); }); });
+      info.appendChild(el("div", "examples", okSubs.slice(0, 3).join("・")));
+      b.setAttribute("aria-label", cd.k);
+    } else if (cd.t === "sub") {
+      b.classList.add("catcard");
+      var parts = cd.k.split("|"), c = parts[0], s = parts[1];
+      var ps2 = stableImgs(function (p) { return p.cat === c && p.sub === s && E.whoOk(p); }, 1, cd.k, function (p) { return p.kind; });
+      th.appendChild(ps2.length ? imgOrFallback(ps2[0], s, false) : fallback(c, s, false));
+      info.appendChild(el("span", "tag", c));
+      info.appendChild(el("div", "catname", s));
+      // examples are kinds of things (手袋・マフラー…), never product or brand names
+      var kinds = (E.kindsOf[c + "|" + s] || []).filter(function (k0) { return E.products.some(function (p) { return p.cat === c && p.sub === s && p.kind === k0 && E.whoOk(p); }); });
+      info.appendChild(el("div", "examples", kinds.slice(0, 3).join("・")));
+      b.setAttribute("aria-label", c + " " + s);
+    } else if (cd.t === "kind") {
+      b.classList.add("catcard");
+      var ka = cd.k.split("|");
+      var ps3 = stableImgs(function (p) { return p.cat === ka[0] && p.sub === ka[1] && p.kind === ka[2] && E.whoOk(p); }, 4, cd.k, function (p) { return p.brand; });
+      if (ps3.length >= 4) { th.classList.add("collage"); ps3.forEach(function (p) { th.appendChild(imgOrFallback(p, "", false)); }); }
+      else th.appendChild(ps3.length ? imgOrFallback(ps3[0], ka[2], false) : fallback(ka[0], ka[2], false));
+      info.appendChild(el("span", "tag", ka[1]));
+      info.appendChild(el("div", "catname", ka[2]));
+      b.setAttribute("aria-label", ka[1] + " " + ka[2]);
+    } else {
+      var p = E.byId[cd.k];
+      th.appendChild(imgOrFallback(p, p.name, false));
+      info.appendChild(el("div", "name", p.name));
+      if (p.brand) info.appendChild(el("div", "brand", p.brand));
+      b.setAttribute("aria-label", p.name);
+    }
+    b.appendChild(th); b.appendChild(info);
+    var badge = el("span", "badge"); badge.appendChild(icon(level === 2 ? STAR : HEART)); badge.setAttribute("aria-hidden", "true");
+    b.appendChild(badge);
+    info.appendChild(el("span", "lvtext", lvText(level)));
+    b.addEventListener("click", function () { onCardTap(b); });
+    return b;
+  }
+  function lvText(lv) { return lv === 2 ? "めっちゃ欲しい" : lv === 1 ? "気になる" : ""; }
+  function setBadge(b, lv) {
+    var bd = b.querySelector(".badge"); bd.innerHTML = ""; bd.appendChild(icon(lv === 2 ? STAR : HEART));
+    var t = b.querySelector(".lvtext"); if (t) t.textContent = lvText(lv);
+  }
+  function renderRound() {
+    var cur = E.current();
+    var S = E.state;
+    if (!cur.cards.length) { goFinale(); return; }
+    $("roundNo").textContent = "ラウンド " + S.round + " / " + Math.max(S.totalRounds, S.round);
+    var left = S.totalRounds - S.round;
+    $("toGo").innerHTML = "";
+    var tg = $("toGo");
+    if (left <= 0) tg.appendChild(document.createTextNode("次は いよいよ結果発表！"));
+    else { tg.appendChild(document.createTextNode("結果発表まで あと ")); tg.appendChild(el("b", null, String(left + 1))); tg.appendChild(document.createTextNode(" ラウンド")); }
+    $("bar").style.width = Math.round(100 * (S.round - 1) / S.totalRounds) + "%";
+    $("pTitle").textContent = PROMPTS[cur.type][0]; $("pSub").textContent = PROMPTS[cur.type][1];
+    var g = $("grid"); g.innerHTML = "";
+    cur.cards.forEach(function (cd, i) { g.appendChild(buildCard(cd, i, cur.levels[i])); });
+    $("btnNext").textContent = left <= 0 ? "結果へ" : "次へ";
+    renderTray(false);
+  }
+  function onCardTap(b) {
+    Sound.init();
+    var i = +b.dataset.i, lv = ((+b.dataset.level || 0) + 1) % 3;
+    E.setLevel(i, lv);
+    b.dataset.level = lv;
+    setBadge(b, lv);
+    b.classList.remove("deal", "pop"); void b.offsetWidth;
+    if (lv > 0) b.classList.add("pop");
+    var r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.4;
+    var cd = E.state.cur.cards[i], now = Date.now();
+    combo.n = (lv > 0 && now - combo.t < 1400) ? combo.n + 1 : (lv > 0 ? 1 : 0); combo.t = now;
+    if (lv === 1) {
+      Sound.tap(); buzz(12); FX.burst(cx, cy, "heart", 7);
+      sinceCheer++;
+      if (combo.n === 4 && !comboShown && sinceCheer > 2) { FX.cheer(cx, r.top, "ノってきた！"); sinceCheer = 0; comboShown = true; }
+      else if (sinceCheer > 2 && Math.random() < 0.12 + (sinceCheer - 3) * 0.04) { FX.cheer(cx, r.top, pick(CHEERS1)); sinceCheer = 0; }
+    } else if (lv === 2) {
+      Sound.star(); buzz([15, 40, 25]); FX.burst(cx, cy, "star", 10);
+      if (!FX.confetti({ particleCount: 26, spread: 70, startVelocity: 22, scalar: 0.7, ticks: 90, origin: { x: cx / innerWidth, y: cy / innerHeight } })) FX.burst(cx, cy, "star", 6);
+      FX.shake($("grid"), 3, 220);
+      if (sinceCheer > 1 && Math.random() < 0.45) { FX.cheer(cx, r.top, pick(CHEERS2), true); sinceCheer = 0; } else sinceCheer++;
+    } else { Sound.off(); }
+    if (cd.t === "p" && lv > 0) {
+      renderTray(false);
+      FX.fly(b, $("trayCount"), lv === 2 ? "#f4b62c" : "#e8455c", lv === 2 ? STAR : HEART, function () { renderTray(true); });
+    } else renderTray(false);
+    save();
+  }
+  function renderTray(bump) {
+    var ids = E.hearted();
+    var tc = $("trayCount"); tc.innerHTML = ""; tc.appendChild(icon(HEART)); tc.appendChild(document.createTextNode(String(ids.length)));
+    if (bump) { tc.classList.remove("bump"); void tc.offsetWidth; tc.classList.add("bump"); }
+    var tt = $("trayThumbs"); tt.innerHTML = "";
+    if (!ids.length) tt.appendChild(el("span", "traylabel", "気になるトレイ"));
+    ids.slice().reverse().slice(0, 12).forEach(function (id) {
+      var p = E.byId[id], d = el("span", "tt" + (E.state.hearts[id] === 2 ? " star" : ""));
+      d.appendChild(imgOrFallback(p, "", false)); tt.appendChild(d);
+    });
+    $("btnDecide").classList.toggle("show", ids.length >= 6 && phase === "play" && E.state.round < E.state.totalRounds);
+  }
+
+  // ---------- tray sheet ----------
+  function openSheet() {
+    var list = $("sheetList"); list.innerHTML = "";
+    var ids = E.hearted();
+    if (!ids.length) list.appendChild(el("p", "small", "まだ何もありません。商品をタップするとここに入ります。"));
+    ids.forEach(function (id) {
+      var p = E.byId[id], row = el("div", "row");
+      var rt = el("div", "rt"); rt.appendChild(imgOrFallback(p, "", false)); row.appendChild(rt);
+      var rx = el("div", "rx"); rx.appendChild(el("div", "name", p.name)); row.appendChild(rx);
+      var lvb = el("button", E.state.hearts[id] === 2 ? "lv2" : "lv1"); lvb.appendChild(icon(E.state.hearts[id] === 2 ? STAR : HEART));
+      lvb.setAttribute("aria-label", "めっちゃ欲しいの切り替え");
+      lvb.addEventListener("click", function () { E.setHeart(id, E.state.hearts[id] === 2 ? 1 : 2); syncAfterSheet(); openSheet(); });
+      var rm = el("button", null, "はずす");
+      rm.addEventListener("click", function () { E.setHeart(id, 0); Sound.off(); syncAfterSheet(); openSheet(); });
+      row.appendChild(lvb); row.appendChild(rm); list.appendChild(row);
+    });
+    $("sheet").classList.add("on");
+  }
+  function syncAfterSheet() {
+    var cur = E.state.cur;
+    if (cur) Array.prototype.forEach.call($("grid").children, function (b) {
+      var i = +b.dataset.i; b.dataset.level = cur.levels[i] || 0; setBadge(b, cur.levels[i] || 0);
+    });
+    renderTray(false); save();
+  }
+
+  // ---------- flow ----------
+  function startNew(who) {
+    store.clear();
+    E = GiftEngine.create(PRODUCTS, { who: who || "", tree: window.GIFT_TREE });
+    phase = "play"; show("sRound"); renderRound(); save();
+  }
+  function nextRound() {
+    comboShown = false;
+    Sound.init(); Sound.next(); buzz(8);
+    E.commitRound();
+    if (E.isFinaleDue()) return goFinale();
+    renderRound(); save(); window.scrollTo(0, 0);
+    var S = E.state, left = S.totalRounds - S.round;
+    FX.banner("ラウンド " + S.round, left <= 0 ? "これがラスト！" : "結果発表まで あと " + (left + 1));
+    $("bar").parentNode.classList.remove("go"); void $("bar").offsetWidth; $("bar").parentNode.classList.add("go");
+  }
+  function goFinale() {
+    if (E.state.cur) E.commitRound();
+    var ids = E.hearted();
+    if (!ids.length) { phase = "empty"; show("sEmpty"); save(); return; }
+    E.startNarrow(8, 8);
+    if (E.narrowNeeded()) { phase = "narrow"; show("sNarrow"); renderNarrow(); save(); return; }
+    startDuels();
+  }
+  function startDuels() {
+    phase = "tour";
+    E.startTournament(6, 20);
+    show("sDuel"); renderDuel(); save();
+  }
+  // ---------- narrowing (only when many were picked) ----------
+  var nSel = [];
+  function renderNarrow() {
+    var g = E.narrowGroup();
+    if (!g) return startDuels();
+    nSel = [];
+    var N = E.state.narrow;
+    $("narrowNo").textContent = "しぼりこみ " + (N.done + 1) + " / " + N.total;
+    $("bar3").style.width = Math.round(100 * E.narrowProgress()) + "%";
+    var cats = []; g.ids.forEach(function (id) { var c = E.byId[id].cat; if (cats.indexOf(c) < 0) cats.push(c); });
+    $("nTitle").textContent = cats.slice(0, 2).join("・") + (cats.length > 2 ? " ほか" : "") + "から、残すなら？";
+    $("nSub").textContent = "特にほしいものを " + g.keep + " つまで選んでください";
+    var grid = $("ngrid"); grid.innerHTML = "";
+    g.ids.forEach(function (id, i) {
+      var p = E.byId[id], b = el("button", "card deal");
+      b.style.setProperty("--i", i);
+      var th = el("div", "thumb"); th.appendChild(imgOrFallback(p, p.name, false)); b.appendChild(th);
+      var info = el("div", "info");
+      if (E.state.hearts[id] === 2) { var t = el("span", "tag star"); t.appendChild(icon(STAR)); t.appendChild(document.createTextNode("めっちゃ欲しい")); info.appendChild(t); }
+      info.appendChild(el("div", "name", p.name));
+      b.appendChild(info); b.appendChild(el("span", "chk"));
+      b.setAttribute("aria-label", p.name); b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        Sound.init();
+        var k = nSel.indexOf(id);
+        if (k >= 0) { nSel.splice(k, 1); Sound.off(); }
+        else { nSel.push(id); if (nSel.length > g.keep) nSel.shift(); Sound.tick(); buzz(10); var rb = b.getBoundingClientRect(); FX.burst(rb.left + rb.width / 2, rb.top + rb.height * 0.4, "heart", 5); }
+        Array.prototype.forEach.call(grid.children, function (c2, j) { var on = nSel.indexOf(g.ids[j]) >= 0; c2.classList.toggle("sel", on); c2.setAttribute("aria-pressed", String(on)); });
+        updNarrowBtn(g);
+      });
+      grid.appendChild(b);
+    });
+    updNarrowBtn(g);
+    window.scrollTo(0, 0);
+  }
+  function updNarrowBtn(g) {
+    var b = $("btnNarrowOk");
+    b.disabled = !nSel.length;
+    b.textContent = nSel.length ? "この " + nSel.length + " つを残す" : "残すものを選んでください";
+  }
+  var duelBusy = false;
+  function renderDuel() {
+    var pair = E.pair();
+    if (!pair) return goResult();
+    var T = E.state.tour;
+    $("duelNo").textContent = (T.cmp + 1) + " 回目";
+    $("bar2").style.width = Math.round(88 + 12 * E.tourProgress()) + "%";
+    var d = $("duel"); d.innerHTML = "";
+    var order = Math.random() < 0.5 ? [pair[0], pair[1]] : [pair[1], pair[0]];
+    order.forEach(function (id, k) {
+      var p = E.byId[id], c = el("div", "dcard " + (k ? "inr" : "inl"));
+      var pickArea = el("button", null); pickArea.style.cssText = "display:block;text-align:left;padding:0;width:100%";
+      pickArea.setAttribute("aria-label", p.name + " がほしい");
+      var th = el("div", "thumb"); th.appendChild(imgOrFallback(p, p.name, false)); pickArea.appendChild(th);
+      var info = el("div", "info");
+      if (E.state.hearts[id] === 2) { var tg = el("span", "tag star"); tg.appendChild(icon(STAR)); tg.appendChild(document.createTextNode("めっちゃ欲しい")); info.appendChild(tg); }
+      info.appendChild(el("div", "name", p.name));
+      if (p.brand) info.appendChild(el("div", "brand", p.brand));
+      if (p.desc) info.appendChild(el("div", "desc", p.desc));
+      pickArea.appendChild(info); c.appendChild(pickArea);
+      var u = safeUrl(p.url);
+      if (u) { var a = el("a", "shoplink", (p.shop ? p.shop + "で見る" : "お店で見る")); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; c.appendChild(a); }
+      pickArea.addEventListener("click", function () { choose(id, c); });
+      d.appendChild(c);
+    });
+  }
+  function choose(id, cardEl) {
+    if (duelBusy) return; duelBusy = true;
+    Sound.init(); Sound.pick(); buzz([12, 30, 18]);
+    E.answer(id); save();
+    // brief hit pause, then the winner pops and the other card is knocked away
+    setTimeout(function () {
+      Array.prototype.forEach.call($("duel").querySelectorAll(".dcard"), function (c) { c.classList.add(c === cardEl ? "win" : "lose"); });
+      var r = cardEl.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.width / 2, "heart", 9);
+      if (Math.random() < 0.35) FX.cheer(r.left + r.width / 2, r.top + 10, pick(["こっち！", "即決！", "迷いなし", "だよね"]));
+    }, RM ? 0 : 70);
+    setTimeout(function () { duelBusy = false; renderDuel(); }, RM ? 150 : 560);
+  }
+  function passDuel() {
+    if (duelBusy || !E.pair()) return; duelBusy = true;
+    Sound.off(); E.pass(); save();
+    setTimeout(function () { duelBusy = false; renderDuel(); }, 120);
+  }
+
+  var revealToken = 0;
+  var sharedIds = null; // set when the page was opened from a result link
+  function shareIdsFromHash() {
+    var m = /^#r=([A-Za-z0-9,_-]+)$/.exec(location.hash || "");
+    if (!m) return null;
+    var seen = {}, out = [];
+    m[1].split(",").forEach(function (id) { if (PBY[id] && !seen[id] && out.length < 6) { seen[id] = 1; out.push(id); } });
+    return out.length ? out : null;
+  }
+  function currentIds() { return sharedIds || (E ? E.ranking() : []); }
+  function goResult(instant) {
+    if (!sharedIds) { phase = "result"; save(); }
+    show("sResult");
+    var ids = currentIds();
+    $("btnMore").hidden = !!sharedIds;
+    $("btnAgain").textContent = sharedIds ? "自分もあそぶ" : "もう一回あそぶ";
+    var list = $("rlist"); list.innerHTML = "";
+    $("resbtns").classList.remove("on"); $("btnSkip").hidden = !!instant;
+    $("resSub").textContent = ids.length > 1 ? "ほしいもの ベスト" + ids.length : "いちばん欲しいもの";
+    var slots = ids.map(function (id, k) {
+      var s = el("div", "slot" + (k === 0 ? " first" : "")); var box = el("div", "box"); box.appendChild(el("span", null, String(k + 1))); box.appendChild(document.createTextNode(k === 0 ? "いちばん欲しいものは…" : "")); s.appendChild(box); list.appendChild(s); return s;
+    });
+    var token = ++revealToken;
+    function put(k) {
+      var id = ids[k], p = PBY[id], rank = k + 1;
+      var r = el("div", "rcard rank" + rank);
+      r.appendChild(el("div", "rank", rank === 1 ? "1位" : String(rank)));
+      var ri = el("div", "rimg"); ri.appendChild(imgOrFallback(p, p.name, false)); r.appendChild(ri);
+      var rx = el("div", "rx");
+      rx.appendChild(el("div", "name", p.name));
+      if (p.brand) rx.appendChild(el("div", "brand", p.brand));
+      var u = safeUrl(p.url);
+      if (u) { var a = el("a", null, (p.shop ? p.shop + "で見る" : "お店で見る")); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; rx.appendChild(a); }
+      r.appendChild(rx);
+      slots[k].innerHTML = ""; slots[k].appendChild(r);
+      return r;
+    }
+    function finish() { $("btnSkip").hidden = true; $("resbtns").classList.add("on"); }
+    if (instant) { ids.forEach(function (_, k) { put(k); }); finish(); return; }
+    (async function () {
+      await wait(500);
+      for (var k = ids.length - 1; k >= 0; k--) {
+        if (token !== revealToken) return;
+        var box = slots[k].querySelector(".box");
+        var beat = k === 0 ? 1800 : 600;
+        if (box) { box.classList.add("wait"); slots[k].scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }); }
+        await wait(beat);
+        if (token !== revealToken) return;
+        put(k);
+        var rr = slots[k].getBoundingClientRect();
+        if (k === 0) {
+          buzz([30, 60, 30, 60, 80]); Sound.fanfare(); FX.shake($("sResult"), 7, 420);
+          var fired = FX.confetti({ particleCount: 90, angle: 60, spread: 60, startVelocity: 48, origin: { x: 0, y: 0.75 } });
+          if (fired) { FX.confetti({ particleCount: 90, angle: 120, spread: 60, startVelocity: 48, origin: { x: 1, y: 0.75 } });
+            setTimeout(function () { FX.confetti({ particleCount: 60, spread: 110, startVelocity: 30, scalar: 1.2, origin: { x: 0.5, y: 0.35 } }); }, 350); }
+          else confetti(2400);
+          FX.cheer(innerWidth / 2, rr.top + 40, "いちばん欲しいのは これ！", true);
+        }
+        else { buzz(14); Sound.reveal(); FX.burst(rr.left + 40, rr.top + rr.height / 2, k <= 2 ? "star" : "heart", 6); }
+        await wait(k === 0 ? 700 : 350);
+      }
+      window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
+      finish();
+    })();
+  }
+  function skipReveal() { revealToken++; goResult(true); }
+
+  function resultLink() {
+    var ids = currentIds();
+    return location.origin + location.pathname + "#r=" + ids.join(",");
+  }
+  function copyList() {
+    var text = resultLink();
+    var okMsg = "結果のリンクをコピーしました";
+    function fallbackCopy() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); toast(ok ? okMsg : "コピーできませんでした");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallbackCopy);
+    else fallbackCopy();
+    Sound.init(); Sound.tap(); buzz(10);
+  }
+  function searchMore() {
+    E.extendRounds(3);
+    phase = "play"; show("sRound"); renderRound(); save();
+  }
+
+  // ---------- wiring ----------
+  function toggleMute() { Sound.on = !Sound.on; Sound.init(); if (Sound.on) Sound.tap(); setMuteIcons(); save(); }
+  $("btnStart").addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); startNew(""); FX.banner("スタート！", "気になるものをどんどんタップ"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".whob"), function (b) {
+    b.addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); startNew(b.dataset.who); FX.banner("スタート！", "気になるものをどんどんタップ"); });
+  });
+  $("btnResume").addEventListener("click", function () {
+    Sound.init();
+    if (phase === "narrow") { if (E.narrowNeeded()) { show("sNarrow"); renderNarrow(); } else startDuels(); }
+    else if (phase === "tour") { show("sDuel"); if (!E.pair()) goResult(); else renderDuel(); }
+    else if (phase === "empty") show("sEmpty");
+    else if (E.isFinaleDue()) goFinale();
+    else { phase = "play"; show("sRound"); renderRound(); }
+  });
+  $("btnLastResult").addEventListener("click", function () { Sound.init(); goResult(true); });
+  $("btnNext").addEventListener("click", nextRound);
+  $("btnDecide").addEventListener("click", function () { Sound.init(); Sound.next(); goFinale(); });
+  $("tray").addEventListener("click", openSheet);
+  $("btnSheetClose").addEventListener("click", function () { $("sheet").classList.remove("on"); });
+  $("sheet").addEventListener("click", function (e) { if (e.target === $("sheet")) $("sheet").classList.remove("on"); });
+  $("btnPass").addEventListener("click", passDuel);
+  $("btnSkip").addEventListener("click", skipReveal);
+  $("btnCopy").addEventListener("click", copyList);
+  $("btnMore").addEventListener("click", function () { Sound.init(); searchMore(); });
+  function leaveShared() {
+    sharedIds = null;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+  }
+  $("btnAgain").addEventListener("click", function () {
+    Sound.init(); revealToken++;
+    if (sharedIds) { leaveShared(); show("sStart"); bootSaved(); return; }
+    startNew(E && E.state.who);
+  });
+  $("btnSharedPlay").addEventListener("click", function () { Sound.init(); Sound.next(); buzz(10); goResult(false); });
+  $("btnSharedOwn").addEventListener("click", function () { Sound.init(); leaveShared(); show("sStart"); bootSaved(); });
+  window.addEventListener("hashchange", function () { var ids = shareIdsFromHash(); if (ids) { revealToken++; sharedIds = ids; show("sShared"); } });
+  $("btnEmptyMore").addEventListener("click", function () { Sound.init(); searchMore(); });
+  $("btnMute1").addEventListener("click", toggleMute);
+  $("btnMute2").addEventListener("click", toggleMute);
+  $("btnMute3").addEventListener("click", toggleMute);
+  $("btnNarrowOk").addEventListener("click", function () {
+    if (!nSel.length) return;
+    Sound.init(); Sound.next(); buzz(8);
+    E.narrowAnswer(nSel.slice()); save();
+    if (E.narrowNeeded()) renderNarrow(); else startDuels();
+  });
+
+  // ---------- boot ----------
+  (function strip() {
+    var picks = (window.GIFT_TREE || []).map(function (t) { return t.label; }).filter(function (c) { return PRODUCTS.some(function (x) { return x.cat === c; }); });
+    picks = [0, 3, 6, 9, 12].map(function (i) { return picks[i % Math.max(1, picks.length)]; });
+    var box = $("strip").children;
+    picks.forEach(function (c, i) {
+      var list = PRODUCTS.filter(function (x) { return x.cat === c && safeUrl(x.img); }), n = 0;
+      function tryNext() {
+        var p = list[n++]; if (!p || !box[i]) return;
+        var im = document.createElement("img"); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.setAttribute("referrerpolicy", "no-referrer");
+        im.addEventListener("error", function () { im.remove(); tryNext(); });
+        im.src = p.img; box[i].appendChild(im);
+      }
+      tryNext();
+    });
+  })();
+  function bootSaved() {
+    var saved = store.get();
+    if (saved && saved.eng && !E) {
+      E = GiftEngine.create(PRODUCTS, { tree: window.GIFT_TREE });
+      if (E.restore(saved.eng)) {
+        phase = saved.phase || "play";
+        if (phase === "result" && E.ranking().length) $("btnLastResult").hidden = false;
+        else if (phase === "tour" && !E.state.tour) { phase = "play"; $("btnResume").hidden = false; }
+        else if (phase === "narrow" && !E.state.narrow) { phase = "play"; $("btnResume").hidden = false; }
+        else if (phase !== "result" && phase !== "start") $("btnResume").hidden = false;
+      }
+    }
+  }
+  (function boot() {
+    var saved = store.get();
+    if (saved && saved.muted) Sound.on = false;
+    setMuteIcons();
+    $("count").textContent = PRODUCTS.length.toLocaleString("ja-JP") + "点";
+    if (!PRODUCTS.length) { $("btnStart").disabled = true; $("btnStart").textContent = "準備中"; return; }
+    sharedIds = shareIdsFromHash();
+    if (sharedIds) { show("sShared"); return; }
+    bootSaved();
+  })();
+})();
+</script>
+</body>
+</html>

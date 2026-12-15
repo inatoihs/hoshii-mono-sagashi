@@ -1,0 +1,31 @@
+name: hokkaido-imgcheck
+on:
+  workflow_dispatch:
+  push:
+    branches: [hokkaido-omiyage]
+    paths: ["hokkaido/data/items.json", "hokkaido/tools/imgcheck.mjs", "hokkaido/tools/playtest.mjs", "hokkaido/index.html"]
+permissions:
+  contents: write
+concurrency: hokkaido-fetch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node hokkaido/tools/imgcheck.mjs
+      - name: playtest
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright@1 && npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/hokkaido/tools/playtest.mjs" /tmp/pw/playtest.mjs
+          ROOT="$GITHUB_WORKSPACE" node /tmp/pw/playtest.mjs
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hokkaido/tools/imgcheck-out.json hokkaido/tools/playtest-out.json hokkaido/tools/shots
+          git commit -m "北海道土産の画像確認（自動）" || exit 0
+          git pull --rebase -q origin "$GITHUB_REF_NAME"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
