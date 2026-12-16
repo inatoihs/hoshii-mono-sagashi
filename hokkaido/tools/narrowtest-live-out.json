@@ -1,0 +1,90 @@
+{
+ "base": "https://inatoihs.github.io/hoshii-mono-sagashi/",
+ "results": [
+  {
+   "tag": "chromium original",
+   "ok": false,
+   "notes": [
+    "button bar is not at the bottom of the screen",
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false}]",
+    "test: locator.tap: Timeout 30000ms exceeded."
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 422,
+    "footBottom": 504,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": false
+    }
+   }
+  },
+  {
+   "tag": "chromium hokkaido/",
+   "ok": false,
+   "notes": [
+    "button bar is not at the bottom of the screen",
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false}]",
+    "test: locator.tap: Timeout 30000ms exceeded."
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 422,
+    "footBottom": 504,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": false
+    }
+   }
+  },
+  {
+   "tag": "webkit original",
+   "ok": false,
+   "notes": [
+    "button bar is not at the bottom of the screen",
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false}]",
+    "test: locator.tap: Timeout 30000ms exceeded."
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 422,
+    "footBottom": 504,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": false
+    }
+   }
+  },
+  {
+   "tag": "webkit hokkaido/",
+   "ok": false,
+   "notes": [
+    "button bar is not at the bottom of the screen",
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false},{\"top\":350,\"bottom\":504,\"hitSelf\":false}]",
+    "test: locator.tap: Timeout 30000ms exceeded."
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 422,
+    "footBottom": 504,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": false
+    }
+   }
+  }
+ ],
+ "allOk": false
+}

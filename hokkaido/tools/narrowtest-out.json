@@ -1,0 +1,86 @@
+{
+ "base": "http://localhost:8124/",
+ "results": [
+  {
+   "tag": "chromium original",
+   "ok": false,
+   "notes": [
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false}]"
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 582,
+    "footBottom": 664,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": true
+    }
+   },
+   "lastSelected": true
+  },
+  {
+   "tag": "chromium hokkaido/",
+   "ok": false,
+   "notes": [
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false}]"
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 582,
+    "footBottom": 664,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": true
+    }
+   },
+   "lastSelected": true
+  },
+  {
+   "tag": "webkit original",
+   "ok": false,
+   "notes": [
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false}]"
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 582,
+    "footBottom": 664,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": true
+    }
+   },
+   "lastSelected": true
+  },
+  {
+   "tag": "webkit hokkaido/",
+   "ok": false,
+   "notes": [
+    "a card is under the button bar: [{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false},{\"top\":18,\"bottom\":172,\"hitSelf\":false}]"
+   ],
+   "screen": "sNarrow",
+   "m": {
+    "vh": 664,
+    "n": 9,
+    "footTop": 582,
+    "footBottom": 664,
+    "last": {
+     "top": 350,
+     "bottom": 504,
+     "hitSelf": true
+    }
+   },
+   "lastSelected": true
+  }
+ ],
+ "allOk": false
+}
