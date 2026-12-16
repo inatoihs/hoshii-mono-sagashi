@@ -1,0 +1,31 @@
+name: narrowtest
+on:
+  workflow_dispatch:
+  push:
+    branches: [hokkaido-omiyage]
+    paths: ["hokkaido/tools/narrowtest.mjs", "index.html", "hokkaido/index.html", ".github/workflows/hokkaido-narrowtest.yml"]
+permissions:
+  contents: write
+concurrency: narrowtest
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: narrowtest
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright@1 && npx playwright install --with-deps chromium webkit
+          cp "$GITHUB_WORKSPACE/hokkaido/tools/narrowtest.mjs" /tmp/pw/narrowtest.mjs
+          ROOT="$GITHUB_WORKSPACE" node /tmp/pw/narrowtest.mjs || true
+          ROOT="$GITHUB_WORKSPACE" OUT=narrowtest-live-out.json BASE="https://inatoihs.github.io/hoshii-mono-sagashi/" node /tmp/pw/narrowtest.mjs || true
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hokkaido/tools/narrowtest-out.json hokkaido/tools/narrowtest-live-out.json hokkaido/tools/shots
+          git commit -m "しぼりこみ画面の確認（自動）" || exit 0
+          git pull --rebase --autostash -q origin "$GITHUB_REF_NAME"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"

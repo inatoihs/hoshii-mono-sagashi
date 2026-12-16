@@ -317,7 +317,6 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     </div>
     <div class="prompt"><h2 id="nTitle"></h2><p id="nSub"></p></div>
     <div class="grid narrowing" id="ngrid"></div>
-    <div class="foot" id="nfoot"><div class="footin"><button class="cta" id="btnNarrowOk" disabled>これを残す</button></div></div>
   </section>
 
   <!-- RESULT -->
@@ -351,6 +350,9 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
     <button class="cta" id="btnEmptyMore">もう少しさがす</button>
   </section>
 </div>
+
+<!-- しぼりこみ画面の下のボタン。画面の外に置く（中に置くと、画面の動きにつられて品の上に重なることがある） -->
+<div class="foot" id="nfoot" hidden><div class="footin"><button class="cta" id="btnNarrowOk" disabled>これを残す</button></div></div>
 
 <div class="foot" id="foot" hidden>
   <div class="footin">
@@ -1010,6 +1012,7 @@ svg.ic{width:20px;height:20px;display:block;fill:currentColor}
   function show(id) {
     ["sStart", "sRound", "sNarrow", "sDuel", "sResult", "sEmpty", "sShared"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
     $("foot").hidden = id !== "sRound";
+    $("nfoot").hidden = id !== "sNarrow";
     window.scrollTo(0, 0);
   }
   function setMuteIcons() { ["btnMute1", "btnMute2", "btnMute3"].forEach(function (b) { $(b).style.opacity = Sound.on ? "1" : ".35"; $(b).setAttribute("aria-pressed", String(!Sound.on)); $(b).setAttribute("aria-label", Sound.on ? "音とふるえ: オン" : "音とふるえ: オフ"); }); }
